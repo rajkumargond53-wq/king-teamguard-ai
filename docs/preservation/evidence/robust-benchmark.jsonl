@@ -1,0 +1,13 @@
+{"environment":{"cpu":"Apple M1","arch":"arm64","systemMemory":8589934592,"node":"v24.24.0","platform":"darwin"}}
+{"nodes":28,"edges":27,"run":1,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":36.015959,"rssBefore":17385944,"rssAfter":33672984,"maxRssKiB":69056}
+{"nodes":28,"edges":27,"run":2,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":17.773584000000007,"rssBefore":33689368,"rssAfter":41767088,"maxRssKiB":76848}
+{"nodes":28,"edges":27,"run":3,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":15.255167,"rssBefore":41767088,"rssAfter":42373464,"maxRssKiB":77328}
+{"nodes":50,"edges":49,"run":1,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":23.448375000000013,"rssBefore":42373464,"rssAfter":56710784,"maxRssKiB":90672}
+{"nodes":50,"edges":49,"run":2,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":20.50995800000001,"rssBefore":56710784,"rssAfter":61151016,"maxRssKiB":94672}
+{"nodes":50,"edges":49,"run":3,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":20.29204100000001,"rssBefore":61151016,"rssAfter":65181672,"maxRssKiB":98480}
+{"nodes":100,"edges":99,"run":1,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":38.12337500000001,"rssBefore":65181672,"rssAfter":72505320,"maxRssKiB":106288}
+{"nodes":100,"edges":99,"run":2,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":36.022707999999994,"rssBefore":72505320,"rssAfter":74520648,"maxRssKiB":107856}
+{"nodes":100,"edges":99,"run":3,"state":"complete","reason":null,"scenarios":19,"candidates":2,"iterations":1000,"latencyMs":38.349875,"rssBefore":74520648,"rssAfter":77964096,"maxRssKiB":109040}
+{"nodes":200,"edges":199,"run":1,"state":"unavailable","reason":"Decision assurance supports at most 100 issues.","scenarios":0,"candidates":0,"iterations":1000,"latencyMs":0.18425000000002,"rssBefore":77964096,"rssAfter":77964096,"maxRssKiB":109040}
+{"nodes":200,"edges":199,"run":2,"state":"unavailable","reason":"Decision assurance supports at most 100 issues.","scenarios":0,"candidates":0,"iterations":1000,"latencyMs":0.15316699999999628,"rssBefore":77964096,"rssAfter":77964096,"maxRssKiB":109040}
+{"nodes":200,"edges":199,"run":3,"state":"unavailable","reason":"Decision assurance supports at most 100 issues.","scenarios":0,"candidates":0,"iterations":1000,"latencyMs":0.1458329999999819,"rssBefore":77964096,"rssAfter":77964096,"maxRssKiB":109040}

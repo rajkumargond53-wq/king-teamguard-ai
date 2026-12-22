@@ -1,0 +1,37 @@
+{
+  "kind": "local synthetic coordination, cached two-issue forecast/fresh adapters, actual mathematical verification replay; no Jira/network",
+  "environment": {
+    "cpu": "Apple M1",
+    "memoryBytes": 8589934592,
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.24.0"
+  },
+  "issues": 2,
+  "draws": 1000,
+  "seed": 314159,
+  "calls": 225,
+  "samples": [
+    {
+      "runs": 25,
+      "elapsedMs": 9.563125000000003,
+      "rssBefore": 15910928,
+      "rssAfter": 18516080,
+      "maxRssKiB": 54000
+    },
+    {
+      "runs": 25,
+      "elapsedMs": 4.071584000000001,
+      "rssBefore": 18532464,
+      "rssAfter": 21301768,
+      "maxRssKiB": 56464
+    },
+    {
+      "runs": 25,
+      "elapsedMs": 4.554832999999995,
+      "rssBefore": 21318152,
+      "rssAfter": 21481992,
+      "maxRssKiB": 56688
+    }
+  ]
+}

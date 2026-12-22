@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING Decision Passport verifier</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#172b4d; --muted:#5e6c84; --line:#dfe1e6; --panel:#f4f5f7; --ok:#006644; --bad:#bf2600; --warn:#974f0c; --info:#0747a6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d2125; --fg:#dee4ea; --muted:#9fadbc; --line:#38414a; --panel:#22272b; --ok:#7ee2b8; --bad:#ff9c8f; --warn:#f5cd47; --info:#8fb8f6; } }
+  * { box-sizing: border-box; } body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; } h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 24px 0 8px; }
+  p { margin: 6px 0; } .muted { color: var(--muted); }
+  #drop { border: 2px dashed var(--line); border-radius: 8px; padding: 16px; background: var(--panel); }
+  label { display:block; font-size: 13px; color: var(--muted); margin-top: 10px; } input[type=text], textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:4px; background:var(--bg); color:var(--fg); font:13px ui-monospace,Menlo,monospace; }
+  button { padding: 8px 14px; border-radius: 4px; border: 1px solid var(--info); background: var(--info); color: #fff; cursor: pointer; font: inherit; } button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+  #verdict { font-size: 20px; font-weight: 700; } #verdict[data-verdict=ACCEPTED_WITH_LIMITS] { color: var(--ok); } #verdict[data-verdict=REJECTED] { color: var(--bad); } #verdict[data-verdict=FINDINGS], #verdict[data-verdict=INCOMPLETE] { color: var(--warn); }
+  details { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; } summary { padding: 8px 12px; cursor: pointer; font-weight: 600; }
+  summary[data-status=VERIFIED], summary[data-status=KERNEL_REPLAYED] { color: var(--ok); } summary[data-status=FAILED], summary[data-status=VIOLATION] { color: var(--bad); } summary[data-status=NOT_VERIFIED], summary[data-status=MISSING] { color: var(--warn); }
+  pre { margin: 0; padding: 8px 12px 12px; white-space: pre-wrap; word-break: break-word; font: 13px/1.5 ui-monospace,Menlo,monospace; }
+  .notice { border-left: 4px solid var(--info); padding: 6px 12px; background: var(--panel); }
+  @media (max-width: 520px) { main { padding: 16px 12px 48px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>KING Decision Passport verifier</h1>
+  <p class="muted">Runs in this page. Nothing is uploaded or stored, and the page cannot reach the network.</p>
+  <div class="notice"><p>A passport is unsigned unless it carries a signature. A passing check shows the file is unchanged and that its calculations hold. Only a valid signature from a key in your own trust store shows who vouches for it. Nothing here authorizes any execution.</p></div>
+  <h2>1. Choose a passport</h2>
+  <div id="drop"><label for="file" style="margin-top:0">Passport file (JSON, up to 4 MiB). Drop it here or choose it.</label><input id="file" type="file" accept=".json,application/json"></div>
+  <label for="paste">Or paste the passport text</label><textarea id="paste" rows="4" spellcheck="false"></textarea><p><button id="paste-run" type="button">Verify pasted text</button></p>
+  <h2>2. Optional checks you can pin</h2>
+  <p class="muted">Each value must come from a source you trust, not from the passport.</p>
+  <label for="expect-root">Expected root digest</label><input id="expect-root" type="text" autocomplete="off">
+  <label for="expect-head">Expected audit head hash (the only way to notice a cut-off tail)</label><input id="expect-head" type="text" autocomplete="off">
+  <label for="expect-tenant">Expected tenant</label><input id="expect-tenant" type="text" autocomplete="off">
+  <label for="expect-policy">Expected policy digest</label><input id="expect-policy" type="text" autocomplete="off">
+  <h2>3. Signature trust (only for signed passports)</h2>
+  <p class="muted">A signature proves which key approved the bytes. A key is trusted only if it is in the trust store you paste here. A key that comes inside the passport is never trusted. Use "Expected tenant" above to bind the check to one tenant.</p>
+  <label for="trust">Trust store (king-trust-store-1 JSON)</label><textarea id="trust" rows="4" spellcheck="false"></textarea>
+  <label for="min-algorithm">Lowest accepted algorithm</label><select id="min-algorithm"><option value="ML-DSA-65" selected>ML-DSA-65 (default)</option><option value="ML-DSA-44">ML-DSA-44</option><option value="ML-DSA-87">ML-DSA-87 only</option></select>
+  <label><input id="require-signature" type="checkbox"> Reject a passport that carries no signature (does not check who signed)</label>
+  <label><input id="require-trusted-signer" type="checkbox"> Require a trusted signer from the trust store above (rejects any other signer)</label>
+  <h2>Result</h2>
+  <p id="status" role="status" aria-live="polite" class="muted"></p>
+  <p id="verdict" role="status" aria-live="polite"></p><p id="meaning"></p>
+  <div id="components"></div>
+  <details><summary>Full text report</summary><pre id="full"></pre></details>
+</main>
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+{
+  "eligibilitySoundness": {
+    "source": "src/quant/symbolic.ts#conclude",
+    "path": "analyzeLive / evaluateEvidence → reviewPlans → evaluateFacts → conclude, or Policy Playground → evaluateFacts",
+    "comparison": "Eligibility and each ordered rule verdict are compared against the Forge runtime build."
+  },
+  "missingFlagIsUnknown": {
+    "source": "src/quant/symbolic.ts#readFact, #truth",
+    "path": "After the TypeScript reader classifies a Boolean fact as missing, its atomic test yields UNKNOWN.",
+    "comparison": "Typed evidence is the theorem input. Shape and range validation are checked by fixtures."
+  },
+  "missingNumberIsUnknown": {
+    "source": "src/quant/symbolic.ts#readFact, #truth",
+    "path": "After a numeric fact is classified as missing, a numeric comparison yields UNKNOWN at every threshold.",
+    "comparison": "The theorem assumes normalized evidence and does not establish JavaScript input classification."
+  },
+  "unknownGuardProducesUnknown": {
+    "source": "src/quant/symbolic.ts#evaluateRule",
+    "path": "An UNKNOWN guard yields unresolved applicability and UNKNOWN in the unmarked row.",
+    "comparison": "The conditional contradiction fixture confirms that an unresolved guard is not treated as inactive."
+  },
+  "missingRequiredProducesUnknown": {
+    "source": "src/quant/symbolic.ts#evaluateRule, #readFact",
+    "path": "For an applicable rule with no conflicting required evidence, one missing required fact makes its unmarked row UNKNOWN even when the requirement would otherwise be satisfied.",
+    "comparison": "Explicit evidence survives the short-circuit cases. Contradiction marking and policy-level precedence are separate."
+  },
+  "unknownEligibilityFailsClosed": {
+    "source": "src/quant/symbolic.ts#readFact, #evaluateRule, #conclude",
+    "path": "An eligibility row already marked UNKNOWN causes withholding; separate theorems cover some producers of UNKNOWN.",
+    "comparison": "Missing cost, malformed flags, unknown guards and missing approval evidence are covered."
+  },
+  "conflictFailsClosed": {
+    "source": "src/quant/symbolic.ts#evaluateRule, #evaluateFacts, #conclude",
+    "path": "Observed disagreement and applicable reported contradictions withhold through the same ordered trace.",
+    "comparison": "The bounded TypeScript conflict finder supplies groups. Lean independently applies those groups to the trace. Finder completeness is outside the proof."
+  },
+  "mandatoryMonotonicity": {
+    "source": "src/quant/symbolic.ts#enforceRules, #orderedRules, #conclude",
+    "path": "An advisory policy enters through limitsPolicy or validated KDPL; The model establishes append monotonicity on fixed trace results; it does not prove changes to the TypeScript parser or conflict finder preserve trace rows.",
+    "comparison": "Canonical and generated cases retain a blocked mandatory rule when supplemental rules pass."
+  },
+  "deterministicEvaluation": {
+    "source": "src/quant/symbolic.ts#orderedRules, #evaluateFacts, #conclude",
+    "path": "Forge reviews and the local Policy Playground use the same TypeScript evaluator with a fixed rule order.",
+    "comparison": "This is functional uniqueness, given two outputs of the same definition. The comparison checks traces, while Lean assumes the supplied order."
+  },
+  "mandatoryNonBypass": {
+    "source": "src/quant/symbolic.ts#MANDATORY_POLICY, #enforceRules; src/quant/kdpl.ts#compileKdpl",
+    "path": "The evaluator always starts with the built-in rules. Reserved identifiers, forged policy origins, looser KDPL limits and disable syntax are refused.",
+    "comparison": "Lean defines the eight actual mandatory rules independently. Fixtures compare their traces and verify the runtime refuses attempted overrides."
+  },
+  "symbolicAuthorizationSafety": {
+    "source": "src/quant/symbolic.ts#conclude; src/quant/policy-review.ts#planFacts",
+    "path": "The symbolic approvals summary is trace-derived. A recovery search supplies zero recorded approvals. A persisted human approval uses a separate service.",
+    "comparison": "Symbolic authorization states are compared, including unknown approval evidence. Approval counts as display metadata are outside the port."
+  },
+  "authorizationSafety": {
+    "source": "src/jira-admin-page.js#approveRecoveryPlan; src/governance/plan-approvals.ts#approve, #load, #compare, #change",
+    "path": "Forge context → tenant and Jira project checks → saved digest → current evidence → revision and replay claim → modeled approval.",
+    "comparison": "The theorem accepts gate results as assumptions. The mapping is by inspection and existing resolver tests for hidden evidence, scope, tamper, replay and concurrent requests."
+  },
+  "distinctDualApproval": {
+    "source": "src/governance/plan-rules.ts#planApprovalProblem, #requiredPlanApprovals; src/governance/plan-approvals.ts#approve, #assertPlanIntegrity",
+    "path": "The second reviewer cannot be the first reviewer or the proposer; service integrity checks the recorded list against the required count and digest.",
+    "comparison": "The pure approval guard is compared for same/different identities and expiry boundaries. The isolated resolver suite exercises the two-reviewer transition."
+  },
+  "dualApprovalHasTwoDistinctReviewers": {
+    "source": "src/governance/plan-rules.ts#requiredPlanApprovals; src/governance/plan-approvals.ts#approve, #assertPlanIntegrity",
+    "path": "The integrity check admits only a below-threshold pending record with prior independent reviewers; a successful dual transition then requires a second distinct reviewer.",
+    "comparison": "The model proves the two identities from the persisted-record assumptions. The isolated resolver test drives both approval requests on the same plan."
+  },
+  "legalApprovalTransition": {
+    "source": "src/governance/plan-approvals.ts#approve, #problem, #compare, #change",
+    "path": "The modeled-plan approval resolver moves pending plans to pending, approved, expired or stale. Hidden evidence declines the action without closing the plan.",
+    "comparison": "Lean proves the transition for the typed gate model. Existing resolver tests cover the actual persisted transitions and compare-and-set contention."
+  },
+  "legalRejectionTransition": {
+    "source": "src/jira-admin-page.js#rejectRecoveryPlan; src/governance/plan-approvals.ts#reject, #load, #change",
+    "path": "Modeled rejection checks reviewer access, digest and revision and only operates on a pending record.",
+    "comparison": "The Lean transition is based on the observed service path. It does not add an expiry or replay-key guard to rejection."
+  },
+  "terminalAbsorbing": {
+    "source": "src/governance/core.ts#reject, #approve, #execute, #rollback; src/governance/temporal.ts#verifyTrace",
+    "path": "Every service method refuses a decision in REJECTED, EXPIRED, ROLLED_BACK, FAILED or CONFLICT, and verifyTrace flags any later event as ILLEGAL_TRANSITION.",
+    "comparison": "Checked by the Lean-versus-TypeScript trace comparison and by bounded exploration of the real services. Whether the stored status is the real Jira state is a runtime assumption."
+  },
+  "approvalNeedsOpenPending": {
+    "source": "src/governance/core.ts#approve, src/governance/plan-approvals.ts#approve; src/governance/temporal.ts#verifyTrace",
+    "path": "approve refuses any status but PENDING_APPROVAL, any approval at or after the expiry and any repeated account. verifyTrace reports ILLEGAL_TRANSITION, EXPIRED_AUTHORIZATION and DUPLICATE_REVIEWER.",
+    "comparison": "Compared on generated traces. Clock correctness is a runtime assumption: the model takes recorded times as given."
+  },
+  "executionNeedsApproval": {
+    "source": "src/governance/core.ts#execute; src/governance/temporal.ts#verifyTrace",
+    "path": "execute starts only for an APPROVED, unexpired decision whose approvals match the proposal. verifyTrace reports APPROVAL_BYPASS and EXPIRED_AUTHORIZATION.",
+    "comparison": "Compared on generated traces and by mutation: dropping the approval or expiry guard is killed by the bounded exploration."
+  },
+  "rollbackNeedsSettled": {
+    "source": "src/governance/core.ts#rollback, #verifiedRollbackChanges; src/governance/temporal.ts#verifyTrace",
+    "path": "rollback is allowed only for EXECUTED or PARTIAL with no earlier rollback status. verifyTrace reports INVALID_ROLLBACK.",
+    "comparison": "Compared on generated traces. Rollback truth against live Jira is outside the proof."
+  },
+  "statusNeverGoesDown": {
+    "source": "src/governance/temporal.ts#LIFECYCLE",
+    "path": "The lifecycle table has no row that returns to an earlier status. A repeat is flagged as ILLEGAL_TRANSITION or REPLAY.",
+    "comparison": "Compared on generated traces. The rank is a property of the model table."
+  },
+  "termsNeverChange": {
+    "source": "src/governance/core.ts#propose; src/governance/temporal.ts#TraceContext",
+    "path": "The approval count, independence and expiry are saved with the proposal and no later method rewrites them.",
+    "comparison": "Source inspection and the exploration of the real services. A change of stored terms outside these methods is a storage assumption."
+  },
+  "approvalsBeforeProgress": {
+    "source": "src/governance/core.ts#approve, #execute; src/governance/temporal.ts#verifyTrace",
+    "path": "No decision reaches APPROVED, EXECUTING or later without the saved number of approvals. verifyTrace reports APPROVAL_BYPASS.",
+    "comparison": "Compared on generated traces and by dual-as-single mutations killed in bounded exploration."
+  },
+  "reviewersAreDistinct": {
+    "source": "src/governance/core.ts#approve; src/governance/plan-rules.ts#planApprovalProblem; src/governance/temporal.ts#verifyTrace",
+    "path": "An account already recorded cannot approve again. verifyTrace reports DUPLICATE_REVIEWER.",
+    "comparison": "Compared on generated traces and by duplicate-reviewer mutations killed in bounded exploration. Account identity comes from Jira."
+  },
+  "proposerNeverApproves": {
+    "source": "src/governance/core.ts#approve; src/governance/plan-rules.ts#planApprovalProblem; src/governance/temporal.ts#verifyTrace",
+    "path": "The proposer is refused when independent approval is saved. verifyTrace reports SELF_APPROVAL.",
+    "comparison": "Compared on generated traces and by self-approval mutations killed in bounded exploration."
+  },
+  "rolledBackWasVerified": {
+    "source": "src/governance/core.ts#rollback, #verifiedRollbackChanges; src/governance/temporal.ts#verifyTrace",
+    "path": "ROLLED_BACK is recorded only by a rollback result after verified changes. verifyTrace allows ROLLBACK_RESULT only after ROLLBACK_INTENT.",
+    "comparison": "Compared on generated traces. Verification against live Jira is a runtime assumption."
+  }
+}

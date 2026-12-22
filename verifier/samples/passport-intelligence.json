@@ -1,0 +1,3603 @@
+{
+  "schema": "king-passport-1",
+  "createdAt": "2026-12-17T12:00:00.000Z",
+  "generator": {
+    "product": "KING TeamGuard AI",
+    "passportVersion": "1.0.0",
+    "engineVersion": "king-quant-3b.1.0.1",
+    "receiptVersion": "king-phase3b.1.0.0",
+    "symbolicVersion": "king-symbolic.1.0.0",
+    "kdplVersion": "1.0",
+    "governanceVersion": "phase4b-governance-1.1.0"
+  },
+  "authenticity": {
+    "signed": false,
+    "statement": "This passport is not signed. A matching digest does not show who produced it."
+  },
+  "sections": {
+    "mathematics": {
+      "receipt": {
+        "schemaVersion": "1.0.0",
+        "algorithmVersion": "king-phase3b.1.0.0",
+        "engineVersion": "king-quant-3b.1.0.1",
+        "normalizedInput": {
+          "capturedAt": "2026-12-12T09:00:00.000Z",
+          "projectKeys": [
+            "BEN"
+          ],
+          "issueKeys": [
+            "BEN-1",
+            "BEN-2",
+            "BEN-3"
+          ],
+          "dependencies": [
+            {
+              "predecessor": "BEN-1",
+              "successor": "BEN-2",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            },
+            {
+              "predecessor": "BEN-2",
+              "successor": "BEN-3",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            }
+          ],
+          "durationsByIssue": {
+            "BEN-1": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-1"
+            },
+            "BEN-2": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-2"
+            },
+            "BEN-3": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-3"
+            }
+          },
+          "deadline": "2026-12-30T23:59:59.000Z",
+          "seed": 77,
+          "runCount": 1000,
+          "calendar": "UTC weekdays Monday-Friday; 8 hours/business day; no holidays",
+          "percentileMethod": "nearest-rank ceil(p*n)-1"
+        },
+        "graphSnapshotSha256": "6b1361600cd9b08b9084abbd4a687c54f5d7b68d68d226cbbdd593d94768b1c5",
+        "mathematicalResultHash": "4cd4dd75989ed3626880fdea273a99f6b72e335a6f2261ae7709f3e649d97b16",
+        "result": {
+          "state": "complete",
+          "cpm": {
+            "state": "computed",
+            "inputHash": "d161b70cc7506476013ab55cf53ccae8fbc2c067fed80c3e997b689c8b80f0d6",
+            "algorithmVersion": "king-quant-3b.1.0.1",
+            "projectDurationDays": 6,
+            "deadlineMet": true,
+            "criticalPath": [
+              "BEN-1",
+              "BEN-2",
+              "BEN-3"
+            ],
+            "nodeTimings": [
+              {
+                "issueKey": "BEN-1",
+                "earliestStartDays": 0,
+                "earliestFinishDays": 2,
+                "latestStartDays": 0,
+                "latestFinishDays": 2,
+                "slackDays": 0,
+                "critical": true
+              },
+              {
+                "issueKey": "BEN-2",
+                "earliestStartDays": 2,
+                "earliestFinishDays": 4,
+                "latestStartDays": 2,
+                "latestFinishDays": 4,
+                "slackDays": 0,
+                "critical": true
+              },
+              {
+                "issueKey": "BEN-3",
+                "earliestStartDays": 4,
+                "earliestFinishDays": 6,
+                "latestStartDays": 4,
+                "latestFinishDays": 6,
+                "slackDays": 0,
+                "critical": true
+              }
+            ]
+          },
+          "monteCarlo": {
+            "state": "computed",
+            "inputHash": "d161b70cc7506476013ab55cf53ccae8fbc2c067fed80c3e997b689c8b80f0d6",
+            "algorithmVersion": "king-quant-3b.1.0.1",
+            "seed": 77,
+            "runCount": 1000,
+            "completionDays": {
+              "p50Days": 7.036541620975855,
+              "p80Days": 7.9976121948738985,
+              "p95Days": 8.952900597460198
+            },
+            "deadlineSuccessProbability": 1,
+            "resultHash": "f54e38a9bc767d4c5e0459f022af43c89b620b4b87df4a1228e5047b8681faa2",
+            "validationIssues": []
+          }
+        }
+      },
+      "assumptions": [
+        "Durations are synthetic triangular estimates."
+      ],
+      "forecast": {
+        "p50Days": 7.036541620975855,
+        "p80Days": 7.9976121948738985,
+        "p95Days": 8.952900597460198,
+        "meanDays": null,
+        "deadline": "2026-12-30T23:59:59.000Z",
+        "deadlineProbability": 1
+      }
+    },
+    "recovery": {
+      "candidates": [
+        {
+          "id": "p1",
+          "label": "Reduce BEN-2 by 1 day (p1)",
+          "outcome": {
+            "p50Days": 5,
+            "p80Days": 6,
+            "p95Days": 8,
+            "deadlineProbability": 0.86
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Reduce BEN-2 by 1 day (p2)",
+          "outcome": {
+            "p50Days": 5,
+            "p80Days": 6,
+            "p95Days": 8,
+            "deadlineProbability": 0.6
+          }
+        }
+      ],
+      "statement": "Candidate outcomes were produced by the optimizer in the app. A verifier checks that they agree with the policy facts; it does not re-run the optimizer."
+    },
+    "policy": {
+      "kdplSource": "kdpl 1.0\npolicy team.release version 1.0.0 \"Team release guardrails\" {\n  rule enough-chance \"The plan is likely enough\" {\n    priority 300\n    require chance.plan >= 70%\n    otherwise \"The chance is too low.\"\n  }\n  approval two-people \"Two people approve\" { when chance.plan < 90% require approvals.recorded >= 2 otherwise \"Two people must approve.\" }\n}",
+      "kdplCanonical": "kdpl 1.0\n\npolicy team.release version 1.0.0 \"Team release guardrails\" {\n  rule enough-chance \"The plan is likely enough\" {\n    priority 300\n    require chance.plan >= 70%\n    otherwise \"The chance is too low.\"\n  }\n  approval two-people \"Two people approve\" {\n    priority 100\n    when chance.plan < 90%\n    require approvals.recorded >= 2\n    otherwise \"Two people must approve.\"\n  }\n}\n",
+      "kdplDigest": "bcb401174749c52ab29d7ac2d1a7cbba57a292b3b40279dea4b2e764a914e46e",
+      "algorithmVersion": "king-symbolic.1.0.0",
+      "policies": [
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "king.mandatory",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "built-in",
+            "description": "Security, evidence and approval rules that ship with TeamGuard."
+          },
+          "rules": [
+            {
+              "id": "king.scope-authorized",
+              "title": "The change stays inside the authorized scope",
+              "stage": "eligibility",
+              "priority": 900,
+              "require": {
+                "op": "eq",
+                "fact": "scopeAuthorized",
+                "value": true
+              },
+              "evidence": [
+                "scopeAuthorized"
+              ],
+              "failure": "The change names work outside the evidence this user may read."
+            },
+            {
+              "id": "king.evidence-complete",
+              "title": "The evidence is complete",
+              "stage": "eligibility",
+              "priority": 800,
+              "require": {
+                "op": "eq",
+                "fact": "evidenceComplete",
+                "value": true
+              },
+              "evidence": [
+                "evidenceComplete"
+              ],
+              "failure": "Only part of the requested evidence was read."
+            },
+            {
+              "id": "king.evidence-fresh",
+              "title": "Jira evidence is recent",
+              "stage": "eligibility",
+              "priority": 790,
+              "when": {
+                "op": "eq",
+                "fact": "evidenceIsLive",
+                "value": true
+              },
+              "require": {
+                "op": "lte",
+                "fact": "evidenceAgeHours",
+                "value": 24
+              },
+              "evidence": [
+                "evidenceAgeHours"
+              ],
+              "failure": "The Jira evidence is too old. Run the search again."
+            },
+            {
+              "id": "king.engine-limits",
+              "title": "The change is feasible in the model",
+              "stage": "eligibility",
+              "priority": 700,
+              "require": {
+                "op": "eq",
+                "fact": "withinEngineLimits",
+                "value": true
+              },
+              "evidence": [
+                "withinEngineLimits"
+              ],
+              "failure": "The engine refused this change."
+            },
+            {
+              "id": "king.overlap-confirmed",
+              "title": "Every overlap has a recorded reason",
+              "stage": "eligibility",
+              "priority": 690,
+              "require": {
+                "op": "lte",
+                "fact": "unconfirmedOverlaps",
+                "value": 0
+              },
+              "evidence": [
+                "unconfirmedOverlaps"
+              ],
+              "failure": "No person has recorded why the linked work can overlap."
+            },
+            {
+              "id": "king.original-date-shown",
+              "title": "A moved deadline also shows the original date",
+              "stage": "eligibility",
+              "priority": 600,
+              "when": {
+                "op": "gt",
+                "fact": "deadlineMoveDays",
+                "value": 0
+              },
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnOriginalDate",
+                "value": 0
+              },
+              "evidence": [
+                "chanceOnOriginalDate"
+              ],
+              "failure": "The chance of meeting the original date is missing."
+            },
+            {
+              "id": "king.approval-independent",
+              "title": "The proposer does not approve their own plan",
+              "stage": "authorization",
+              "priority": 500,
+              "require": {
+                "op": "eq",
+                "fact": "proposerApproved",
+                "value": false
+              },
+              "evidence": [
+                "proposerApproved"
+              ],
+              "failure": "The person who proposed a plan cannot approve it."
+            },
+            {
+              "id": "king.approval-human",
+              "title": "A person approves the plan",
+              "stage": "authorization",
+              "priority": 490,
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 1
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "No person has approved this plan."
+            }
+          ]
+        },
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "limits.search",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "user-limits",
+            "description": "Limits chosen for this search."
+          },
+          "rules": [
+            {
+              "id": "limits.chance",
+              "title": "The plan reaches the required chance",
+              "stage": "eligibility",
+              "priority": 580,
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnPlanDate",
+                "value": 0.7
+              },
+              "evidence": [
+                "chanceOnPlanDate"
+              ],
+              "failure": "The chance is below the required 70.0%."
+            },
+            {
+              "id": "limits.mandatory-scope",
+              "title": "Only optional work is deferred",
+              "stage": "eligibility",
+              "priority": 570,
+              "require": {
+                "op": "eq",
+                "fact": "mandatoryScopeKept",
+                "value": true
+              },
+              "evidence": [
+                "mandatoryScopeKept"
+              ],
+              "failure": "The plan defers work that nobody marked optional."
+            },
+            {
+              "id": "limits.capacity",
+              "title": "Extra capacity stays within the limit",
+              "stage": "eligibility",
+              "priority": 560,
+              "require": {
+                "op": "lte",
+                "fact": "overtimeDays",
+                "value": 2
+              },
+              "evidence": [
+                "overtimeDays"
+              ],
+              "failure": "The plan needs more extra capacity than allowed."
+            },
+            {
+              "id": "limits.approval",
+              "title": "One person approves the plan",
+              "stage": "authorization",
+              "priority": 480,
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 1
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "One person must approve this plan."
+            }
+          ]
+        },
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "team.release",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "organization",
+            "description": "Draft written in KDPL. It is evaluated on request and is not in force."
+          },
+          "rules": [
+            {
+              "id": "enough-chance",
+              "title": "The plan is likely enough",
+              "stage": "eligibility",
+              "priority": 300,
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnPlanDate",
+                "value": 0.7
+              },
+              "evidence": [
+                "chanceOnPlanDate"
+              ],
+              "failure": "The chance is too low."
+            },
+            {
+              "id": "two-people",
+              "title": "Two people approve",
+              "stage": "authorization",
+              "priority": 100,
+              "when": {
+                "op": "lt",
+                "fact": "chanceOnPlanDate",
+                "value": 0.9
+              },
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 2
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "Two people must approve."
+            }
+          ]
+        }
+      ],
+      "problems": [],
+      "report": {
+        "conflicts": [],
+        "undecided": []
+      },
+      "reviewDigest": "70bb4695663ac0a21103c9d8d14e290b0f4a5b416bef7c7e5e1b41836a297451",
+      "plans": [
+        {
+          "id": "p1",
+          "facts": {
+            "chanceOnPlanDate": 0.86,
+            "chanceOnOriginalDate": 0.5,
+            "deadlineMoveDays": 0,
+            "changeCount": 1,
+            "unconfirmedOverlaps": 0,
+            "overtimeDays": 0,
+            "cost": null,
+            "scopeAuthorized": true,
+            "mandatoryScopeKept": true,
+            "withinEngineLimits": true,
+            "evidenceComplete": true,
+            "evidenceIsLive": true,
+            "evidenceAgeHours": 1,
+            "receiptVerified": null,
+            "approvalsRecorded": 0,
+            "proposerApproved": false
+          },
+          "outcome": "SATISFIED",
+          "eligibility": "ELIGIBLE",
+          "withheldBy": [],
+          "authorization": {
+            "state": "NOT_AUTHORIZED",
+            "approvalsRequired": 2,
+            "outstanding": [
+              "king.approval-human",
+              "limits.approval",
+              "two-people"
+            ]
+          },
+          "trace": [
+            {
+              "ruleId": "king.scope-authorized",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-complete",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-fresh",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.engine-limits",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.overlap-confirmed",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.original-date-shown",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": false,
+              "outcome": null
+            },
+            {
+              "ruleId": "king.approval-independent",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.approval-human",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.chance",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.mandatory-scope",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.capacity",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.approval",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "enough-chance",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "two-people",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            }
+          ],
+          "digest": "da0ad0aca14b062069e511a76a62a1a628763ddf1b18562c6687cfdfd0c6becf"
+        },
+        {
+          "id": "p2",
+          "facts": {
+            "chanceOnPlanDate": 0.6,
+            "chanceOnOriginalDate": 0.5,
+            "deadlineMoveDays": 0,
+            "changeCount": 1,
+            "unconfirmedOverlaps": 0,
+            "overtimeDays": 0,
+            "cost": null,
+            "scopeAuthorized": true,
+            "mandatoryScopeKept": true,
+            "withinEngineLimits": true,
+            "evidenceComplete": true,
+            "evidenceIsLive": true,
+            "evidenceAgeHours": 1,
+            "receiptVerified": null,
+            "approvalsRecorded": 0,
+            "proposerApproved": false
+          },
+          "outcome": "VIOLATED",
+          "eligibility": "WITHHELD",
+          "withheldBy": [
+            "limits.chance",
+            "enough-chance"
+          ],
+          "authorization": {
+            "state": "NOT_AUTHORIZED",
+            "approvalsRequired": 2,
+            "outstanding": [
+              "king.approval-human",
+              "limits.approval",
+              "two-people"
+            ]
+          },
+          "trace": [
+            {
+              "ruleId": "king.scope-authorized",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-complete",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-fresh",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.engine-limits",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.overlap-confirmed",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.original-date-shown",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": false,
+              "outcome": null
+            },
+            {
+              "ruleId": "king.approval-independent",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.approval-human",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.chance",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.mandatory-scope",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.capacity",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.approval",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "enough-chance",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "two-people",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            }
+          ],
+          "digest": "905ec76d10267499ae1e8ca587fbc4ff45b730c61d1c15cf150cd4c9fcd06055"
+        }
+      ]
+    },
+    "formal": {
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "leanCommit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "kernelReplayClaimed": "passed",
+      "digests": {
+        "model": "12682e4f7fc18594496e30934b437594df222c52df4f776d58a55c3cb3b8516a",
+        "implementation": "110656fdc96cebe50ec1611184676361907a6772659a3460d080989bd3825e28",
+        "protocol": "940e103fbc09bfe7e7f876469edf40a12985d033a88469f1ce412ce64b1e80e4"
+      },
+      "assumptions": [
+        "Facts and rules are normalized typed inputs. Numeric ordering covers finite binary64 values. Mandatory rules are supplied by the Lean model.",
+        "TypeScript supplies normalized supplemental rules, policy problems and detected conflict groups. Conflict search completeness, parser correctness and source authenticity are outside the proofs.",
+        "Approval gate results are trusted inputs from the modeled-plan workflow. Jira identity, permissions, receipt recomputation, time, transaction isolation and replay enforcement are runtime responsibilities.",
+        "Proofs exclude sandbox label execution and rollback, numerical forecasting, receipt cryptography and hosted behavior."
+      ],
+      "evidence": {
+        "policyCases": 190,
+        "approvalCases": 90,
+        "parserRejections": 3,
+        "negativeProofs": 6,
+        "mutationTests": [
+          {
+            "id": "omit-large-contradictions",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard",
+              "four-way-contradiction"
+            ]
+          },
+          {
+            "id": "require-every-guard-for-large-group",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "mark-inactive-conflict-rows",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "unknown-guard-becomes-inactive",
+            "witnesses": [
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "ignore-missing-explicit-evidence",
+            "witnesses": [
+              "missing-explicit-evidence"
+            ]
+          },
+          {
+            "id": "ignore-unresolved-approval",
+            "witnesses": [
+              "unknown-approval"
+            ]
+          },
+          {
+            "id": "omit-built-in-rules",
+            "witnesses": [
+              "absent-mandatory-scope"
+            ]
+          }
+        ],
+        "packRoundTrips": 190,
+        "caseDigest": "88853c145d55032288f258772c6b66a25c57cd57f33fab3558622687eb48292b",
+        "policyComparison": "Outcome, eligibility, approval status and ordered rule result/applicability. Conflict groups are an explicit input.",
+        "approvalComparison": "Pure planApprovalProblem guard only. Transition and trusted gate correspondence is by source inspection and runtime tests.",
+        "manifestTamperingTests": [
+          "statement",
+          "approvedAxiomList",
+          "unexpectedAxiom",
+          "theoremStatus",
+          "kernelReplay",
+          "policyCases",
+          "approvalCases",
+          "negativeCases",
+          "caseDigest",
+          "temporalCounterexample",
+          "temporalFixpoint",
+          "temporalSurvivor",
+          "temporalLiveness",
+          "temporalDifferential"
+        ]
+      },
+      "policyTheorems": [
+        {
+          "id": "Assurance.eligibilitySoundness",
+          "family": "policy-authorization",
+          "statement": "Assurance.eligibilitySoundness (problems : Bool) (rows : List Trace) (pass : eligible problems rows = true) :\n  problems = false ∧ ∀ (row : Trace), row ∈ rows → withholding row = false",
+          "summary": "Eligibility requires a valid policy and no withholding row.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingFlagIsUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingFlagIsUnknown (facts : Facts) (name : String) (expected : Bool)\n  (missing : facts.flags name = Evidence.missing) : truth facts (Condition.flag name expected) = Truth.unknown",
+          "summary": "A typed missing Boolean fact gives UNKNOWN in an atomic test.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingNumberIsUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingNumberIsUnknown (facts : Facts) (name : String) (op : Comparison) (threshold : Int)\n  (missing : facts.numbers name = Evidence.missing) : truth facts (Condition.number name op threshold) = Truth.unknown",
+          "summary": "A typed missing numeric fact gives UNKNOWN in an atomic comparison.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.unknownGuardProducesUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.unknownGuardProducesUnknown (facts : Facts) (rule : Rule) (guard : Condition)\n  (guarded : rule.guard = some guard) (unknown : truth facts guard = Truth.unknown) :\n  (evaluateRule facts rule).applies = none ∧ (evaluateRule facts rule).outcome = some Truth.unknown",
+          "summary": "An unknown guard produces an unresolved, UNKNOWN rule trace before conflict marking.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingRequiredProducesUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingRequiredProducesUnknown (facts : Facts) (rule : Rule) (item : Fact)\n  (applies : (Option.map (truth facts) rule.guard).getD Truth.yes = Truth.yes) (required : item ∈ rule.evidence)\n  (missing : evidenceState facts item = Truth.unknown)\n  (noConflict : (List.map (evidenceState facts) rule.evidence).contains Truth.conflict = false) :\n  (evaluateRule facts rule).outcome = some Truth.unknown",
+          "summary": "An applicable rule with missing required evidence and no conflicting required fact yields UNKNOWN before conflict marking.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.unknownEligibilityFailsClosed",
+          "family": "policy-authorization",
+          "statement": "Assurance.unknownEligibilityFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (stage : row.stage = Stage.eligibility) (unknown : row.outcome = some Truth.unknown) : eligible problems rows = false",
+          "summary": "An unknown eligibility rule withholds the candidate.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.conflictFailsClosed",
+          "family": "policy-authorization",
+          "statement": "Assurance.conflictFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (conflict : row.outcome = some Truth.conflict) : eligible problems rows = false",
+          "summary": "A conflicting rule withholds the candidate at either stage.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.mandatoryMonotonicity",
+          "family": "policy-authorization",
+          "statement": "Assurance.mandatoryMonotonicity (problems : Bool) (required additional : List Trace)\n  (pass : eligible problems (required ++ additional) = true) : eligible problems required = true",
+          "summary": "Appending rule results cannot turn failed mandatory eligibility into a pass. Narrowing individual thresholds and changing facts are outside this claim.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.deterministicEvaluation",
+          "family": "policy-authorization",
+          "statement": "Assurance.deterministicEvaluation (facts : Facts) (rules : List Rule) (groups : List (List String))\n  (first second : List Trace) (one : evaluate facts rules groups = first) (two : evaluate facts rules groups = second) :\n  first = second",
+          "summary": "Functional uniqueness only: two outputs of the same Lean evaluation on identical inputs are equal.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.mandatoryNonBypass",
+          "family": "policy-authorization",
+          "statement": "Assurance.mandatoryNonBypass (facts : Facts) (extra : List Rule) (groups : List (List String)) (problems : Bool)\n  (rule : Rule) (member : rule ∈ mandatoryRules) (failure : withholding (evaluateRule facts rule) = true) :\n  eligible problems (evaluate facts extra groups) = false",
+          "summary": "Any failing withholding rule in the built-in list still withholds after adding rules or marking conflicts.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.symbolicAuthorizationSafety",
+          "family": "policy-authorization",
+          "statement": "Assurance.symbolicAuthorizationSafety (problems : Bool) (rows : List Trace)\n  (recorded : approvalsRecorded problems rows = true) :\n  eligible problems rows = true ∧ ∀ (row : Trace), row ∈ rows → outstanding row = false",
+          "summary": "The symbolic approvals-recorded result implies eligibility and no outstanding approval rule.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.authorizationSafety",
+          "family": "policy-authorization",
+          "statement": "Assurance.authorizationSafety (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (accepted : nextApproval plan actor now dual checks evidence = some Status.approved) :\n  gate checks = true ∧ approvalProblem plan actor now = none ∧ evidence = Freshness.current",
+          "summary": "Model-plan approval requires passing the trusted server gates, current visible evidence and no local approval problem.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.distinctDualApproval",
+          "family": "policy-authorization",
+          "statement": "Assurance.distinctDualApproval (plan : Plan) (actor previous : String) (now : Nat) (first : plan.approvers = [previous])\n  (allowed : approvalProblem plan actor now = none) : actor ≠ previous",
+          "summary": "With one prior approval, a candidate for the next approval cannot be that same account.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.dualApprovalHasTwoDistinctReviewers",
+          "family": "policy-authorization",
+          "statement": "Assurance.dualApprovalHasTwoDistinctReviewers (plan : Plan) (actor : String) (now : Nat) (checks : ApprovalChecks)\n  (evidence : Freshness) (pendingCount : plan.approvers.length < 2)\n  (priorIndependent : ∀ (reviewer : String), reviewer ∈ plan.approvers → reviewer ≠ plan.proposer)\n  (accepted : nextApproval plan actor now true checks evidence = some Status.approved) :\n  ∃ previous, plan.approvers = [previous] ∧ actor ≠ previous ∧ previous ≠ plan.proposer ∧ actor ≠ plan.proposer",
+          "summary": "Accepted dual approval with a valid pending approval count yields two distinct reviewers other than the proposer.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.legalApprovalTransition",
+          "family": "policy-authorization",
+          "statement": "Assurance.legalApprovalTransition (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (target : Status) (step : nextApproval plan actor now dual checks evidence = some target) :\n  Legal plan.status target",
+          "summary": "Modeled approval leaves pending only for approved, expired or stale, or remains pending.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.legalRejectionTransition",
+          "family": "policy-authorization",
+          "statement": "Assurance.legalRejectionTransition (status : Status) (checks : ApprovalChecks) (target : Status)\n  (step : nextRejection status checks = some target) : Legal status target",
+          "summary": "Modeled rejection can move only from pending to rejected.",
+          "axioms": [
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        }
+      ],
+      "temporalTheorems": [
+        {
+          "id": "Assurance.terminalAbsorbing",
+          "family": "temporal-model",
+          "statement": "Assurance.terminalAbsorbing (r : Run) (e : Ev) (h : terminal r.life = true) : step r e = none",
+          "summary": "Temporal model: rejected, expired, rolled-back, failed and conflict decisions accept no further event.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.approvalNeedsOpenPending",
+          "family": "temporal-model",
+          "statement": "Assurance.approvalNeedsOpenPending (r t : Run) (actor : String) (reached : Bool) (now : Nat)\n  (h : step r (Ev.approve actor reached now) = some t) :\n  r.life = Life.pending ∧ now < r.expiresAt ∧ ¬actor ∈ r.approvers",
+          "summary": "Temporal model: an approval is recorded only while the decision is pending, before its expiry, from an account not already recorded.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.executionNeedsApproval",
+          "family": "temporal-model",
+          "statement": "Assurance.executionNeedsApproval (r t : Run) (now : Nat) (h : step r (Ev.intent now) = some t) :\n  r.life = Life.approved ∧ now < r.expiresAt ∧ r.need ≤ r.approvers.length",
+          "summary": "Temporal model: execution starts only from approved, before expiry, with the required number of approvals recorded.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.rollbackNeedsSettled",
+          "family": "temporal-model",
+          "statement": "Assurance.rollbackNeedsSettled (r t : Run) (now : Nat) (h : step r (Ev.undoIntent now) = some t) :\n  settled r.life = true ∧ r.undo = Undo.idle",
+          "summary": "Temporal model: a rollback starts only from executed or partial with no earlier rollback.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.statusNeverGoesDown",
+          "family": "temporal-model",
+          "statement": "Assurance.statusNeverGoesDown (r t : Run) (e : Ev) (h : step r e = some t) : t.life = r.life ∨ rank r.life < rank t.life",
+          "summary": "Temporal model: every event keeps the status or moves it up the lifecycle order, so no status repeats.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.termsNeverChange",
+          "family": "temporal-model",
+          "statement": "Assurance.termsNeverChange (r t : Run) (e : Ev) (h : step r e = some t) :\n  t.need = r.need ∧ t.independent = r.independent ∧ t.expiresAt = r.expiresAt",
+          "summary": "Temporal model: required approvals, independence and expiry are never changed by an event.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.approvalsBeforeProgress",
+          "family": "temporal-model",
+          "statement": "Assurance.approvalsBeforeProgress (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (p : progressed r.life = true) : start.need ≤ r.approvers.length",
+          "summary": "Temporal model: every reachable approved, executing, executed, partial, rolled-back, conflict or failed decision has at least the saved number of approvals.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.reviewersAreDistinct",
+          "family": "temporal-model",
+          "statement": "Assurance.reviewersAreDistinct (start r : Run) (hs : Fresh start) (h : Reach start r) : r.approvers.Nodup",
+          "summary": "Temporal model: no account is recorded twice as an approver on any reachable decision.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.proposerNeverApproves",
+          "family": "temporal-model",
+          "statement": "Assurance.proposerNeverApproves (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (ind : start.independent = true) : ¬r.proposer ∈ r.approvers",
+          "summary": "Temporal model: when independent approval is saved, the proposer is never among the approvers of a reachable decision.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.rolledBackWasVerified",
+          "family": "temporal-model",
+          "statement": "Assurance.rolledBackWasVerified (start r : Run) (hs : Fresh start) (h : Reach start r) (rb : r.life = Life.rolledBack) :\n  r.undo = Undo.verified",
+          "summary": "Temporal model: a reachable rolled-back decision has a verified rollback result.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        }
+      ],
+      "provenance": "The Lean 4 kernel checked these statements about a model when the app was built (formal-assurance/verify.sh). The kernel was not run again to make this passport, and this passport does not contain the proofs."
+    },
+    "audit": {
+      "tenantId": "tenant-fixture",
+      "head": {
+        "sequence": 9,
+        "headHash": "43d84706e7e55896330ff2148ba36d3ceb4276cf08bcee88625bb564d4288277"
+      },
+      "events": [
+        {
+          "decisionId": "decision-single",
+          "operationId": null,
+          "actorAccountId": "acct-proposer",
+          "eventType": "PROPOSED",
+          "occurredAt": "2026-12-12T10:00:00.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": null,
+          "after": null,
+          "outcome": "pending approval",
+          "sequence": 1,
+          "tenantId": "tenant-fixture",
+          "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "eventHash": "92fbc130253b30b7ddd347bb063f5ffffa22e1690332c168a93ba89dd5e8aece"
+        },
+        {
+          "decisionId": "decision-single",
+          "operationId": null,
+          "actorAccountId": "acct-proposer",
+          "eventType": "APPROVAL_RECORDED",
+          "occurredAt": "2026-12-12T10:00:05.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": null,
+          "after": null,
+          "outcome": "APPROVED",
+          "sequence": 2,
+          "tenantId": "tenant-fixture",
+          "previousHash": "92fbc130253b30b7ddd347bb063f5ffffa22e1690332c168a93ba89dd5e8aece",
+          "eventHash": "aaf5ea5ea27ecff4df233877a7aeeea607c85be34882873c97e1a494749414d9"
+        },
+        {
+          "decisionId": "decision-single",
+          "operationId": "33089058f448262dc55516d4e34ed1e4e66983cea143545cc727e1f1301d359d",
+          "actorAccountId": "acct-proposer",
+          "eventType": "EXECUTION_INTENT",
+          "occurredAt": "2026-12-12T10:00:10.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "old"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "after": null,
+          "outcome": "33089058f448262dc55516d4e34ed1e4e66983cea143545cc727e1f1301d359d",
+          "sequence": 3,
+          "tenantId": "tenant-fixture",
+          "previousHash": "aaf5ea5ea27ecff4df233877a7aeeea607c85be34882873c97e1a494749414d9",
+          "eventHash": "c00e271af498eb66144ebf14f96a00e9016dc61e3c6b338182d60e06ee953cdb"
+        },
+        {
+          "decisionId": "decision-single",
+          "operationId": "33089058f448262dc55516d4e34ed1e4e66983cea143545cc727e1f1301d359d",
+          "actorAccountId": "acct-proposer",
+          "eventType": "EXECUTION_RESULT",
+          "occurredAt": "2026-12-12T10:00:10.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "old"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "after": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "new"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "outcome": "EXECUTED",
+          "sequence": 4,
+          "tenantId": "tenant-fixture",
+          "previousHash": "c00e271af498eb66144ebf14f96a00e9016dc61e3c6b338182d60e06ee953cdb",
+          "eventHash": "e51482715311ff46c4fae554eff8198a1230503e4d4527c97407a434625e357f"
+        },
+        {
+          "decisionId": "decision-single",
+          "operationId": "33089058f448262dc55516d4e34ed1e4e66983cea143545cc727e1f1301d359d",
+          "actorAccountId": "acct-proposer",
+          "eventType": "ROLLBACK_INTENT",
+          "occurredAt": "2026-12-12T10:00:15.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "new"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "after": null,
+          "outcome": "rollback intent",
+          "sequence": 5,
+          "tenantId": "tenant-fixture",
+          "previousHash": "e51482715311ff46c4fae554eff8198a1230503e4d4527c97407a434625e357f",
+          "eventHash": "21124efe749d50c59e3bac8b0ec6fd5ec01f13bba1ce4344f9a9386fe5fa67f6"
+        },
+        {
+          "decisionId": "decision-single",
+          "operationId": "33089058f448262dc55516d4e34ed1e4e66983cea143545cc727e1f1301d359d",
+          "actorAccountId": "acct-proposer",
+          "eventType": "ROLLBACK_RESULT",
+          "occurredAt": "2026-12-12T10:00:15.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "before": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "new"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "after": [
+            {
+              "issueKey": "TGEXEC-1",
+              "projectKey": "TGEXEC",
+              "updatedAt": "2026-12-12T09:00:00Z",
+              "fields": {
+                "labels": [
+                  "old"
+                ],
+                "priority": "2",
+                "duedate": null
+              }
+            }
+          ],
+          "outcome": "ROLLED_BACK",
+          "sequence": 6,
+          "tenantId": "tenant-fixture",
+          "previousHash": "21124efe749d50c59e3bac8b0ec6fd5ec01f13bba1ce4344f9a9386fe5fa67f6",
+          "eventHash": "2e89ba51ee1ddb1e2fcea377ba272d71d93693d3dc811a76d0005968b55b48af"
+        },
+        {
+          "decisionId": "decision-dual",
+          "operationId": null,
+          "actorAccountId": "acct-proposer",
+          "eventType": "PROPOSED",
+          "occurredAt": "2026-12-12T10:00:20.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+          "before": null,
+          "after": null,
+          "outcome": "pending approval",
+          "sequence": 7,
+          "tenantId": "tenant-fixture",
+          "previousHash": "2e89ba51ee1ddb1e2fcea377ba272d71d93693d3dc811a76d0005968b55b48af",
+          "eventHash": "952335b4967f66efaa0364e980c231e5bd0bd02870c2dca76246d5a74132649e"
+        },
+        {
+          "decisionId": "decision-dual",
+          "operationId": null,
+          "actorAccountId": "acct-approver-2",
+          "eventType": "APPROVAL_RECORDED",
+          "occurredAt": "2026-12-12T10:00:25.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+          "before": null,
+          "after": null,
+          "outcome": "PENDING_APPROVAL",
+          "sequence": 8,
+          "tenantId": "tenant-fixture",
+          "previousHash": "952335b4967f66efaa0364e980c231e5bd0bd02870c2dca76246d5a74132649e",
+          "eventHash": "e2749fd29c70b66213029fad5d89eccc6614ad5340cf5b7296094f8e5b8ef151"
+        },
+        {
+          "decisionId": "decision-dual",
+          "operationId": null,
+          "actorAccountId": "acct-approver-3",
+          "eventType": "APPROVAL_RECORDED",
+          "occurredAt": "2026-12-12T10:00:30.000Z",
+          "policyVersion": "policy-1",
+          "algorithmVersion": "algorithm-1",
+          "inputHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "planHash": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+          "before": null,
+          "after": null,
+          "outcome": "APPROVED",
+          "sequence": 9,
+          "tenantId": "tenant-fixture",
+          "previousHash": "e2749fd29c70b66213029fad5d89eccc6614ad5340cf5b7296094f8e5b8ef151",
+          "eventHash": "43d84706e7e55896330ff2148ba36d3ceb4276cf08bcee88625bb564d4288277"
+        }
+      ],
+      "records": [
+        {
+          "envelope": {
+            "schemaVersion": "phase4b-decision-1.1.0",
+            "decisionId": "decision-single",
+            "proposalVersion": 1,
+            "tenantId": "tenant-fixture",
+            "proposedByAccountId": "acct-proposer",
+            "actionKind": "decision-plan",
+            "projectKeys": [
+              "TGEXEC"
+            ],
+            "projectIds": [
+              "10001"
+            ],
+            "issueKeys": [
+              "TGEXEC-1"
+            ],
+            "issueIds": [
+              "201"
+            ],
+            "snapshotId": "snapshot-1",
+            "snapshotHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyVersion": "policy-1",
+            "policyHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "algorithmVersion": "algorithm-1",
+            "mathematicalEvidence": {
+              "engineVersion": "engine-1",
+              "inputHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "graphDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": "complete",
+              "forecastProduced": true,
+              "warnings": []
+            },
+            "utilityAssumptions": {
+              "kind": "none",
+              "units": null,
+              "description": "none"
+            },
+            "policyOutcome": "REQUIRE_APPROVAL",
+            "approvalMode": "single",
+            "expiresAt": "2027-01-01T00:00:00.000Z",
+            "changes": [
+              {
+                "issueKey": "TGEXEC-1",
+                "projectKey": "TGEXEC",
+                "field": "labels",
+                "before": [
+                  "old"
+                ],
+                "after": [
+                  "new"
+                ]
+              }
+            ],
+            "advisoryReferences": []
+          },
+          "decisionDigest": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+          "approvals": [
+            {
+              "accountId": "acct-proposer",
+              "decisionDigest": "3996c8ccf2f00372841b099b057f2106bee2bb3e691314bc60379c8d9cdd7a9d",
+              "proposalRevision": 1,
+              "approvedAt": "2026-12-12T10:00:05.000Z",
+              "replayKey": "359ddab44a8c59402b00ac9d6c68a57f3060f5d58598a4a77013bc603cc087e5"
+            }
+          ]
+        },
+        {
+          "envelope": {
+            "schemaVersion": "phase4b-decision-1.1.0",
+            "decisionId": "decision-dual",
+            "proposalVersion": 1,
+            "tenantId": "tenant-fixture",
+            "proposedByAccountId": "acct-proposer",
+            "actionKind": "decision-plan",
+            "projectKeys": [
+              "TGEXEC"
+            ],
+            "projectIds": [
+              "10001"
+            ],
+            "issueKeys": [
+              "TGEXEC-1"
+            ],
+            "issueIds": [
+              "201"
+            ],
+            "snapshotId": "snapshot-1",
+            "snapshotHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "policyVersion": "policy-1",
+            "policyHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "algorithmVersion": "algorithm-1",
+            "mathematicalEvidence": {
+              "engineVersion": "engine-1",
+              "inputHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "graphDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "state": "complete",
+              "forecastProduced": true,
+              "warnings": []
+            },
+            "utilityAssumptions": {
+              "kind": "none",
+              "units": null,
+              "description": "none"
+            },
+            "policyOutcome": "REQUIRE_DUAL_APPROVAL",
+            "approvalMode": "dual",
+            "expiresAt": "2027-01-01T00:00:00.000Z",
+            "changes": [
+              {
+                "issueKey": "TGEXEC-1",
+                "projectKey": "TGEXEC",
+                "field": "labels",
+                "before": [
+                  "old"
+                ],
+                "after": [
+                  "new"
+                ]
+              }
+            ],
+            "advisoryReferences": []
+          },
+          "decisionDigest": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+          "approvals": [
+            {
+              "accountId": "acct-approver-2",
+              "decisionDigest": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+              "proposalRevision": 1,
+              "approvedAt": "2026-12-12T10:00:25.000Z",
+              "replayKey": "dce148dea0ea388970193d86ffb4fb82ed2ab934dd6c18440e703a3382f7231c"
+            },
+            {
+              "accountId": "acct-approver-3",
+              "decisionDigest": "1c9f8cf4ee4f5da0806728ed585bb56b3535a1f4df0b7dbef1b63e1d2a01001c",
+              "proposalRevision": 1,
+              "approvedAt": "2026-12-12T10:00:30.000Z",
+              "replayKey": "34985fbe592f45a988e3825c16e9be39bf64fc95dc0a667d3ae9cb90983c1773"
+            }
+          ]
+        }
+      ]
+    },
+    "temporal": {
+      "report": {
+        "schemaVersion": "king-temporal-verification-1",
+        "verdict": "PASS",
+        "valid": true,
+        "eventsChecked": 9,
+        "administrativeEvents": 0,
+        "decisions": [
+          {
+            "decisionId": "decision-single",
+            "family": "decision",
+            "events": 6,
+            "finalStatus": "ROLLED_BACK",
+            "valid": true
+          },
+          {
+            "decisionId": "decision-dual",
+            "family": "decision",
+            "events": 3,
+            "finalStatus": "APPROVED",
+            "valid": true
+          }
+        ],
+        "violations": [],
+        "notVerified": []
+      },
+      "evidence": [
+        {
+          "decisionId": "decision-dual",
+          "status": "BOUND",
+          "checks": [
+            {
+              "name": "RECORD",
+              "status": "BOUND",
+              "detail": "A saved record was read for this decision."
+            },
+            {
+              "name": "TENANT",
+              "status": "BOUND",
+              "detail": "The record and every audit event belong to this tenant."
+            },
+            {
+              "name": "DIGEST",
+              "status": "BOUND",
+              "detail": "The saved envelope hashes to the digest that every audit event carries."
+            },
+            {
+              "name": "VERSION",
+              "status": "BOUND",
+              "detail": "Envelope version, policy version, algorithm version and snapshot hash agree with the ledger."
+            },
+            {
+              "name": "APPROVAL_IDENTITIES",
+              "status": "BOUND",
+              "detail": "2 approver identities match between the record and the ledger."
+            },
+            {
+              "name": "TIMESTAMPS",
+              "status": "BOUND",
+              "detail": "Event times are in order and match the saved approval times within one minute."
+            },
+            {
+              "name": "EXPIRY",
+              "status": "BOUND",
+              "detail": "The expiry comes from the envelope that the ledger binds."
+            }
+          ],
+          "context": {
+            "requiredApprovals": 2,
+            "expiresAt": "2027-01-01T00:00:00.000Z"
+          }
+        },
+        {
+          "decisionId": "decision-single",
+          "status": "BOUND",
+          "checks": [
+            {
+              "name": "RECORD",
+              "status": "BOUND",
+              "detail": "A saved record was read for this decision."
+            },
+            {
+              "name": "TENANT",
+              "status": "BOUND",
+              "detail": "The record and every audit event belong to this tenant."
+            },
+            {
+              "name": "DIGEST",
+              "status": "BOUND",
+              "detail": "The saved envelope hashes to the digest that every audit event carries."
+            },
+            {
+              "name": "VERSION",
+              "status": "BOUND",
+              "detail": "Envelope version, policy version, algorithm version and snapshot hash agree with the ledger."
+            },
+            {
+              "name": "APPROVAL_IDENTITIES",
+              "status": "BOUND",
+              "detail": "1 approver identity matches between the record and the ledger."
+            },
+            {
+              "name": "TIMESTAMPS",
+              "status": "BOUND",
+              "detail": "Event times are in order and match the saved approval times within one minute."
+            },
+            {
+              "name": "EXPIRY",
+              "status": "BOUND",
+              "detail": "The expiry comes from the envelope that the ledger binds."
+            }
+          ],
+          "context": {
+            "requiredApprovals": 1,
+            "expiresAt": "2027-01-01T00:00:00.000Z"
+          }
+        }
+      ],
+      "exploration": {
+        "schemaVersion": "king-temporal-run-1",
+        "bounds": {
+          "explorationDepth": 7,
+          "mutationDepth": 6,
+          "maxStatesPerWorkflow": 40000,
+          "actors": [
+            "proposer",
+            "a",
+            "b"
+          ],
+          "clockReadings": 3
+        },
+        "explorations": [
+          {
+            "id": "decision-single",
+            "workflow": "sandbox decision, single approval",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "approve(a,x)",
+              "approve(a,y)",
+              "approve(b,x)",
+              "reject(a)",
+              "execute(k1)",
+              "execute(k2)",
+              "reconcile",
+              "rollback",
+              "clock+31s",
+              "clock+2h",
+              "jira:fail-writes",
+              "jira:external-edit",
+              "policy:change"
+            ],
+            "depth": 7,
+            "states": 2616,
+            "transitions": 23985,
+            "fixpoint": false,
+            "truncatedByStateLimit": false,
+            "errorCodes": {
+              "NOT_FOUND": 216,
+              "DUPLICATE_DECISION": 1040,
+              "POLICY_OR_APPROVAL_STALE": 2974,
+              "INVALID_STATE": 9570,
+              "POLICY_BLOCKED": 547,
+              "DECISION_EXPIRED": 2879,
+              "STALE_SNAPSHOT": 64,
+              "ROLLBACK_CONFLICT": 1456,
+              "EXECUTION_STILL_PENDING": 104
+            },
+            "eventTypes": {
+              "PROPOSED": 12,
+              "APPROVAL_RECORDED": 48,
+              "REJECTED": 24,
+              "EXECUTION_INTENT": 64,
+              "EXECUTION_RESULT": 32,
+              "EXPIRED": 192,
+              "ROLLBACK_INTENT": 264,
+              "ROLLBACK_RESULT": 264,
+              "EXECUTION_RECONCILIATION_REQUIRED": 32,
+              "ROLLBACK_CONFLICT": 176,
+              "EXECUTION_RECONCILED": 72
+            },
+            "counterexample": null
+          },
+          {
+            "id": "decision-dual",
+            "workflow": "sandbox decision, dual approval",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "approve(a,x)",
+              "approve(a,y)",
+              "approve(b,x)",
+              "reject(a)",
+              "execute(k1)",
+              "execute(k2)",
+              "reconcile",
+              "rollback",
+              "clock+31s",
+              "clock+2h",
+              "jira:fail-writes",
+              "jira:external-edit",
+              "policy:change"
+            ],
+            "depth": 7,
+            "states": 2347,
+            "transitions": 19515,
+            "fixpoint": false,
+            "truncatedByStateLimit": false,
+            "errorCodes": {
+              "NOT_FOUND": 216,
+              "DUPLICATE_DECISION": 851,
+              "SELF_APPROVAL_NOT_ALLOWED": 210,
+              "POLICY_OR_APPROVAL_STALE": 2470,
+              "INVALID_STATE": 7130,
+              "POLICY_BLOCKED": 438,
+              "REPLAY_OR_DUPLICATE_APPROVER": 80,
+              "DECISION_EXPIRED": 3495,
+              "STALE_SNAPSHOT": 80,
+              "ROLLBACK_CONFLICT": 200,
+              "EXECUTION_STILL_PENDING": 56
+            },
+            "eventTypes": {
+              "PROPOSED": 12,
+              "APPROVAL_RECORDED": 100,
+              "REJECTED": 120,
+              "EXPIRED": 374,
+              "EXECUTION_INTENT": 80,
+              "EXECUTION_RESULT": 40,
+              "ROLLBACK_INTENT": 208,
+              "ROLLBACK_RESULT": 208,
+              "EXECUTION_RECONCILIATION_REQUIRED": 40,
+              "ROLLBACK_CONFLICT": 72,
+              "EXECUTION_RECONCILED": 16
+            },
+            "counterexample": null
+          },
+          {
+            "id": "decision-multi",
+            "workflow": "sandbox decision, two fields, single approval",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "approve(a,x)",
+              "approve(a,y)",
+              "approve(b,x)",
+              "reject(a)",
+              "execute(k1)",
+              "execute(k2)",
+              "reconcile",
+              "rollback",
+              "clock+31s",
+              "clock+2h",
+              "jira:fail-writes",
+              "jira:external-edit",
+              "policy:change",
+              "jira:partial-write"
+            ],
+            "depth": 7,
+            "states": 5455,
+            "transitions": 44800,
+            "fixpoint": false,
+            "truncatedByStateLimit": false,
+            "errorCodes": {
+              "NOT_FOUND": 432,
+              "DUPLICATE_DECISION": 1919,
+              "POLICY_OR_APPROVAL_STALE": 5168,
+              "INVALID_STATE": 16621,
+              "POLICY_BLOCKED": 857,
+              "DECISION_EXPIRED": 4850,
+              "STALE_SNAPSHOT": 128,
+              "ROLLBACK_CONFLICT": 1736,
+              "EXECUTION_STILL_PENDING": 360
+            },
+            "eventTypes": {
+              "PROPOSED": 24,
+              "APPROVAL_RECORDED": 96,
+              "REJECTED": 48,
+              "EXECUTION_INTENT": 128,
+              "EXECUTION_RESULT": 32,
+              "EXPIRED": 364,
+              "ROLLBACK_INTENT": 456,
+              "ROLLBACK_RESULT": 456,
+              "EXECUTION_RECONCILIATION_REQUIRED": 96,
+              "ROLLBACK_CONFLICT": 240,
+              "EXECUTION_RECONCILED": 192
+            },
+            "counterexample": null
+          },
+          {
+            "id": "plan-single",
+            "workflow": "modeled plan, single approval",
+            "actions": [
+              "approve(proposer,x)",
+              "approve(a,x)",
+              "approve(a,y)",
+              "approve(b,x)",
+              "reject(a)",
+              "clock+2h",
+              "evidence:changed",
+              "evidence:hidden",
+              "evidence:current"
+            ],
+            "depth": 7,
+            "states": 60,
+            "transitions": 540,
+            "fixpoint": true,
+            "truncatedByStateLimit": false,
+            "errorCodes": {
+              "SELF_APPROVAL_NOT_ALLOWED": 6,
+              "INVALID_STATE": 270,
+              "DECISION_EXPIRED": 99,
+              "STALE_EVIDENCE": 183,
+              "PLAN_EVIDENCE_NOT_VISIBLE": 3
+            },
+            "eventTypes": {
+              "PLAN_APPROVAL_RECORDED": 3,
+              "PLAN_REJECTED": 6,
+              "PLAN_EXPIRED": 9,
+              "PLAN_STALE": 3
+            },
+            "counterexample": null
+          },
+          {
+            "id": "plan-dual",
+            "workflow": "modeled plan, dual approval",
+            "actions": [
+              "approve(proposer,x)",
+              "approve(a,x)",
+              "approve(a,y)",
+              "approve(b,x)",
+              "reject(a)",
+              "clock+2h",
+              "evidence:changed",
+              "evidence:hidden",
+              "evidence:current"
+            ],
+            "depth": 7,
+            "states": 147,
+            "transitions": 1323,
+            "fixpoint": true,
+            "truncatedByStateLimit": false,
+            "errorCodes": {
+              "SELF_APPROVAL_NOT_ALLOWED": 24,
+              "DUPLICATE_APPROVER": 30,
+              "INVALID_STATE": 615,
+              "DECISION_EXPIRED": 231,
+              "STALE_EVIDENCE": 427,
+              "PLAN_EVIDENCE_NOT_VISIBLE": 7
+            },
+            "eventTypes": {
+              "PLAN_APPROVAL_RECORDED": 7,
+              "PLAN_REJECTED": 24,
+              "PLAN_EXPIRED": 21,
+              "PLAN_STALE": 7
+            },
+            "counterexample": null
+          }
+        ],
+        "simulation": {
+          "realSteps": 209,
+          "distinctObserved": 209,
+          "unmatched": [],
+          "tableEventsObserved": 15,
+          "tableEvents": 16,
+          "tableEventsNotObserved": [
+            "plan:PLAN_PROPOSED"
+          ]
+        },
+        "mutations": [
+          {
+            "id": "decision-self-approval",
+            "description": "Drop the proposer check when approving a sandbox decision.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, dual approval",
+            "invariant": "temporal:SELF_APPROVAL",
+            "actions": [
+              "propose",
+              "approve(proposer,x)"
+            ],
+            "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, dual approval",
+              "invariant": "temporal:SELF_APPROVAL",
+              "actions": [
+                "propose",
+                "approve(proposer,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T4",
+                  "code": "SELF_APPROVAL",
+                  "name": "Proposer does not approve"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+              },
+              "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+            }
+          },
+          {
+            "id": "decision-duplicate-reviewer",
+            "description": "Allow the same account to approve twice with a fresh replay key.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, dual approval",
+            "invariant": "temporal:DUPLICATE_REVIEWER",
+            "actions": [
+              "propose",
+              "approve(a,x)",
+              "approve(a,y)"
+            ],
+            "explanation": "Account acct-a was recorded as an approver a second time.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, dual approval",
+              "invariant": "temporal:DUPLICATE_REVIEWER",
+              "actions": [
+                "propose",
+                "approve(a,x)",
+                "approve(a,y)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T3",
+                  "code": "DUPLICATE_REVIEWER",
+                  "name": "Distinct reviewers"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 2,
+                "sequence": 3,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [
+                    "acct-a"
+                  ],
+                  "rollback": "none"
+                },
+                "explanation": "Account acct-a was recorded as an approver a second time."
+              },
+              "explanation": "Account acct-a was recorded as an approver a second time."
+            }
+          },
+          {
+            "id": "decision-dual-as-single",
+            "description": "Mark a dual-approval decision approved after one approval.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, dual approval",
+            "invariant": "temporal:APPROVAL_BYPASS",
+            "actions": [
+              "propose",
+              "approve(a,x)"
+            ],
+            "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, dual approval",
+              "invariant": "temporal:APPROVAL_BYPASS",
+              "actions": [
+                "propose",
+                "approve(a,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T2",
+                  "code": "APPROVAL_BYPASS",
+                  "name": "No approval bypass"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+              },
+              "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+            }
+          },
+          {
+            "id": "decision-approval-after-expiry",
+            "description": "Accept an approval after the proposal expired.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, single approval",
+            "invariant": "temporal:EXPIRED_AUTHORIZATION",
+            "actions": [
+              "propose",
+              "clock+2h",
+              "approve(proposer,x)"
+            ],
+            "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, single approval",
+              "invariant": "temporal:EXPIRED_AUTHORIZATION",
+              "actions": [
+                "propose",
+                "clock+2h",
+                "approve(proposer,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T5",
+                  "code": "EXPIRED_AUTHORIZATION",
+                  "name": "No authority after expiry"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T02:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+              },
+              "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+            }
+          },
+          {
+            "id": "decision-execute-after-expiry",
+            "description": "Start execution after approval expired.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, single approval",
+            "invariant": "temporal:EXPIRED_AUTHORIZATION",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "clock+2h",
+              "execute(k1)"
+            ],
+            "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, single approval",
+              "invariant": "temporal:EXPIRED_AUTHORIZATION",
+              "actions": [
+                "propose",
+                "approve(proposer,x)",
+                "clock+2h",
+                "execute(k1)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T5",
+                  "code": "EXPIRED_AUTHORIZATION",
+                  "name": "No authority after expiry"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 2,
+                "sequence": 3,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "EXECUTION_INTENT",
+                    "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T02:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "APPROVED",
+                  "approvers": [
+                    "acct-proposer"
+                  ],
+                  "rollback": "none"
+                },
+                "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+              },
+              "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+            }
+          },
+          {
+            "id": "decision-silent-approval",
+            "description": "Approve without writing the audit event.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, single approval",
+            "invariant": "temporal:APPROVAL_BYPASS",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "execute(k1)"
+            ],
+            "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, single approval",
+              "invariant": "temporal:APPROVAL_BYPASS",
+              "actions": [
+                "propose",
+                "approve(proposer,x)",
+                "execute(k1)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T2",
+                  "code": "APPROVAL_BYPASS",
+                  "name": "No approval bypass"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "EXECUTION_INTENT",
+                    "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval."
+              },
+              "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval."
+            }
+          },
+          {
+            "id": "decision-rollback-any-status",
+            "description": "Allow rollback from any status that has an execution record.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, two fields, single approval",
+            "invariant": "temporal:INVALID_ROLLBACK",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "jira:partial-write",
+              "execute(k1)",
+              "rollback"
+            ],
+            "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, two fields, single approval",
+              "invariant": "temporal:INVALID_ROLLBACK",
+              "actions": [
+                "propose",
+                "approve(proposer,x)",
+                "jira:partial-write",
+                "execute(k1)",
+                "rollback"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T8",
+                  "code": "INVALID_ROLLBACK",
+                  "name": "Rollback only after verified execution"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 4,
+                "sequence": 5,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "EXECUTION_INTENT",
+                    "outcome": "8059f66fb74060ae83948bdbeb5d82cb049e246b3b1fba5fa6ffc7fdfe1e88da",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 3,
+                    "sequence": 4,
+                    "eventType": "EXECUTION_RECONCILIATION_REQUIRED",
+                    "outcome": "unresolved Jira state; ambiguous responses=1; unreadable issues=0",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 4,
+                    "sequence": 5,
+                    "eventType": "ROLLBACK_INTENT",
+                    "outcome": "rollback intent",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "EXECUTING",
+                  "approvers": [
+                    "acct-proposer"
+                  ],
+                  "rollback": "none"
+                },
+                "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it."
+              },
+              "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it."
+            }
+          },
+          {
+            "id": "decision-rollback-twice",
+            "description": "Allow a second rollback after a verified one.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "sandbox decision, single approval",
+            "invariant": "temporal:INVALID_ROLLBACK",
+            "actions": [
+              "propose",
+              "approve(proposer,x)",
+              "execute(k1)",
+              "rollback",
+              "rollback"
+            ],
+            "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "sandbox decision, single approval",
+              "invariant": "temporal:INVALID_ROLLBACK",
+              "actions": [
+                "propose",
+                "approve(proposer,x)",
+                "execute(k1)",
+                "rollback",
+                "rollback"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T8",
+                  "code": "INVALID_ROLLBACK",
+                  "name": "Rollback only after verified execution"
+                },
+                "decisionId": "decision-1",
+                "family": "decision",
+                "atIndex": 6,
+                "sequence": 7,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PROPOSED",
+                    "outcome": "pending approval",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "EXECUTION_INTENT",
+                    "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 3,
+                    "sequence": 4,
+                    "eventType": "EXECUTION_RESULT",
+                    "outcome": "EXECUTED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 4,
+                    "sequence": 5,
+                    "eventType": "ROLLBACK_INTENT",
+                    "outcome": "rollback intent",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 5,
+                    "sequence": 6,
+                    "eventType": "ROLLBACK_RESULT",
+                    "outcome": "ROLLED_BACK",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 6,
+                    "sequence": 7,
+                    "eventType": "ROLLBACK_CONFLICT",
+                    "outcome": "current field differs from recorded post-state",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "ROLLED_BACK",
+                  "approvers": [
+                    "acct-proposer"
+                  ],
+                  "rollback": "verified"
+                },
+                "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it."
+              },
+              "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it."
+            }
+          },
+          {
+            "id": "plan-duplicate-approver",
+            "description": "Drop the duplicate-approver rule for plans.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, dual approval",
+            "invariant": "temporal:DUPLICATE_REVIEWER",
+            "actions": [
+              "approve(a,x)",
+              "approve(a,y)"
+            ],
+            "explanation": "Account acct-a was recorded as an approver a second time.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, dual approval",
+              "invariant": "temporal:DUPLICATE_REVIEWER",
+              "actions": [
+                "approve(a,x)",
+                "approve(a,y)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T3",
+                  "code": "DUPLICATE_REVIEWER",
+                  "name": "Distinct reviewers"
+                },
+                "decisionId": "plan-1",
+                "family": "plan",
+                "atIndex": 2,
+                "sequence": 3,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PLAN_PROPOSED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [
+                    "acct-a"
+                  ],
+                  "rollback": "none"
+                },
+                "explanation": "Account acct-a was recorded as an approver a second time."
+              },
+              "explanation": "Account acct-a was recorded as an approver a second time."
+            }
+          },
+          {
+            "id": "plan-self-approval",
+            "description": "Drop the proposer rule for plans.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, single approval",
+            "invariant": "temporal:SELF_APPROVAL",
+            "actions": [
+              "approve(proposer,x)"
+            ],
+            "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, single approval",
+              "invariant": "temporal:SELF_APPROVAL",
+              "actions": [
+                "approve(proposer,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T4",
+                  "code": "SELF_APPROVAL",
+                  "name": "Proposer does not approve"
+                },
+                "decisionId": "plan-1",
+                "family": "plan",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PLAN_PROPOSED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+              },
+              "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+            }
+          },
+          {
+            "id": "plan-approval-after-expiry",
+            "description": "Drop the expiry rule for plans.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, single approval",
+            "invariant": "temporal:EXPIRED_AUTHORIZATION",
+            "actions": [
+              "clock+2h",
+              "approve(a,x)"
+            ],
+            "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, single approval",
+              "invariant": "temporal:EXPIRED_AUTHORIZATION",
+              "actions": [
+                "clock+2h",
+                "approve(a,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T5",
+                  "code": "EXPIRED_AUTHORIZATION",
+                  "name": "No authority after expiry"
+                },
+                "decisionId": "plan-1",
+                "family": "plan",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PLAN_PROPOSED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T02:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+              },
+              "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+            }
+          },
+          {
+            "id": "plan-approval-after-close",
+            "description": "Allow approving a plan that is no longer pending.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, single approval",
+            "invariant": "temporal:ILLEGAL_TRANSITION",
+            "actions": [
+              "approve(a,x)",
+              "approve(b,x)"
+            ],
+            "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, single approval",
+              "invariant": "temporal:ILLEGAL_TRANSITION",
+              "actions": [
+                "approve(a,x)",
+                "approve(b,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T1",
+                  "code": "ILLEGAL_TRANSITION",
+                  "name": "Legal transitions only"
+                },
+                "decisionId": "plan-1",
+                "family": "plan",
+                "atIndex": 2,
+                "sequence": 3,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PLAN_PROPOSED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 2,
+                    "sequence": 3,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-b",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "APPROVED",
+                  "approvers": [
+                    "acct-a"
+                  ],
+                  "rollback": "none"
+                },
+                "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED."
+              },
+              "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED."
+            }
+          },
+          {
+            "id": "plan-approve-on-stale-evidence",
+            "description": "Record an approval even when current evidence differs.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, single approval",
+            "invariant": "approval-on-stale-or-expired",
+            "actions": [
+              "evidence:changed",
+              "approve(a,x)"
+            ],
+            "explanation": "An approval was recorded approve(a,x) with evidence changed at clock 0.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, single approval",
+              "invariant": "approval-on-stale-or-expired",
+              "actions": [
+                "evidence:changed",
+                "approve(a,x)"
+              ],
+              "detail": [
+                "approve(a,x) with evidence changed at clock 0"
+              ],
+              "explanation": "An approval was recorded approve(a,x) with evidence changed at clock 0."
+            }
+          },
+          {
+            "id": "plan-dual-as-single",
+            "description": "Mark a dual-approval plan approved after one approval.",
+            "equivalent": null,
+            "killed": true,
+            "workflow": "modeled plan, dual approval",
+            "invariant": "temporal:APPROVAL_BYPASS",
+            "actions": [
+              "approve(a,x)"
+            ],
+            "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed.",
+            "counterexample": {
+              "schemaVersion": "king-temporal-counterexample-1",
+              "source": "bounded-exploration",
+              "workflow": "modeled plan, dual approval",
+              "invariant": "temporal:APPROVAL_BYPASS",
+              "actions": [
+                "approve(a,x)"
+              ],
+              "detail": {
+                "schemaVersion": "king-temporal-counterexample-1",
+                "property": {
+                  "id": "T2",
+                  "code": "APPROVAL_BYPASS",
+                  "name": "No approval bypass"
+                },
+                "decisionId": "plan-1",
+                "family": "plan",
+                "atIndex": 1,
+                "sequence": 2,
+                "trace": [
+                  {
+                    "index": 0,
+                    "sequence": 1,
+                    "eventType": "PLAN_PROPOSED",
+                    "outcome": "PENDING_APPROVAL",
+                    "actor": "acct-proposer",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "sequence": 2,
+                    "eventType": "PLAN_APPROVAL_RECORDED",
+                    "outcome": "APPROVED",
+                    "actor": "acct-a",
+                    "occurredAt": "2030-01-01T00:00:00.000Z"
+                  }
+                ],
+                "stateBefore": {
+                  "status": "PENDING_APPROVAL",
+                  "approvers": [],
+                  "rollback": "none"
+                },
+                "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+              },
+              "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+            }
+          }
+        ],
+        "randomReference": {
+          "cases": 3000,
+          "agree": 3000,
+          "nonEmpty": 692,
+          "lassoChecked": 692,
+          "seed": 20261217
+        },
+        "differential": {
+          "traces": 900,
+          "agree": 900,
+          "legal": 559,
+          "illegal": 341,
+          "seed": 20261217
+        },
+        "propertyList": [
+          {
+            "id": "B1",
+            "name": "Final statuses are absorbing",
+            "kind": "safety",
+            "statement": "Once a decision is REJECTED, EXPIRED, ROLLED_BACK, FAILED or CONFLICT (plans: also APPROVED or STALE), no later event changes its status.",
+            "families": [
+              "decision",
+              "plan"
+            ],
+            "guards": [
+              "GovernanceService.*",
+              "PlanApprovalService.*"
+            ]
+          },
+          {
+            "id": "B2",
+            "name": "No approval after a decision closed",
+            "kind": "safety",
+            "statement": "No approval is recorded once the decision is not waiting for approval.",
+            "families": [
+              "decision",
+              "plan"
+            ],
+            "guards": [
+              "planApprovalProblem",
+              "GovernanceService.approve"
+            ]
+          },
+          {
+            "id": "B3",
+            "name": "No execution without the required approvals",
+            "kind": "safety",
+            "statement": "The status never reaches EXECUTING, EXECUTED or ROLLED_BACK with fewer approvals than the proposal requires.",
+            "families": [
+              "decision"
+            ],
+            "guards": [
+              "GovernanceService.execute",
+              "approvalsMatchProposal"
+            ]
+          },
+          {
+            "id": "B4",
+            "name": "Rollback result follows a verified rollback",
+            "kind": "safety",
+            "statement": "ROLLED_BACK is reached only after a rollback intent and a verified result.",
+            "families": [
+              "decision"
+            ],
+            "guards": [
+              "GovernanceService.rollback",
+              "verifiedRollbackChanges"
+            ]
+          },
+          {
+            "id": "B5",
+            "name": "Rollback starts only from EXECUTED or PARTIAL",
+            "kind": "safety",
+            "statement": "A rollback intent is recorded only when the status is EXECUTED or PARTIAL.",
+            "families": [
+              "decision"
+            ],
+            "guards": [
+              "verifiedRollbackChanges"
+            ]
+          },
+          {
+            "id": "L1",
+            "name": "A pending decision is eventually closed or decided",
+            "kind": "liveness",
+            "statement": "Whenever a decision is waiting for approval, it later leaves that status.",
+            "families": [
+              "decision",
+              "plan"
+            ],
+            "guards": [
+              "GovernanceService.approve",
+              "PlanApprovalService.approve",
+              "planApprovalProblem"
+            ]
+          },
+          {
+            "id": "L2",
+            "name": "Execution eventually settles",
+            "kind": "liveness",
+            "statement": "Whenever a decision is EXECUTING, it later reaches EXECUTED, FAILED, PARTIAL or CONFLICT.",
+            "families": [
+              "decision"
+            ],
+            "guards": [
+              "GovernanceService.execute",
+              "GovernanceService.reconcile"
+            ]
+          },
+          {
+            "id": "L3",
+            "name": "A pending rollback eventually resolves",
+            "kind": "liveness",
+            "statement": "Whenever a rollback intent is recorded, a rollback result is later recorded.",
+            "families": [
+              "decision"
+            ],
+            "guards": [
+              "GovernanceService.rollback"
+            ]
+          }
+        ]
+      },
+      "assumptions": [
+        "The exploration covers a fixed set of actions up to a fixed depth. Three of the five workflows were not covered completely.",
+        "Liveness results hold only under weak fairness: time passes, a closed window is eventually recorded by an approval or execution attempt, Jira answers, and a started rollback finishes.",
+        "A trace check decides a rule only when the ledger and the bound decision record supply what the rule needs. Otherwise the answer is NOT_VERIFIED, never a pass.",
+        "A cut-off audit tail cannot be detected without a trusted copy of the head hash."
+      ]
+    },
+    "authorization": {
+      "decisions": [
+        {
+          "decisionId": "decision-dual",
+          "status": "BOUND",
+          "requiredApprovals": 2,
+          "approvalsRecorded": 2,
+          "approvers": [
+            "acct-approver-2",
+            "acct-approver-3"
+          ],
+          "proposer": "acct-proposer",
+          "expiresAt": "2027-01-01T00:00:00.000Z"
+        },
+        {
+          "decisionId": "decision-single",
+          "status": "BOUND",
+          "requiredApprovals": 1,
+          "approvalsRecorded": 1,
+          "approvers": [
+            "acct-proposer"
+          ],
+          "proposer": "acct-proposer",
+          "expiresAt": "2027-01-01T00:00:00.000Z"
+        }
+      ],
+      "executionAuthorization": "NOT_ESTABLISHED",
+      "statement": "These are recorded approvals. They are history, not permission. Whether a decision may run is decided live by the server."
+    },
+    "intelligence": {
+      "input": {
+        "graph": {
+          "capturedAt": "2026-12-12T09:00:00.000Z",
+          "issueKeys": [
+            "BEN-1",
+            "BEN-2",
+            "BEN-3"
+          ],
+          "doneKeys": [],
+          "dependencies": [
+            {
+              "predecessor": "BEN-1",
+              "successor": "BEN-2",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            },
+            {
+              "predecessor": "BEN-2",
+              "successor": "BEN-3",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            }
+          ],
+          "durationsByIssue": {
+            "BEN-1": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-1"
+            },
+            "BEN-2": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-2"
+            },
+            "BEN-3": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-3"
+            }
+          },
+          "deadline": "2026-12-30T23:59:59.000Z"
+        },
+        "seed": 77,
+        "scope": {
+          "BEN-1": "mandatory",
+          "BEN-2": "mandatory",
+          "BEN-3": "mandatory"
+        },
+        "candidates": [
+          {
+            "kind": "reduce-duration",
+            "issueKey": "BEN-1",
+            "days": 2,
+            "rationale": "Sample change."
+          },
+          {
+            "kind": "adjust-deadline",
+            "businessDays": 3,
+            "rationale": "Sample change."
+          }
+        ],
+        "maxSetSize": 2,
+        "objective": "least-change",
+        "constraints": {
+          "policy": {
+            "schemaVersion": "1.0.0",
+            "minDeadlineProbability": 0.8,
+            "protectMandatoryScope": true,
+            "maxOvertimeDays": 0,
+            "maxCostExposure": null,
+            "requiredApproval": "human",
+            "requireCompleteEvidence": true,
+            "requireVerifiedReceipt": false
+          },
+          "resources": {
+            "reductionDaysBudget": null,
+            "maxChanges": null,
+            "maxDeadlineMoveDays": null
+          },
+          "evidence": {
+            "requireMeasuredEstimates": false
+          },
+          "confirmedOverlaps": []
+        },
+        "evidenceSources": {
+          "BEN-1": "human-estimate",
+          "BEN-2": "human-estimate",
+          "BEN-3": "human-estimate"
+        },
+        "criticalKeys": [],
+        "retrievalState": "complete",
+        "live": false,
+        "utility": null
+      },
+      "result": {
+        "schema": "king-intelligence-result-1",
+        "algorithmVersion": "king-intelligence.1.1.0",
+        "state": "complete",
+        "reason": null,
+        "inputDigest": "57e129dc7661b66fbf9912a350485a652861b124515de068ac395f26e0c8a723",
+        "objective": "least-change",
+        "headline": "Proceed as planned: 100% chance against 80% required, evidence confidence SYNTHETIC.",
+        "decision": {
+          "kind": "NO_CHANGE",
+          "planId": "plan-00",
+          "label": "Proceed as planned",
+          "requiresHumanApproval": true,
+          "executes": false,
+          "reasons": [
+            "The plan as it stands is eligible and meets the required chance. No change is needed."
+          ]
+        },
+        "certificate": {
+          "exhaustive": true,
+          "poolSize": 2,
+          "maxSetSize": 2,
+          "plansEvaluated": 4,
+          "plansRefused": 0,
+          "plansEligible": 4,
+          "lattice": "Every combination of the 2 candidate change(s), from none up to 2 at a time (4 plans in all).",
+          "optimality": "The chosen plan is the best eligible plan inside this lattice, on these 1,000 seeded draws, by the objective \"least-change\". Plans outside the lattice, other change sizes, and other draws were not searched, so it is not a proof of global optimality."
+        },
+        "delivery": {
+          "chanceOriginal": 1,
+          "chancePlan": 1,
+          "samplingHalfWidth": 0,
+          "runs": 1000,
+          "seed": 77,
+          "basis": "Chance for plan-00 under the model."
+        },
+        "evidence": {
+          "level": "SYNTHETIC",
+          "openIssues": 3,
+          "measuredOpenIssues": 0,
+          "assumedOpenIssues": 3,
+          "singleValueOpenIssues": 0,
+          "measuredShare": 0,
+          "criticalOpen": 0,
+          "criticalMeasured": 0,
+          "retrievalComplete": true,
+          "live": false,
+          "drivers": [
+            "The evidence is a bundled synthetic scenario, not Jira.",
+            "3 open issue(s) use an assumed or missing duration."
+          ],
+          "meaning": "A rubric over how much of the model rests on Jira estimates, and whether those estimates carry a range. It is not a probability and says nothing about whether the estimates are right."
+        },
+        "baseline": {
+          "id": "plan-00",
+          "label": "No change",
+          "changes": [],
+          "changeCount": 0,
+          "deadlineMoveDays": 0,
+          "reductionDays": 0,
+          "deferredCount": 0,
+          "meanDays": 7.056065,
+          "p50Days": 7.036542,
+          "p80Days": 7.997612,
+          "chanceOriginal": 1,
+          "chancePlan": 1
+        },
+        "recommended": {
+          "id": "plan-00",
+          "label": "No change",
+          "changes": [],
+          "changeCount": 0,
+          "deadlineMoveDays": 0,
+          "reductionDays": 0,
+          "deferredCount": 0,
+          "meanDays": 7.056065,
+          "p50Days": 7.036542,
+          "p80Days": 7.997612,
+          "chanceOriginal": 1,
+          "chancePlan": 1
+        },
+        "eligible": [
+          {
+            "id": "plan-00",
+            "label": "No change",
+            "changes": [],
+            "changeCount": 0,
+            "deadlineMoveDays": 0,
+            "reductionDays": 0,
+            "deferredCount": 0,
+            "meanDays": 7.056065,
+            "p50Days": 7.036542,
+            "p80Days": 7.997612,
+            "chanceOriginal": 1,
+            "chancePlan": 1
+          },
+          {
+            "id": "plan-02",
+            "label": "Shorten BEN-1 by 2 days",
+            "changes": [
+              "Shorten BEN-1 by 2 days"
+            ],
+            "changeCount": 1,
+            "deadlineMoveDays": 0,
+            "reductionDays": 2,
+            "deferredCount": 0,
+            "meanDays": 5.391539,
+            "p50Days": 5.375775,
+            "p80Days": 6.275495,
+            "chanceOriginal": 1,
+            "chancePlan": 1
+          },
+          {
+            "id": "plan-01",
+            "label": "Move the deadline by 3 business days",
+            "changes": [
+              "Move the deadline by 3 business days"
+            ],
+            "changeCount": 1,
+            "deadlineMoveDays": 3,
+            "reductionDays": 0,
+            "deferredCount": 0,
+            "meanDays": 7.056065,
+            "p50Days": 7.036542,
+            "p80Days": 7.997612,
+            "chanceOriginal": 1,
+            "chancePlan": 1
+          },
+          {
+            "id": "plan-03",
+            "label": "Move the deadline by 3 business days + Shorten BEN-1 by 2 days",
+            "changes": [
+              "Move the deadline by 3 business days",
+              "Shorten BEN-1 by 2 days"
+            ],
+            "changeCount": 2,
+            "deadlineMoveDays": 3,
+            "reductionDays": 2,
+            "deferredCount": 0,
+            "meanDays": 5.391539,
+            "p50Days": 5.375775,
+            "p80Days": 6.275495,
+            "chanceOriginal": 1,
+            "chancePlan": 1
+          }
+        ],
+        "nearest": [],
+        "exclusions": [],
+        "refused": [],
+        "robustness": {
+          "state": "computed",
+          "algorithmVersion": "king-robustness.1.0.0",
+          "reason": null,
+          "subjectId": "plan-00",
+          "subject": {
+            "id": "plan-00",
+            "label": "No change",
+            "changes": [],
+            "changeCount": 0,
+            "deadlineMoveDays": 0,
+            "reductionDays": 0,
+            "deferredCount": 0,
+            "meanDays": 7.056065,
+            "p50Days": 7.036542,
+            "p80Days": 7.997612,
+            "chanceOriginal": 1,
+            "chancePlan": 1
+          },
+          "nominalChance": 1,
+          "rows": [
+            {
+              "axis": "estimate-scale",
+              "value": 1.1,
+              "label": "All estimates 10% longer",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-scale",
+              "value": 1.25,
+              "label": "All estimates 25% longer",
+              "chanceOriginal": 0.998,
+              "chancePlan": 0.998,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-scale",
+              "value": 1.5,
+              "label": "All estimates 50% longer",
+              "chanceOriginal": 0.919,
+              "chancePlan": 0.919,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-scale",
+              "value": 0.9,
+              "label": "All estimates 10% shorter",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-spread",
+              "value": 1.25,
+              "label": "Uncertainty around each estimate 25% wider",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-spread",
+              "value": 1.5,
+              "label": "Uncertainty 50% wider",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "estimate-spread",
+              "value": 2,
+              "label": "Uncertainty twice as wide",
+              "chanceOriginal": 0.987,
+              "chancePlan": 0.987,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "critical-slip",
+              "value": 1.25,
+              "label": "Critical-path issues 25% longer",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "critical-slip",
+              "value": 1.5,
+              "label": "Critical-path issues 50% longer",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "deadline-shift",
+              "value": -1,
+              "label": "The date is one business day earlier",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "deadline-shift",
+              "value": -2,
+              "label": "The date is two business days earlier",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            },
+            {
+              "axis": "deadline-shift",
+              "value": 1,
+              "label": "The date is one business day later",
+              "chanceOriginal": 1,
+              "chancePlan": 1,
+              "holds": true,
+              "bestId": "plan-00",
+              "stillBest": true
+            }
+          ],
+          "summary": {
+            "scenarios": 12,
+            "holds": 12,
+            "holdShare": 1,
+            "stableShare": 1,
+            "worstChance": 0.919,
+            "worstScenario": "All estimates 50% longer",
+            "breakpoints": [
+              {
+                "axis": "estimate-scale",
+                "firstFailingValue": null,
+                "label": "Holds at every tested value."
+              },
+              {
+                "axis": "estimate-spread",
+                "firstFailingValue": null,
+                "label": "Holds at every tested value."
+              },
+              {
+                "axis": "critical-slip",
+                "firstFailingValue": null,
+                "label": "Holds at every tested value."
+              },
+              {
+                "axis": "deadline-shift",
+                "firstFailingValue": null,
+                "label": "Holds at every tested value."
+              }
+            ]
+          },
+          "note": "Each row is a full re-simulation with the same seed. Robustness is the share of the declared scenarios in which the plan still meets the required chance. It is not a probability, and it says nothing about scenarios that were not tested."
+        },
+        "counterfactual": {
+          "state": "not-needed",
+          "algorithmVersion": "king-counterfactual.1.0.0",
+          "reason": "The decision is already successful: the plan as it stands is eligible and meets the required chance.",
+          "target": 0.8,
+          "baselineChance": 1,
+          "items": [],
+          "requiresConfirmation": [],
+          "none": null,
+          "bounds": {
+            "reductionStepDays": 0.5,
+            "reductionMaxDays": 20,
+            "pairStepDays": 1,
+            "pairMaxDays": 8,
+            "deadlineMaxBusinessDays": 30,
+            "pairDeadlineMaxBusinessDays": 5,
+            "screenedIssues": 6,
+            "deferredSetMax": 2,
+            "optionalIssuesConsidered": 6,
+            "linksConsidered": 6,
+            "maxChangesInOneAnswer": 2
+          },
+          "evaluations": 0,
+          "limitations": [
+            "The answer is the smallest change on a fixed grid of sizes (half a day for one change, one day for two, whole business days for the date). A smaller change between grid points is not searched.",
+            "Chances are estimated from 1,000 seeded runs. A plan that clears the required chance by less than the sampling margin shown may not clear it in a larger run.",
+            "Two changes are searched only when no single change is enough. Three or more changes are not searched here.",
+            "Only the changes you allowed are considered: faster work on issues with usable estimates, deferral of issues you marked optional, a later date within your limit, and links with a recorded reason. Other ways to recover are not considered, so \"nothing found\" never means \"impossible\".",
+            "A shorter duration is a hypothesis. TeamGuard cannot know that the work can be done faster. The team must confirm each change."
+          ]
+        },
+        "information": {
+          "state": "computed",
+          "algorithmVersion": "king-information.1.0.0",
+          "reason": null,
+          "unit": "probability of meeting each plan's date (no money, no invented weights)",
+          "evpi": 0,
+          "evpiAllPlans": 0,
+          "actions": {
+            "eligible": 4,
+            "total": 4
+          },
+          "issues": [
+            {
+              "issueKey": "BEN-1",
+              "source": "human-estimate",
+              "assumed": true,
+              "value": 0,
+              "state": "approximated",
+              "lowerBound": 0,
+              "upperBound": 0
+            },
+            {
+              "issueKey": "BEN-2",
+              "source": "human-estimate",
+              "assumed": true,
+              "value": 0,
+              "state": "approximated",
+              "lowerBound": 0,
+              "upperBound": 0
+            },
+            {
+              "issueKey": "BEN-3",
+              "source": "human-estimate",
+              "assumed": true,
+              "value": 0,
+              "state": "approximated",
+              "lowerBound": 0,
+              "upperBound": 0
+            }
+          ],
+          "missing": [],
+          "confirmations": [],
+          "notes": [
+            "Value is measured over the plans that are eligible under every limit. Eligible plans are the only ones that could be chosen.",
+            "All plans use the same seeded draws, run by run.",
+            "EVPI is an upper bound: no investigation can be worth more. EVPPI per issue is an approximation by cross-fitting and can be zero for an issue that matters, when no choice would change.",
+            "Costs are not estimated. A link's value is conditional: how likely it is to hold has not been stated, so none is assumed.",
+            "No utility was supplied, so value is a difference in probability of meeting the date. It is not money."
+          ]
+        },
+        "review": {
+          "digest": "bddaccb0bd6cf7020965c706977e7bbfa00d6bec4f05c42c900ee29d74551bf4",
+          "policyIds": [
+            "king.mandatory",
+            "limits.search"
+          ],
+          "plans": [
+            {
+              "id": "plan-00",
+              "eligibility": "ELIGIBLE",
+              "facts": {
+                "chanceOnPlanDate": 1,
+                "chanceOnOriginalDate": 1,
+                "deadlineMoveDays": 0,
+                "changeCount": 0,
+                "unconfirmedOverlaps": 0,
+                "overtimeDays": 0,
+                "cost": null,
+                "scopeAuthorized": true,
+                "mandatoryScopeKept": true,
+                "withinEngineLimits": true,
+                "evidenceComplete": true,
+                "evidenceIsLive": false,
+                "evidenceAgeHours": null,
+                "receiptVerified": null,
+                "approvalsRecorded": 0,
+                "proposerApproved": false
+              }
+            }
+          ]
+        },
+        "statements": {
+          "computed": [
+            "4 plans were simulated on the same 1,000 seeded draws (seed 77).",
+            "12 stress scenarios were re-simulated.",
+            "No counterfactual search was needed or possible.",
+            "Information value was estimated over 4 alternatives."
+          ],
+          "verified": [
+            "Eligibility was decided by the symbolic policy core, the same rules the policy review uses.",
+            "The chosen plan was checked to be eligible before it was named.",
+            "A Decision Passport lets a verifier recompute this whole result from its input."
+          ],
+          "assumed": [
+            "Durations follow a triangular distribution around each estimate.",
+            "Dependencies are the Jira Blocks links; no other relation delays work.",
+            "A shorter duration, an overlapping link or a later date is a hypothesis the team must confirm.",
+            "3 open issue(s) use an assumed or missing duration."
+          ],
+          "notEstablished": [
+            "Execution is never authorized here. A person must approve any change.",
+            "Real-world feasibility is not proved: the model checks arithmetic on estimates, not whether the work can be done.",
+            "Calibration against real past delivery is not established for these chances.",
+            "The stress grid is finite. A scenario that was not tested may break the plan."
+          ]
+        },
+        "resultDigest": "0e39bea8692e87aed07175319870e40d29634461d00676763dfa7112bea21368"
+      },
+      "statement": "Decision intelligence chose, stressed and explained plans from the input in this section. It is a computation over estimates. It is not a measurement of real delivery, not a proof, and not authorization: a person must approve any change, and nothing here was executed."
+    }
+  },
+  "limitations": [
+    "The passport is not signed. A matching digest shows the file is unchanged since it was made; it does not show who made it.",
+    "The passport records history. It does not authorize execution. Execution is decided live by the server and the administrator settings.",
+    "The Lean theorems are about a model. They are referenced here, not re-proved by the verifier.",
+    "The Monte Carlo and critical-path results are recomputed by the same engine that made them. That detects changed inputs and results; it does not detect a flaw in the engine itself.",
+    "Forecasts describe a model of Jira data. They are not evidence of real-world accuracy.",
+    "Recovery candidate outcomes come from the optimizer in the app and are checked only for agreement with the policy facts."
+  ],
+  "digests": {
+    "algorithm": "sha256",
+    "canonicalization": "king-canonical-json-1",
+    "sections": {
+      "mathematics": "f412259a2058ec450527680038669d999e22493d81fd1527d3c231ba485da72a",
+      "recovery": "72e72b3f2652bd99c5ac1ad0225a0bfc214bd3d115115cee58e4ee70225bfb0d",
+      "policy": "5d4c798b43bcdb8985db27786dbe220305a4f31f5ffb17bd922bc2be7697dfb8",
+      "formal": "2a5dcce308913af156f1e0e0c46813d79223a2f9b3bd352ad77e74885c01ae80",
+      "audit": "cfb522f8f9d7cb74b65b4955948d7b481ff798fe44ccd4f82fdbe76737da2d57",
+      "temporal": "b3b40a9e94324e367480f1371152c1a6f3ea0f29e37d4f770c6f41a87339996f",
+      "authorization": "13d80a25589fe82a68b87b3fb5cdd72775242d3717c368482c53195fa524a6e3",
+      "intelligence": "48bc0e047365b5682a6f6c499a2ac1e5c58f94bd4c604de86d2417bc144aea03"
+    },
+    "root": "16aa534dca4cc1061e8b3917d74bec0918890f04e15816688edd48047faae8e4"
+  }
+}

@@ -1,0 +1,37 @@
+.issue-intelligence {
+  color: var(--ds-text, #172b4d);
+  background: var(--ds-surface, #fff);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+.issue-intelligence h2,
+.issue-intelligence h3 { margin: 0 0 8px; }
+
+.issue-intelligence p, .issue-intelligence details { margin: 8px 0; }
+
+.issue-intelligence dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 6px 12px;
+}
+
+.issue-intelligence dt { font-weight: 600; }
+
+.issue-intelligence dd { margin: 0; }
+
+.issue-intelligence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.issue-intelligence button {
+  border: 1px solid var(--ds-border, #8590a2);
+  border-radius: 4px;
+  padding: 6px 10px;
+  background: var(--ds-background-neutral, #f1f2f4);
+  color: inherit;
+}
+
+.issue-intelligence button:disabled { opacity: 0.65; }

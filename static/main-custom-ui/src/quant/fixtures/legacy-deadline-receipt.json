@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "algorithmVersion": "king-phase3b.1.0.0",
+  "engineVersion": "king-quant-3b.1.0.0",
+  "normalizedInput": {
+    "capturedAt": "2026-12-14T00:00:00.000Z",
+    "projectKeys": [
+      "EDGE"
+    ],
+    "issueKeys": [
+      "EDGE-1",
+      "EDGE-2",
+      "EDGE-3",
+      "EDGE-4"
+    ],
+    "dependencies": [
+      {
+        "predecessor": "EDGE-1",
+        "successor": "EDGE-2",
+        "relation": "blocks",
+        "source": "jira-issue-link",
+        "assumptionId": null
+      },
+      {
+        "predecessor": "EDGE-2",
+        "successor": "EDGE-3",
+        "relation": "blocks",
+        "source": "jira-issue-link",
+        "assumptionId": null
+      },
+      {
+        "predecessor": "EDGE-3",
+        "successor": "EDGE-4",
+        "relation": "blocks",
+        "source": "jira-issue-link",
+        "assumptionId": null
+      }
+    ],
+    "durationsByIssue": {
+      "EDGE-1": {
+        "kind": "triangular",
+        "optimisticDays": 0.2,
+        "mostLikelyDays": 0.2,
+        "pessimisticDays": 0.2,
+        "source": "human-estimate",
+        "assumptionId": "synthetic"
+      },
+      "EDGE-2": {
+        "kind": "triangular",
+        "optimisticDays": 0.4,
+        "mostLikelyDays": 0.4,
+        "pessimisticDays": 0.4,
+        "source": "human-estimate",
+        "assumptionId": "synthetic"
+      },
+      "EDGE-3": {
+        "kind": "triangular",
+        "optimisticDays": 0.3,
+        "mostLikelyDays": 0.3,
+        "pessimisticDays": 0.3,
+        "source": "human-estimate",
+        "assumptionId": "synthetic"
+      },
+      "EDGE-4": {
+        "kind": "triangular",
+        "optimisticDays": 0.1,
+        "mostLikelyDays": 0.1,
+        "pessimisticDays": 0.1,
+        "source": "human-estimate",
+        "assumptionId": "synthetic"
+      }
+    },
+    "deadline": "2026-12-14T23:59:59.000Z",
+    "seed": 314159,
+    "runCount": 1000,
+    "calendar": "UTC weekdays Monday-Friday; 8 hours/business day; no holidays",
+    "percentileMethod": "nearest-rank ceil(p*n)-1"
+  },
+  "graphSnapshotSha256": "9a25bacdbd9e513da36c164f65bc5b59755eddf4736be938f8eb091ed297d46b",
+  "mathematicalResultHash": "dbf59718949bbf474b0122c6ebc01bbbe60ae0ae19822c4f22890bcbdb40298a",
+  "result": {
+    "state": "complete",
+    "cpm": {
+      "state": "computed",
+      "inputHash": "aced652939281dfd2800806b63949c930178b24594a4952dafcc474692bb4c4b",
+      "algorithmVersion": "king-quant-3b.1.0.0",
+      "projectDurationDays": 1.0000000000000002,
+      "deadlineMet": false,
+      "criticalPath": [
+        "EDGE-1",
+        "EDGE-2",
+        "EDGE-3",
+        "EDGE-4"
+      ],
+      "nodeTimings": [
+        {
+          "issueKey": "EDGE-1",
+          "earliestStartDays": 0,
+          "earliestFinishDays": 0.2,
+          "latestStartDays": 2.7755575615628914e-16,
+          "latestFinishDays": 0.2000000000000003,
+          "slackDays": 2.7755575615628914e-16,
+          "critical": true
+        },
+        {
+          "issueKey": "EDGE-2",
+          "earliestStartDays": 0.2,
+          "earliestFinishDays": 0.6000000000000001,
+          "latestStartDays": 0.2000000000000003,
+          "latestFinishDays": 0.6000000000000003,
+          "slackDays": 2.7755575615628914e-16,
+          "critical": true
+        },
+        {
+          "issueKey": "EDGE-3",
+          "earliestStartDays": 0.6000000000000001,
+          "earliestFinishDays": 0.9000000000000001,
+          "latestStartDays": 0.6000000000000003,
+          "latestFinishDays": 0.9000000000000002,
+          "slackDays": 2.220446049250313e-16,
+          "critical": true
+        },
+        {
+          "issueKey": "EDGE-4",
+          "earliestStartDays": 0.9000000000000001,
+          "earliestFinishDays": 1.0000000000000002,
+          "latestStartDays": 0.9000000000000002,
+          "latestFinishDays": 1.0000000000000002,
+          "slackDays": 1.1102230246251565e-16,
+          "critical": true
+        }
+      ]
+    },
+    "monteCarlo": {
+      "state": "computed",
+      "inputHash": "aced652939281dfd2800806b63949c930178b24594a4952dafcc474692bb4c4b",
+      "algorithmVersion": "king-quant-3b.1.0.0",
+      "seed": 314159,
+      "runCount": 1000,
+      "completionDays": {
+        "p50Days": 1.0000000000000002,
+        "p80Days": 1.0000000000000002,
+        "p95Days": 1.0000000000000002
+      },
+      "deadlineSuccessProbability": 0,
+      "resultHash": "d23cf3d9601579bd03b91d4c305cdaa0d88a40320bf749613cd408973738e22e",
+      "validationIssues": []
+    }
+  }
+}

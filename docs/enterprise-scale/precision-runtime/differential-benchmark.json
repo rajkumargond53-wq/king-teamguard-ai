@@ -1,0 +1,1458 @@
+{
+  "schema": "king-job-pipeline-differential.1",
+  "synthetic": true,
+  "note": "Local only (no Jira, no Forge). Invented issues, in-memory store copying values through JSON. Baseline = 085558b (job code identical to 641382b) in a separate worktree; candidate = this working tree. Same script, inputs, seed, sizes, node and machine; two interleaved rounds of 6 trials (12 per cell per variant), one fresh process per trial. Memory: peak RSS is the process maximum (process.resourceUsage); heap, external and array-buffer peaks are sampled after each stage, so they are lower bounds.",
+  "node": "v24.24.0",
+  "platform": "darwin-arm64",
+  "identicalResultsEverywhere": true,
+  "rows": [
+    {
+      "mode": "unestimated",
+      "size": 25,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "c7ffff61b9432ecf913e9987fd7fe80e6ce6f51479a298db70e9d40abf9c96e3",
+      "resultBytes": 12826,
+      "resultParts": 1,
+      "engineState": "insufficient-evidence",
+      "stepMs": {
+        "baseline": {
+          "p50": 5.6,
+          "p95": 7.2,
+          "max": 7.2,
+          "sd": 0.5
+        },
+        "candidate": {
+          "p50": 2.3,
+          "p95": 2.4,
+          "max": 2.4,
+          "sd": 0
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 0.9,
+          "p95": 1.1,
+          "max": 1.1,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 0.9,
+          "p95": 0.9,
+          "max": 0.9,
+          "sd": 0
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 4.8,
+          "p95": 6.1,
+          "max": 6.1,
+          "sd": 0.4
+        },
+        "candidate": {
+          "p50": 1.4,
+          "p95": 1.5,
+          "max": 1.5,
+          "sd": 0
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 0.8,
+          "p95": 0.9,
+          "max": 0.9,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 0.7,
+          "p95": 0.8,
+          "max": 0.8,
+          "sd": 0
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 0.4,
+          "p95": 0.4,
+          "max": 0.4,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 0.5,
+          "p95": 0.6,
+          "max": 0.6,
+          "sd": 0
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 12.5,
+          "p95": 15.2,
+          "max": 15.2,
+          "sd": 0.8
+        },
+        "candidate": {
+          "p50": 9.8,
+          "p95": 10,
+          "max": 10,
+          "sd": 0.3
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 3,
+          "p95": 3,
+          "max": 3,
+          "sd": 1.2
+        },
+        "candidate": {
+          "p50": 1,
+          "p95": 1,
+          "max": 1,
+          "sd": 0.3
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 2.1,
+          "p95": 3.1,
+          "max": 3.1,
+          "sd": 1
+        },
+        "candidate": {
+          "p50": 1.8,
+          "p95": 2,
+          "max": 2,
+          "sd": 0.5
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 103,
+          "p95": 105.4,
+          "max": 105.4,
+          "sd": 1
+        },
+        "candidate": {
+          "p50": 101.1,
+          "p95": 102.1,
+          "max": 102.1,
+          "sd": 0.6
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 11.7,
+          "p95": 11.8,
+          "max": 11.8,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 12.2,
+          "p95": 12.7,
+          "max": 12.7,
+          "sd": 0.2
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 10,
+          "p95": 10,
+          "max": 10,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 10.2,
+          "p95": 10.2,
+          "max": 10.2,
+          "sd": 0
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 0.2,
+          "p95": 0.2,
+          "max": 0.2,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "mode": "unestimated",
+      "size": 200,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "156b98b91473f33d5188cfdafa325de37319ea32c40b47ba4d79f67c66e7f856",
+      "resultBytes": 96922,
+      "resultParts": 1,
+      "engineState": "insufficient-evidence",
+      "stepMs": {
+        "baseline": {
+          "p50": 30.3,
+          "p95": 33.1,
+          "max": 33.1,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 6.8,
+          "p95": 7.5,
+          "max": 7.5,
+          "sd": 0.2
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 2.9,
+          "p95": 4.4,
+          "max": 4.4,
+          "sd": 0.5
+        },
+        "candidate": {
+          "p50": 2.6,
+          "p95": 3.4,
+          "max": 3.4,
+          "sd": 0.3
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 27.4,
+          "p95": 28.7,
+          "max": 28.7,
+          "sd": 0.5
+        },
+        "candidate": {
+          "p50": 4.2,
+          "p95": 4.3,
+          "max": 4.3,
+          "sd": 0.1
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 3.7,
+          "p95": 4,
+          "max": 4,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 4,
+          "p95": 4.3,
+          "max": 4.3,
+          "sd": 0.1
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 0.9,
+          "p95": 1,
+          "max": 1,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 1,
+          "p95": 1.1,
+          "max": 1.1,
+          "sd": 0
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 47.7,
+          "p95": 50.4,
+          "max": 50.4,
+          "sd": 1
+        },
+        "candidate": {
+          "p50": 20.7,
+          "p95": 22.3,
+          "max": 22.3,
+          "sd": 0.5
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 11,
+          "p95": 11,
+          "max": 11,
+          "sd": 3.2
+        },
+        "candidate": {
+          "p50": 5,
+          "p95": 5,
+          "max": 5,
+          "sd": 1.9
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 3.5,
+          "p95": 5.4,
+          "max": 5.4,
+          "sd": 1.2
+        },
+        "candidate": {
+          "p50": 2.9,
+          "p95": 3.1,
+          "max": 3.1,
+          "sd": 1.2
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 109.4,
+          "p95": 110.9,
+          "max": 110.9,
+          "sd": 1
+        },
+        "candidate": {
+          "p50": 105.8,
+          "p95": 107.2,
+          "max": 107.2,
+          "sd": 0.6
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 13.2,
+          "p95": 13.2,
+          "max": 13.2,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 13.2,
+          "p95": 13.3,
+          "max": 13.3,
+          "sd": 0.1
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 10.2,
+          "p95": 10.2,
+          "max": 10.2,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 10.2,
+          "p95": 10.2,
+          "max": 10.2,
+          "sd": 0
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 0.4,
+          "p95": 0.4,
+          "max": 0.4,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "mode": "unestimated",
+      "size": 500,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "437536e974a45f30b12736b59b591bdd87abf40f6825729bc11ad7f255a97124",
+      "resultBytes": 247738,
+      "resultParts": 2,
+      "engineState": "insufficient-evidence",
+      "stepMs": {
+        "baseline": {
+          "p50": 73.3,
+          "p95": 76.1,
+          "max": 76.1,
+          "sd": 1
+        },
+        "candidate": {
+          "p50": 14.5,
+          "p95": 15.3,
+          "max": 15.3,
+          "sd": 0.4
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 5.2,
+          "p95": 5.7,
+          "max": 5.7,
+          "sd": 0.2
+        },
+        "candidate": {
+          "p50": 5.3,
+          "p95": 5.5,
+          "max": 5.5,
+          "sd": 0.1
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 68.2,
+          "p95": 70.4,
+          "max": 70.4,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 9.1,
+          "p95": 9.9,
+          "max": 9.9,
+          "sd": 0.3
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 9.4,
+          "p95": 10.1,
+          "max": 10.1,
+          "sd": 0.3
+        },
+        "candidate": {
+          "p50": 9.7,
+          "p95": 10.4,
+          "max": 10.4,
+          "sd": 0.3
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 1.5,
+          "p95": 1.6,
+          "max": 1.6,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 1.7,
+          "p95": 2.1,
+          "max": 2.1,
+          "sd": 0.1
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 116.4,
+          "p95": 120.7,
+          "max": 120.7,
+          "sd": 1.5
+        },
+        "candidate": {
+          "p50": 45.5,
+          "p95": 50.2,
+          "max": 50.2,
+          "sd": 1.6
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 23,
+          "p95": 23,
+          "max": 23,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 8,
+          "p95": 8,
+          "max": 8,
+          "sd": 0.3
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 4.6,
+          "p95": 4.9,
+          "max": 4.9,
+          "sd": 0.2
+        },
+        "candidate": {
+          "p50": 3.8,
+          "p95": 4.5,
+          "max": 4.5,
+          "sd": 0.3
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 112.5,
+          "p95": 114.9,
+          "max": 114.9,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 109.5,
+          "p95": 111.1,
+          "max": 111.1,
+          "sd": 0.8
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 16.6,
+          "p95": 16.7,
+          "max": 16.7,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 15.9,
+          "p95": 19.7,
+          "max": 19.7,
+          "sd": 1.1
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 10.5,
+          "p95": 10.6,
+          "max": 10.6,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 10.2,
+          "p95": 10.2,
+          "max": 10.2,
+          "sd": 0
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 0.6,
+          "p95": 0.7,
+          "max": 0.7,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "mode": "unestimated",
+      "size": 1000,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "93de33706e40b787ee4d2b9fc2e0b9db0ea373ea9fccb7d7375a99754eb257bb",
+      "resultBytes": 501125,
+      "resultParts": 3,
+      "engineState": "insufficient-evidence",
+      "stepMs": {
+        "baseline": {
+          "p50": 149.2,
+          "p95": 164.6,
+          "max": 164.6,
+          "sd": 5.6
+        },
+        "candidate": {
+          "p50": 29.6,
+          "p95": 32,
+          "max": 32,
+          "sd": 1
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 11.9,
+          "p95": 13.5,
+          "max": 13.5,
+          "sd": 0.7
+        },
+        "candidate": {
+          "p50": 12.6,
+          "p95": 13.9,
+          "max": 13.9,
+          "sd": 0.6
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 137.2,
+          "p95": 151.7,
+          "max": 151.7,
+          "sd": 5.1
+        },
+        "candidate": {
+          "p50": 17.2,
+          "p95": 18.2,
+          "max": 18.2,
+          "sd": 0.5
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 20.4,
+          "p95": 21.9,
+          "max": 21.9,
+          "sd": 0.8
+        },
+        "candidate": {
+          "p50": 20.9,
+          "p95": 25,
+          "max": 25,
+          "sd": 1.7
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 2.4,
+          "p95": 2.9,
+          "max": 2.9,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 2.9,
+          "p95": 3.6,
+          "max": 3.6,
+          "sd": 0.2
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 241.7,
+          "p95": 264.3,
+          "max": 264.3,
+          "sd": 7.8
+        },
+        "candidate": {
+          "p50": 95,
+          "p95": 106.4,
+          "max": 106.4,
+          "sd": 4.4
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 28,
+          "p95": 29,
+          "max": 29,
+          "sd": 0.5
+        },
+        "candidate": {
+          "p50": 13,
+          "p95": 14,
+          "max": 14,
+          "sd": 3.9
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 6.8,
+          "p95": 9,
+          "max": 9,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 5.8,
+          "p95": 6.9,
+          "max": 6.9,
+          "sd": 1.8
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 128.5,
+          "p95": 131.6,
+          "max": 131.6,
+          "sd": 1.3
+        },
+        "candidate": {
+          "p50": 120.8,
+          "p95": 122,
+          "max": 122,
+          "sd": 0.7
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 24.4,
+          "p95": 24.4,
+          "max": 24.4,
+          "sd": 1.8
+        },
+        "candidate": {
+          "p50": 21.5,
+          "p95": 25.3,
+          "max": 25.3,
+          "sd": 1.9
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 11.1,
+          "p95": 11.1,
+          "max": 11.1,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 10.2,
+          "p95": 10.2,
+          "max": 10.2,
+          "sd": 0
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 1.2,
+          "p95": 1.2,
+          "max": 1.2,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 0.1,
+          "p95": 0.1,
+          "max": 0.1,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "mode": "estimated",
+      "size": 25,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "ec2d53590dda5b0c6d65be40f1fe27205619333ea110beffa5f8f2dcb99c736e",
+      "resultBytes": 16515,
+      "resultParts": 1,
+      "engineState": "complete",
+      "stepMs": {
+        "baseline": {
+          "p50": 11.4,
+          "p95": 12.2,
+          "max": 12.2,
+          "sd": 0.5
+        },
+        "candidate": {
+          "p50": 7.2,
+          "p95": 7.7,
+          "max": 7.7,
+          "sd": 0.3
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 5.2,
+          "p95": 5.9,
+          "max": 5.9,
+          "sd": 0.3
+        },
+        "candidate": {
+          "p50": 5.4,
+          "p95": 5.8,
+          "max": 5.8,
+          "sd": 0.3
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 6.1,
+          "p95": 6.5,
+          "max": 6.5,
+          "sd": 0.2
+        },
+        "candidate": {
+          "p50": 1.7,
+          "p95": 2.2,
+          "max": 2.2,
+          "sd": 0.2
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 2,
+          "p95": 2.2,
+          "max": 2.2,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 2.9,
+          "p95": 3.9,
+          "max": 3.9,
+          "sd": 0.5
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 0.5,
+          "p95": 0.5,
+          "max": 0.5,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 0.5,
+          "p95": 0.9,
+          "max": 0.9,
+          "sd": 0.1
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 29.9,
+          "p95": 34,
+          "max": 34,
+          "sd": 1.9
+        },
+        "candidate": {
+          "p50": 26.6,
+          "p95": 30.1,
+          "max": 30.1,
+          "sd": 2.4
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 6,
+          "p95": 6,
+          "max": 6,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 4,
+          "p95": 4,
+          "max": 4,
+          "sd": 0
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 2.8,
+          "p95": 3.4,
+          "max": 3.4,
+          "sd": 0.2
+        },
+        "candidate": {
+          "p50": 2.6,
+          "p95": 2.9,
+          "max": 2.9,
+          "sd": 0.1
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 105.5,
+          "p95": 106.5,
+          "max": 106.5,
+          "sd": 0.6
+        },
+        "candidate": {
+          "p50": 104.1,
+          "p95": 107.1,
+          "max": 107.1,
+          "sd": 1.2
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 11.9,
+          "p95": 12.8,
+          "max": 12.8,
+          "sd": 0.4
+        },
+        "candidate": {
+          "p50": 12.9,
+          "p95": 13.4,
+          "max": 13.4,
+          "sd": 0.8
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 11.2,
+          "p95": 11.2,
+          "max": 11.2,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 11.4,
+          "p95": 11.4,
+          "max": 11.4,
+          "sd": 0
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 0.8,
+          "p95": 1.3,
+          "max": 1.3,
+          "sd": 0.2
+        },
+        "candidate": {
+          "p50": 1.3,
+          "p95": 1.3,
+          "max": 1.3,
+          "sd": 0
+        }
+      }
+    },
+    {
+      "mode": "estimated",
+      "size": 200,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "6646f4933a0fd5df2196f250edb6148a94d9a28dda90e467e9e5ba52c7336836",
+      "resultBytes": 121791,
+      "resultParts": 1,
+      "engineState": "complete",
+      "stepMs": {
+        "baseline": {
+          "p50": 48.8,
+          "p95": 102.7,
+          "max": 102.7,
+          "sd": 18
+        },
+        "candidate": {
+          "p50": 20.4,
+          "p95": 50.7,
+          "max": 50.7,
+          "sd": 8.8
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 14.3,
+          "p95": 55.3,
+          "max": 55.3,
+          "sd": 13
+        },
+        "candidate": {
+          "p50": 14.6,
+          "p95": 26.9,
+          "max": 26.9,
+          "sd": 3.6
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 34.5,
+          "p95": 49.5,
+          "max": 49.5,
+          "sd": 5.4
+        },
+        "candidate": {
+          "p50": 5.6,
+          "p95": 23.8,
+          "max": 23.8,
+          "sd": 5.2
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 10.4,
+          "p95": 12.3,
+          "max": 12.3,
+          "sd": 0.7
+        },
+        "candidate": {
+          "p50": 11.2,
+          "p95": 13.5,
+          "max": 13.5,
+          "sd": 1
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 1.2,
+          "p95": 2.6,
+          "max": 2.6,
+          "sd": 0.4
+        },
+        "candidate": {
+          "p50": 1.4,
+          "p95": 9.5,
+          "max": 9.5,
+          "sd": 2.4
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 97,
+          "p95": 141.6,
+          "max": 141.6,
+          "sd": 14.6
+        },
+        "candidate": {
+          "p50": 69.5,
+          "p95": 77.2,
+          "max": 77.2,
+          "sd": 4.7
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 17,
+          "p95": 18,
+          "max": 18,
+          "sd": 4.9
+        },
+        "candidate": {
+          "p50": 9,
+          "p95": 10,
+          "max": 10,
+          "sd": 3.7
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 4.2,
+          "p95": 9,
+          "max": 9,
+          "sd": 2
+        },
+        "candidate": {
+          "p50": 4.4,
+          "p95": 6.4,
+          "max": 6.4,
+          "sd": 2
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 120,
+          "p95": 121.6,
+          "max": 121.6,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 116.9,
+          "p95": 117.8,
+          "max": 117.8,
+          "sd": 0.6
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 15.1,
+          "p95": 15.4,
+          "max": 15.4,
+          "sd": 0.6
+        },
+        "candidate": {
+          "p50": 14.5,
+          "p95": 15.6,
+          "max": 15.6,
+          "sd": 0.9
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 14.9,
+          "p95": 19.2,
+          "max": 19.2,
+          "sd": 1.2
+        },
+        "candidate": {
+          "p50": 19.4,
+          "p95": 19.4,
+          "max": 19.4,
+          "sd": 2.1
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 5,
+          "p95": 5,
+          "max": 5,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 4.7,
+          "p95": 9.3,
+          "max": 9.3,
+          "sd": 2.3
+        }
+      }
+    },
+    {
+      "mode": "estimated",
+      "size": 500,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "60f2cc4b17b51b7de38cf1866b457cf6370d37cfd5fd27061ba217ec12ed8032",
+      "resultBytes": 308132,
+      "resultParts": 2,
+      "engineState": "complete",
+      "stepMs": {
+        "baseline": {
+          "p50": 115.7,
+          "p95": 122,
+          "max": 122,
+          "sd": 2.3
+        },
+        "candidate": {
+          "p50": 41,
+          "p95": 42.7,
+          "max": 42.7,
+          "sd": 0.9
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 26.6,
+          "p95": 30.7,
+          "max": 30.7,
+          "sd": 1.3
+        },
+        "candidate": {
+          "p50": 27.1,
+          "p95": 28,
+          "max": 28,
+          "sd": 0.6
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 88.8,
+          "p95": 91.3,
+          "max": 91.3,
+          "sd": 1.1
+        },
+        "candidate": {
+          "p50": 14.1,
+          "p95": 15.3,
+          "max": 15.3,
+          "sd": 0.9
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 28.8,
+          "p95": 35.1,
+          "max": 35.1,
+          "sd": 2.1
+        },
+        "candidate": {
+          "p50": 30.3,
+          "p95": 39.7,
+          "max": 39.7,
+          "sd": 3.4
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 2.1,
+          "p95": 2.4,
+          "max": 2.4,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 2.5,
+          "p95": 2.9,
+          "max": 2.9,
+          "sd": 0.2
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 235.6,
+          "p95": 247.1,
+          "max": 247.1,
+          "sd": 4.6
+        },
+        "candidate": {
+          "p50": 149.4,
+          "p95": 159.1,
+          "max": 159.1,
+          "sd": 5.6
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 23,
+          "p95": 33,
+          "max": 33,
+          "sd": 8.2
+        },
+        "candidate": {
+          "p50": 14,
+          "p95": 15,
+          "max": 15,
+          "sd": 4.1
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 7.7,
+          "p95": 12.7,
+          "max": 12.7,
+          "sd": 2.8
+        },
+        "candidate": {
+          "p50": 7,
+          "p95": 8.5,
+          "max": 8.5,
+          "sd": 2.1
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 136.3,
+          "p95": 137.7,
+          "max": 137.7,
+          "sd": 1.4
+        },
+        "candidate": {
+          "p50": 131.6,
+          "p95": 133.4,
+          "max": 133.4,
+          "sd": 1
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 17.8,
+          "p95": 20.3,
+          "max": 20.3,
+          "sd": 1.1
+        },
+        "candidate": {
+          "p50": 18,
+          "p95": 18.9,
+          "max": 18.9,
+          "sd": 0.3
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 21.4,
+          "p95": 21.4,
+          "max": 21.4,
+          "sd": 0
+        },
+        "candidate": {
+          "p50": 21.7,
+          "p95": 22.7,
+          "max": 22.7,
+          "sd": 1
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 0.8,
+          "p95": 11.6,
+          "max": 11.6,
+          "sd": 3.1
+        },
+        "candidate": {
+          "p50": 0.1,
+          "p95": 1.1,
+          "max": 1.1,
+          "sd": 0.5
+        }
+      }
+    },
+    {
+      "mode": "estimated",
+      "size": 1000,
+      "trials": [
+        12,
+        12
+      ],
+      "identicalResults": true,
+      "resultDigest": "bdece76edb1b14ccc15390ac3d52404f74a70ea4d006cd871a6c42abd3451fc7",
+      "resultBytes": 623176,
+      "resultParts": 4,
+      "engineState": "complete",
+      "stepMs": {
+        "baseline": {
+          "p50": 223,
+          "p95": 253.7,
+          "max": 253.7,
+          "sd": 9.2
+        },
+        "candidate": {
+          "p50": 74,
+          "p95": 77.1,
+          "max": 77.1,
+          "sd": 1.7
+        }
+      },
+      "stepEngineMs": {
+        "baseline": {
+          "p50": 50.3,
+          "p95": 53,
+          "max": 53,
+          "sd": 1.3
+        },
+        "candidate": {
+          "p50": 50.9,
+          "p95": 53.1,
+          "max": 53.1,
+          "sd": 1.3
+        }
+      },
+      "stepJobOverheadMs": {
+        "baseline": {
+          "p50": 171.4,
+          "p95": 202.5,
+          "max": 202.5,
+          "sd": 8.9
+        },
+        "candidate": {
+          "p50": 22.8,
+          "p95": 25.8,
+          "max": 25.8,
+          "sd": 1.4
+        }
+      },
+      "readRevalidateMs": {
+        "baseline": {
+          "p50": 56.4,
+          "p95": 94.9,
+          "max": 94.9,
+          "sd": 11.2
+        },
+        "candidate": {
+          "p50": 57.4,
+          "p95": 64.1,
+          "max": 64.1,
+          "sd": 3.3
+        }
+      },
+      "pagesMs": {
+        "baseline": {
+          "p50": 3.8,
+          "p95": 4.1,
+          "max": 4.1,
+          "sd": 0.1
+        },
+        "candidate": {
+          "p50": 4.4,
+          "p95": 4.6,
+          "max": 4.6,
+          "sd": 0.1
+        }
+      },
+      "cpuMs": {
+        "baseline": {
+          "p50": 420.8,
+          "p95": 434.2,
+          "max": 434.2,
+          "sd": 7
+        },
+        "candidate": {
+          "p50": 234,
+          "p95": 242,
+          "max": 242,
+          "sd": 6
+        }
+      },
+      "gcCount": {
+        "baseline": {
+          "p50": 37,
+          "p95": 40,
+          "max": 40,
+          "sd": 0.9
+        },
+        "candidate": {
+          "p50": 19,
+          "p95": 20,
+          "max": 20,
+          "sd": 0.8
+        }
+      },
+      "gcMs": {
+        "baseline": {
+          "p50": 12.2,
+          "p95": 16.4,
+          "max": 16.4,
+          "sd": 2.1
+        },
+        "candidate": {
+          "p50": 9,
+          "p95": 11.6,
+          "max": 11.6,
+          "sd": 0.8
+        }
+      },
+      "peakRssMb": {
+        "baseline": {
+          "p50": 173.5,
+          "p95": 190.5,
+          "max": 190.5,
+          "sd": 8.8
+        },
+        "candidate": {
+          "p50": 161,
+          "p95": 183.2,
+          "max": 183.2,
+          "sd": 8.1
+        }
+      },
+      "peakHeapMb": {
+        "baseline": {
+          "p50": 30.3,
+          "p95": 30.7,
+          "max": 30.7,
+          "sd": 1.9
+        },
+        "candidate": {
+          "p50": 26.9,
+          "p95": 30.7,
+          "max": 30.7,
+          "sd": 1.8
+        }
+      },
+      "peakExternalMb": {
+        "baseline": {
+          "p50": 34.2,
+          "p95": 55.8,
+          "max": 55.8,
+          "sd": 8.5
+        },
+        "candidate": {
+          "p50": 33.1,
+          "p95": 56,
+          "max": 56,
+          "sd": 6.5
+        }
+      },
+      "peakArrayBuffersMb": {
+        "baseline": {
+          "p50": 24.3,
+          "p95": 24.4,
+          "max": 24.4,
+          "sd": 9.8
+        },
+        "candidate": {
+          "p50": 1.7,
+          "p95": 23,
+          "max": 23,
+          "sd": 11.4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "recordedAt": "2026-12-20T07:05:00.000Z",
+  "kind": "local verification only; no deployment or live Jira invocation",
+  "baseline": "a59de91",
+  "priorSourceCommit": "42e3e7cff8a4d19cb050ab77a3ae1df05fd5055a",
+  "testedSourceCommit": "28e6ff7388a5b9326049a4f82ffd4744984b2d2a",
+  "branch": "feature/project-superintelligence",
+  "rollbackTag": "immune-system-base-676cf35",
+  "protectedStableTag": "stable-submission-641382b",
+  "fixes": [
+    "Unchecked out-of-order Passport signal publication (usePassport.ts, DecisionPassport.tsx)",
+    "Missing request-generation guard in ReleaseEvidenceCheck.run and input-edit mapping to stale (ReleaseEvidence.tsx)",
+    "signals.bind(scope) lifted to Dashboard in App.tsx via shared immuneScopeKey (EvidenceSignals.tsx, DecisionImmune.tsx, App.tsx)",
+    "Delayed file.text() race guard in DecisionPassportPanel.choose (DecisionPassport.tsx)",
+    "Focus/visibility/online invalidation cancels in-flight lab.run while preserving idle analysis + complete hook-dep refs (DecisionImmune.tsx)",
+    "Explicit decide(data, verified) contract, history pass-through, recovery.validateProblem wording, and per-owner worst-case Passport/Release signal aggregation (coordinator.ts, DecisionImmune.tsx, useRecovery.ts, EvidenceSignals.tsx, App.tsx)",
+    "Reproducible offline Forge SDK bundle gate script (tools/ci/verify-forge-bundle.mjs)"
+  ],
+  "vitest": {
+    "total": 1385,
+    "passed": 1385,
+    "failed": 0,
+    "skipped": 0,
+    "files": 102,
+    "priorCasesRetained": 1377,
+    "newCases": 8
+  },
+  "playwright": {
+    "total": 213,
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0,
+    "browser": "local Chromium",
+    "duration": "11.3m",
+    "retriesInFinalRun": 0,
+    "note": "Initial sandboxed invocation timed out waiting for localhost webServer port bind; passed outside sandbox with zero code changes."
+  },
+  "automatedTotal": 1598,
+  "focusedAuditFixes": {
+    "file": "static/main-custom-ui/src/immune/audit-fixes.test.tsx",
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "includedInVitest": true
+  },
+  "formal": {
+    "publishedModelTheoremsReplayed": 26,
+    "negativeProofsRejected": 6,
+    "policyComparisons": 190,
+    "approvalComparisons": 90,
+    "parserRejections": 3,
+    "semanticMutationsRejected": 7,
+    "artifactTamperingCasesRejected": 14,
+    "supplementalExistingExperimentalModelReplayed": true,
+    "supplementalNegativeProofsRejected": 2,
+    "toolchain": "leanprover/lean4:v4.37.0"
+  },
+  "forgeBundle": {
+    "script": "tools/ci/verify-forge-bundle.mjs",
+    "entryPoints": [
+      "analysis-jobs",
+      "atlassian-intelligence",
+      "jira-admin-page",
+      "jira-issue-panel",
+      "rovo-answer"
+    ],
+    "jsFiles": 39,
+    "tsFiles": 10,
+    "errors": 0
+  },
+  "auditFindings": {
+    "root": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 },
+    "ui": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 },
+    "pqc": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 },
+    "z3": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 }
+  },
+  "bundleImpact": {
+    "priorPath": "static/main-custom-ui/build/assets/jira-admin-page-BMsFqAiX.js",
+    "candidatePath": "static/main-custom-ui/build/assets/jira-admin-page-m58TTO8W.js",
+    "priorBytes": 665172,
+    "candidateBytes": 667608,
+    "deltaBytes": 2436,
+    "candidateGzipBytesNode": 188819,
+    "candidateGzipViteReported": "190.09 kB"
+  },
+  "gates": [
+    { "name": "01-vitest", "command": "npm --prefix static/main-custom-ui test", "exit": 0 },
+    { "name": "02-playwright", "command": "npm --prefix static/main-custom-ui run test:e2e", "exit": 0, "outsideSandbox": true },
+    { "name": "03-ui-typecheck", "command": "npm --prefix static/main-custom-ui run typecheck", "exit": 0 },
+    { "name": "04-pqc-z3-typecheck", "command": "npm --prefix pqc run typecheck && npm --prefix z3 run typecheck", "exit": 0 },
+    { "name": "05-forge-lint", "command": "pwd && forge lint --environment development", "exit": 0, "outsideSandbox": true },
+    { "name": "06-preservation", "command": "node docs/preservation/check.mjs", "exit": 0 },
+    { "name": "07-preservation-negatives", "command": "node docs/preservation/test.mjs", "exit": 0 },
+    { "name": "08-ci-self-test", "command": "node tools/ci/self-test.mjs", "exit": 0 },
+    { "name": "09-forge-sdk-bundle", "command": "node tools/ci/verify-forge-bundle.mjs", "exit": 0 },
+    { "name": "10-build-and-lean", "command": "npm --prefix static/main-custom-ui run build", "exit": 0, "outsideSandbox": true },
+    { "name": "10b-experimental-lean", "command": "sh formal-assurance/experimental/verify-decision-assurance.sh", "exit": 0, "outsideSandbox": true },
+    { "name": "11-verifier-checksums", "command": "cd verifier/dist && shasum -a 256 -c SHA256SUMS", "exit": 0 },
+    { "name": "11b-assurance-checksums", "command": "cd verifier/assurance/dist && shasum -a 256 -c SHA256SUMS", "exit": 0 },
+    { "name": "12-15-npm-audits", "command": "npm audit --json (root, static/main-custom-ui, pqc, z3)", "exit": 0, "outsideSandbox": true },
+    { "name": "16-diff-check", "command": "git diff --check", "exit": 0 }
+  ],
+  "priorTargetedFailuresBeforeFreeze": [
+    "audit-fixes.test.tsx (7/8 passed, 1 failed): clicked disabled 'Verify pasted passport' during active check; updated test to exercise real enabled Passport file overlap path.",
+    "static/main-custom-ui typecheck (3 errors): narrowed useRecovery.validate() return union and matched optional sig parameter in audit-fixes.test.tsx.",
+    "tools/ci/verify-forge-bundle.mjs: stub configReader returned {} instead of { app: {} } causing TypeError reading 'package'."
+  ],
+  "scopeRuntimeDependencyAndBackendDeltas": [],
+  "mutationAndDeploymentActivities": [],
+  "limitations": [
+    "No hosted acceptance or deployment performed in this task.",
+    "Existing Forge CLI update notice (16.1.0 -> 16.2.0), >500 kB Vite chunk warning, and ineffective dynamic @forge/bridge import warning remain."
+  ]
+}

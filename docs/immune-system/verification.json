@@ -1,0 +1,318 @@
+{
+  "recordedAt": "2026-12-20T06:17:44.925075+00:00",
+  "kind": "local verification only; no deployment or live Jira invocation",
+  "baseline": "676cf35f4d6c61c55d02c2b1758fa24292b496bf",
+  "testedSourceCommit": "42e3e7cff8a4d19cb050ab77a3ae1df05fd5055a",
+  "branch": "feature/project-superintelligence",
+  "rollbackTag": "immune-system-base-676cf35",
+  "frozenSource": {
+    "files": 464,
+    "sha256": "a5b8af5339599c73a8336b98c4aafe6d65792522274ffc1095f1bbf4439c2407",
+    "drift": [],
+    "meaning": "Unsigned provenance digest of 464 executable, test and preservation input file digests; excludes UI build assets and documentation"
+  },
+  "vitest": {
+    "total": 1377,
+    "passed": 1377,
+    "failed": 0,
+    "skipped": 0,
+    "files": 101,
+    "baselineCasesRetained": 1345,
+    "newCases": 32
+  },
+  "playwright": {
+    "total": 213,
+    "passed": 213,
+    "failed": 0,
+    "skipped": 0,
+    "browser": "local Chromium",
+    "baselineCasesRetained": 211,
+    "newCases": 2,
+    "duration": "12.0m",
+    "retriesInFinalRun": 0
+  },
+  "automatedTotal": 1590,
+  "focusedImmune": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "includedInVitest": true
+  },
+  "focusedPassportAndImmune": {
+    "total": 42,
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0,
+    "includedInVitest": true
+  },
+  "separateOriginalBrowserRepetitions": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "meaning": "Same original Passport browser case, repeated after the fix; not additional distinct suite cases"
+  },
+  "formal": {
+    "publishedModelTheoremsReplayed": 26,
+    "negativeProofsRejected": 6,
+    "policyComparisons": 190,
+    "approvalComparisons": 90,
+    "parserRejections": 3,
+    "semanticMutationsRejected": 7,
+    "artifactTamperingCasesRejected": 14,
+    "supplementalExistingExperimentalModelReplayed": true,
+    "supplementalNegativeProofsRejected": 2,
+    "newCoordinationStateMachineFormallyProven": false,
+    "toolchain": "leanprover/lean4:v4.37.0"
+  },
+  "auditFindings": {
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "pqc": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "z3": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "gateCommands": [
+    {
+      "name": "00-immune-focused",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "test",
+        "--",
+        "src/immune"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "01-vitest",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "test"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "02-playwright",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "run",
+        "test:e2e"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "03-ui-typecheck",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "run",
+        "typecheck"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "04-offline-typechecks",
+      "argv": [
+        "sh",
+        "-c",
+        "npm --prefix pqc run typecheck && npm --prefix z3 run typecheck"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "05-forge-lint",
+      "argv": [
+        "sh",
+        "-c",
+        "pwd && forge lint --environment development"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "06-preservation",
+      "argv": [
+        "node",
+        "docs/preservation/check.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "07-preservation-negatives",
+      "argv": [
+        "node",
+        "docs/preservation/test.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "08-ci-self-test",
+      "argv": [
+        "node",
+        "tools/ci/self-test.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "09-forge-sdk-bundle",
+      "argv": [
+        "node",
+        "/tmp/king-immune-bundle.mjs"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "10-production-build-and-lean",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "run",
+        "build"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "10b-experimental-model",
+      "argv": [
+        "sh",
+        "formal-assurance/experimental/verify-decision-assurance.sh"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "11b-assurance-checksums",
+      "argv": [
+        "sh",
+        "-c",
+        "cd verifier/assurance/dist && shasum -a 256 -c SHA256SUMS"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "11-verifier-checksums",
+      "argv": [
+        "sh",
+        "-c",
+        "cd verifier/dist && shasum -a 256 -c SHA256SUMS"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "12-root-audit",
+      "argv": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "13-ui-audit",
+      "argv": [
+        "npm",
+        "--prefix",
+        "static/main-custom-ui",
+        "audit",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "14-pqc-audit",
+      "argv": [
+        "npm",
+        "--prefix",
+        "pqc",
+        "audit",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "15-z3-audit",
+      "argv": [
+        "npm",
+        "--prefix",
+        "z3",
+        "audit",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "16-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    }
+  ],
+  "gateSummary": "16 mandatory gates plus focused tests and 2 supplemental checks: all exit 0 in final sequential run",
+  "bundleImpact": {
+    "baselinePath": "static/main-custom-ui/build/assets/jira-admin-page-82Lu9f1F.js",
+    "candidatePath": "static/main-custom-ui/build/assets/jira-admin-page-BMsFqAiX.js",
+    "baselineBytes": 654224,
+    "candidateBytes": 665172,
+    "deltaBytes": 10948,
+    "baselineGzipBytes": 184604,
+    "candidateGzipBytes": 187938
+  },
+  "warnings": [
+    "Existing >500 kB chunk warning and ineffective dynamic @forge/bridge import warning retained.",
+    "Installed Forge CLI 16.1.0 reports an available update; no CLI or dependency update performed.",
+    "forge bundle is not a supported CLI command here; used actual installed Forge Node SDK bundler with 39 JS and 10 TS files, zero errors."
+  ],
+  "scopeRuntimeDependencyAndBackendDeltas": [],
+  "mutationAndDeploymentActivities": [],
+  "failedRuns": "See README.md verification history and PROGRESS_REGISTER.md; earlier failures/interruption are not characterized as passes.",
+  "limitations": [
+    "No hosted acceptance or hosted memory/latency claim.",
+    "No continuous monitoring, scheduler or background job activation.",
+    "Already-issued read requests may finish after local cancellation.",
+    "New client state cannot authorize execution.",
+    "Forecast receipt verification does not independently recompute every recovery candidate.",
+    "Existing server authorization remains authoritative; component context-isolation tests are not live cross-tenant evidence.",
+    "Existing external provider and platform availability blockers remain."
+  ],
+  "stagingReview": {
+    "initialPathComparison": "A bookkeeping assertion failed because Git folded asset rename paths. No unexpected file was staged.",
+    "resolution": "Repeated comparison with --no-renames, checked all 37 intended source/test/build paths and matched every staged blob to the validated working file; exit 0.",
+    "finalDocumentationPaths": 9
+  }
+}

@@ -1,0 +1,279 @@
+{
+ "flags": "--single-threaded-gc",
+ "schema": "king-ab-memory.1",
+ "synthetic": true,
+ "node": "v24.24.0",
+ "platform": "darwin-arm64",
+ "rounds": 20,
+ "note": "Local only. Invented issues; in-memory store. Variants interleaved with alternating order, one fresh process per trial. Bytes are raw (divide by 1048576 for MiB).",
+ "summary": [
+  {
+   "variant": "A",
+   "root": "git archive bdb4358 (scratch copy)",
+   "mode": "estimated",
+   "size": 1000,
+   "n": 20,
+   "digests": [
+    "bdece76edb1b14ccc15390ac3d52404f74a70ea4d006cd871a6c42abd3451fc7"
+   ],
+   "allRevalidated": true,
+   "stepMs": {
+    "n": 20,
+    "p50": 80.93475000000001,
+    "p95": 84.05375000000001,
+    "max": 86.391042,
+    "min": 79.34066700000002,
+    "mean": 81.61298755,
+    "sd": 1.7017982014516735
+   },
+   "peakRss": {
+    "n": 20,
+    "p50": 173785088,
+    "p95": 174800896,
+    "max": 175013888,
+    "min": 172621824,
+    "mean": 173843251.2,
+    "sd": 637979.6907397435
+   },
+   "sampledPeakArrayBuffers": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 24151923,
+    "mean": 24151923,
+    "sd": 0
+   },
+   "sampledPeakModes": {
+    "low": 0,
+    "high": 20
+   },
+   "afterStepAb": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 24151923,
+    "mean": 24151923,
+    "sd": 0
+   },
+   "afterStepGcAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadAb": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 143923,
+    "mean": 15749123,
+    "sd": 11748566.522189667
+   },
+   "afterReadGcAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterStepGcHeap": {
+    "n": 20,
+    "p50": 12426504,
+    "p95": 12426792,
+    "max": 12426792,
+    "min": 12426176,
+    "mean": 12426471.2,
+    "sd": 187.9377276485065
+   },
+   "afterStepSettledAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadSettledAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadSettledHeap": {
+    "n": 20,
+    "p50": 13159552,
+    "p95": 13160280,
+    "max": 13160360,
+    "min": 13157688,
+    "mean": 13159150.4,
+    "sd": 883.6959705809757
+   },
+   "afterReadGcRss": {
+    "n": 20,
+    "p50": 132786280,
+    "p95": 134047872,
+    "max": 134113072,
+    "min": 131540616,
+    "mean": 132894193.6,
+    "sd": 739537.2698186204
+   },
+   "alloc": {
+    "step": [
+     "3001:24008000"
+    ],
+    "read": [
+     "3001:24008000"
+    ],
+    "pages": [
+     "0:0"
+    ]
+   }
+  },
+  {
+   "variant": "B",
+   "root": "working tree, job code identical to 4040432 and 0a2e53c",
+   "mode": "estimated",
+   "size": 1000,
+   "n": 20,
+   "digests": [
+    "bdece76edb1b14ccc15390ac3d52404f74a70ea4d006cd871a6c42abd3451fc7"
+   ],
+   "allRevalidated": true,
+   "stepMs": {
+    "n": 20,
+    "p50": 81.42599999999999,
+    "p95": 85.05912500000002,
+    "max": 85.96633300000002,
+    "min": 79.927167,
+    "mean": 82.0273499,
+    "sd": 1.6539554982277147
+   },
+   "peakRss": {
+    "n": 20,
+    "p50": 173867008,
+    "p95": 174882816,
+    "max": 175734784,
+    "min": 172032000,
+    "mean": 173711360,
+    "sd": 905436.917076996
+   },
+   "sampledPeakArrayBuffers": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 24151923,
+    "mean": 24151923,
+    "sd": 0
+   },
+   "sampledPeakModes": {
+    "low": 0,
+    "high": 20
+   },
+   "afterStepAb": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 24151923,
+    "mean": 24151923,
+    "sd": 0
+   },
+   "afterStepGcAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadAb": {
+    "n": 20,
+    "p50": 24151923,
+    "p95": 24151923,
+    "max": 24151923,
+    "min": 143923,
+    "mean": 18149923,
+    "sd": 10665833.892930217
+   },
+   "afterReadGcAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterStepGcHeap": {
+    "n": 20,
+    "p50": 12424984,
+    "p95": 12425280,
+    "max": 12425376,
+    "min": 12424496,
+    "mean": 12424948.8,
+    "sd": 239.19021279044182
+   },
+   "afterStepSettledAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadSettledAb": {
+    "n": 20,
+    "p50": 143923,
+    "p95": 143923,
+    "max": 143923,
+    "min": 143923,
+    "mean": 143923,
+    "sd": 0
+   },
+   "afterReadSettledHeap": {
+    "n": 20,
+    "p50": 13158320,
+    "p95": 13165248,
+    "max": 13165560,
+    "min": 13156632,
+    "mean": 13158976,
+    "sd": 2788.6784646042233
+   },
+   "afterReadGcRss": {
+    "n": 20,
+    "p50": 133032064,
+    "p95": 133900248,
+    "max": 134850448,
+    "min": 131082056,
+    "mean": 132832805.2,
+    "sd": 916550.4208657705
+   },
+   "alloc": {
+    "step": [
+     "3001:24008000"
+    ],
+    "read": [
+     "3001:24008000"
+    ],
+    "pages": [
+     "0:0"
+    ]
+   }
+  }
+ ]
+}

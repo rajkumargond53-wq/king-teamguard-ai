@@ -1,0 +1,26 @@
+import { analyzeGraph } from '../../../src/quant/runtime/engine.js';
+import { analyzeChaos, analyzeSensitivity } from '../../../src/quant/runtime/phase3b.js';
+
+const nodeCount = Number(process.argv[2] ?? 500);
+if (![200, 500, 1000].includes(nodeCount)) throw new Error('Choose a benchmark size of 200, 500 or 1000 nodes.');
+const mode = process.argv[3] ?? 'pipeline';
+if (!['pipeline', 'sensitivity', 'chaos'].includes(mode)) throw new Error('Choose pipeline, sensitivity or chaos benchmark mode.');
+const capturedAt = '2026-12-12T09:00:00.000Z';
+const issues = Array.from({ length: nodeCount }, (_, index) => { const issueKey = `BEN-${index + 1}`; return { issueKey, projectKey: 'BEN', summary: `Synthetic ${index}`, status: 'Open', statusCategory: 'new', priority: null, dueDate: null, updatedAt: null, provenance: { state: 'live', source: 'jira', permissionMode: 'asUser', fetchedAt: capturedAt, snapshotId: 'benchmark' } }; });
+const dependencies = Array.from({ length: nodeCount - 1 }, (_, index) => ({ predecessor: `BEN-${index + 1}`, successor: `BEN-${index + 2}`, relation: 'blocks', source: 'jira-issue-link', assumptionId: null }));
+for (let index = 0; index < nodeCount - 2; index += 3) dependencies.push({ predecessor: `BEN-${index + 1}`, successor: `BEN-${index + 3}`, relation: 'blocks', source: 'jira-issue-link', assumptionId: null });
+const durationsByIssue = Object.fromEntries(issues.map((item) => [item.issueKey, { kind: 'triangular', optimisticDays: 1, mostLikelyDays: 2, pessimisticDays: 3, source: 'human-estimate', assumptionId: `benchmark:${item.issueKey}` }]));
+const input = { schemaVersion: '1.0.0', tenantSnapshotId: 'synthetic-only', capturedAt, projectKeys: ['BEN'], issues, dependencies, durationsByIssue, deadline: '2026-12-30T23:59:59.000Z' };
+const retrieval = { state: 'complete', issueCount: nodeCount, pageCount: Math.ceil(nodeCount / 50), warning: null };
+const evidence = issues.map((item) => ({ id: item.issueKey, key: item.issueKey, projectKey: 'BEN', summary: item.summary, estimateSeconds: null, durationSource: 'human-estimate', durationDays: { optimisticDays: 1, mostLikelyDays: 2, pessimisticDays: 3 }, durationAssumptionId: `benchmark:${item.issueKey}` }));
+const scenarios = ['key-engineer-absence','upstream-api-delay','critical-qa-regression','mid-sprint-scope-creep','review-bottleneck'];
+const assumptions = Object.fromEntries(scenarios.map((id, index) => [id, { issueKeys: [`BEN-${index + 1}`], delayDays: 1, rationale: 'Synthetic benchmark shock', source: 'explicit-user-assumption' }]));
+if (globalThis.gc) globalThis.gc();
+const before = process.memoryUsage(); const started = performance.now();
+const baseline = await analyzeGraph(input, { seed: 20261212, retrieval, evidence });
+const sensitivity = mode === 'chaos' ? null : await analyzeSensitivity(input, { seed: 20261212, retrieval, baseline, issueIds: Object.fromEntries(issues.map((item, index) => [item.issueKey, String(index + 1)])) });
+const chaos = mode === 'sensitivity' ? null : await analyzeChaos(input, { seed: 20261212, retrieval, baseline, assumptions });
+const wallMs = performance.now() - started; const during = process.memoryUsage();
+if (globalThis.gc) globalThis.gc();
+const afterGc = process.memoryUsage();
+console.log(JSON.stringify({ environment: { node: process.version, platform: process.platform, arch: process.arch, gcExposed: Boolean(globalThis.gc) }, graph: { nodes: baseline.graph.nodeCount, edges: baseline.graph.edgeCount, fullIterations: baseline.monteCarlo?.runCount }, mode, sensitivity: sensitivity && { candidatesEvaluated: sensitivity.evaluated.length, candidatesSkipped: sensitivity.skipped.length, status: sensitivity.state, completion: sensitivity.completion, iterationsPerCandidate: 1000, elapsedMs: Number(sensitivity.elapsedMs.toFixed(2)) }, chaos: chaos && { scenariosEvaluated: chaos.evaluated.length, scenariosSkipped: chaos.skipped.length, status: chaos.state, completion: chaos.completion, iterationsPerScenario: 1000, elapsedMs: Number(chaos.elapsedMs.toFixed(2)) }, pipeline: { wallMs: Number(wallMs.toFixed(2)), internalBudgetMs: 6000 }, memoryBytes: { heapBefore: before.heapUsed, heapDuring: during.heapUsed, heapAfterGc: afterGc.heapUsed, retainedHeapDeltaAfterGc: afterGc.heapUsed - before.heapUsed, sampledRssDelta: during.rss - before.rss } }, null, 2));

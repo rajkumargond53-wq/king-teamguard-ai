@@ -1,0 +1,162 @@
+/*
+ * KING TeamGuard design tokens.
+ *
+ * Read this file first when you restyle anything. Components never name a raw
+ * colour, size or shadow. They use the variables below, and Settings changes the
+ * variables through attributes on <html>:
+ *
+ *   data-appearance  light | dark | midnight | contrast
+ *   data-accent      indigo | blue | teal | violet | cyan | graphite
+ *   data-density     compact | comfortable | spacious
+ *   data-type        small | standard | large
+ *   data-motion      system | reduced | off
+ *
+ * Three rules keep the result readable:
+ *   1. Risk, warning and success colours never depend on the accent.
+ *   2. Every text pair meets WCAG AA. e2e/appearance.spec.ts measures them.
+ *   3. "data-theme" belongs to Jira when the app follows its theme, so no style
+ *      here depends on it.
+ *
+ * The appearance and accent selectors also work on any element, so the previews in
+ * Settings use the real values and cannot drift from them.
+ */
+:root, [data-appearance='light'] {
+  /* Surfaces, from the page upward */
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-soft: #f4f5f8;
+  --surface-raised: #ffffff;
+  --text: #1a1d29;
+  --muted: #565d70;
+  --line: #e1e4eb;
+  --control-line: #858ca0;
+
+  /* Accent. The soft tints below follow whichever accent is chosen. */
+  --accent: #5546c0;
+  --accent-strong: #4436a8;
+  --on-accent: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+
+  /* Semantic status. Never derived from the accent. */
+  --critical: #b3261e;
+  --critical-soft: #fdeceb;
+  --warning: #805000;
+  --warning-soft: #fdf3e0;
+  --positive: #1d6b4f;
+  --positive-soft: #e6f4ed;
+
+  /* Navigation */
+  --sidebar: #fbfbfc;
+  --sidebar-text: #51586b;
+  --sidebar-strong: #1a1d29;
+  --sidebar-hover: #eef0f4;
+  --sidebar-active: color-mix(in srgb, var(--accent) 11%, var(--sidebar));
+
+  /* Charts. One accent in three strengths, plus a neutral for the baseline. */
+  --chart-3: var(--accent);
+  --chart-2: color-mix(in srgb, var(--accent) 80%, var(--surface));
+  --chart-1: color-mix(in srgb, var(--accent) 64%, var(--surface));
+  --chart-baseline: var(--control-line);
+  --edge: #858ca0;
+
+  /* Elevation, borders and focus */
+  --shadow-1: 0 1px 2px #1a1d290d;
+  --shadow-2: 0 4px 14px #1a1d291a;
+  --shadow-3: 0 18px 50px #1a1d2933;
+  --scrim: #12141ca6;
+  --border: 1px;
+  --radius-s: 6px;
+  --radius: 8px;
+  --radius-l: 12px;
+  --focus: 2px solid var(--accent);
+
+  /* Typography. Every text size is multiplied by --type. */
+  --type: 1;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Density. Spacing inside and between panels, and the height of controls. */
+  --panel-y: 18px;
+  --panel-x: 20px;
+  --gap: 14px;
+  --row: 7px;
+  --control: 36px;
+
+  /* Motion */
+  --quick: 120ms;
+  --slow: 180ms;
+
+  font-family: var(--sans);
+  color-scheme: light;
+}
+
+[data-appearance='dark'] {
+  --bg: #0f1014; --surface: #17181d; --surface-soft: #1f2127; --surface-raised: #1d1e24;
+  --text: #edeef2; --muted: #a3a7b3; --line: #2b2d35; --control-line: #747885;
+  --sidebar: #0f1014; --sidebar-text: #a3a7b3; --sidebar-strong: #f4f5f8; --sidebar-hover: #1b1c22;
+  --edge: #888c99;
+}
+[data-appearance='midnight'] {
+  --bg: #0b1324; --surface: #121d33; --surface-soft: #1a2740; --surface-raised: #182440;
+  --text: #e9eef8; --muted: #a4b1c9; --line: #273653; --control-line: #7585a3;
+  --sidebar: #0a1020; --sidebar-text: #a4b1c9; --sidebar-strong: #f3f6fc; --sidebar-hover: #15213a;
+  --edge: #8594b0;
+}
+[data-appearance='contrast'] {
+  --bg: #000000; --surface: #000000; --surface-soft: #141414; --surface-raised: #000000;
+  --text: #ffffff; --muted: #e2e2e2; --line: #9a9a9a; --control-line: #ffffff;
+  --sidebar: #000000; --sidebar-text: #ffffff; --sidebar-strong: #ffffff; --sidebar-hover: #262626;
+  --edge: #ffffff; --border: 2px; --focus: 3px solid #ffe45c;
+}
+:is([data-appearance='dark'], [data-appearance='midnight'], [data-appearance='contrast']) {
+  --critical: #ff9d95; --critical-soft: color-mix(in srgb, #ff9d95 16%, var(--surface));
+  --warning: #f0c274; --warning-soft: color-mix(in srgb, #f0c274 14%, var(--surface));
+  --positive: #82d3b0; --positive-soft: color-mix(in srgb, #82d3b0 15%, var(--surface));
+  --accent: #b3a9fa; --accent-strong: #c9c2fc; --on-accent: #17152b;
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  --sidebar-active: color-mix(in srgb, var(--accent) 18%, var(--sidebar));
+  --shadow-1: none; --shadow-2: 0 4px 14px #00000059; --shadow-3: 0 18px 50px #00000080; --scrim: #000000b3;
+  color-scheme: dark;
+}
+[data-appearance='contrast'] { --critical: #ffb3ad; --warning: #ffd98a; --positive: #9cf0cb; }
+
+/* Accents. The first value is for light surfaces, the second for dark ones. */
+[data-accent='blue'] { --accent: #1d5fbf; --accent-strong: #164a96; }
+[data-accent='teal'] { --accent: #0d6b61; --accent-strong: #0a534b; }
+[data-accent='violet'] { --accent: #8338b8; --accent-strong: #6a2a98; }
+[data-accent='cyan'] { --accent: #0a6885; --accent-strong: #085167; }
+[data-accent='graphite'] { --accent: #45506b; --accent-strong: #333c52; }
+:is([data-appearance='dark'], [data-appearance='midnight'], [data-appearance='contrast']) {
+  &[data-accent='blue'] { --accent: #8fbcff; --accent-strong: #b3d1ff; --on-accent: #0c1a30; }
+  &[data-accent='teal'] { --accent: #6fd6c6; --accent-strong: #98e4d8; --on-accent: #07211d; }
+  &[data-accent='violet'] { --accent: #dba6f7; --accent-strong: #e8c5fb; --on-accent: #260f31; }
+  &[data-accent='cyan'] { --accent: #74cfe8; --accent-strong: #9fdff1; --on-accent: #07222b; }
+  &[data-accent='graphite'] { --accent: #bcc5d8; --accent-strong: #d4dae7; --on-accent: #171b25; }
+}
+
+:root[data-density='compact'] { --panel-y: 12px; --panel-x: 14px; --gap: 10px; --row: 4px; --control: 32px; }
+:root[data-density='spacious'] { --panel-y: 26px; --panel-x: 28px; --gap: 22px; --row: 11px; --control: 42px; }
+:root[data-type='small'] { --type: .93; }
+:root[data-type='large'] { --type: 1.15; }
+
+/* Semantic motion tokens (overridden automatically by data-motion and prefers-reduced-motion). */
+:root {
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 360ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reduced keeps short fades and removes movement. Off removes everything. */
+:root[data-motion='reduced'] *, :root[data-motion='reduced'] *::before, :root[data-motion='reduced'] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-property: opacity, color, background-color, border-color !important; }
+:root[data-motion='off'] *, :root[data-motion='off'] *::before, :root[data-motion='off'] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+/* The device setting wins over "Standard". */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* Windows high contrast replaces colours. Keep the states that only used a fill. */
+@media (forced-colors: active) {
+  .nav-item.active, .sub-nav [aria-selected='true'], .row-recommended, .choice[aria-checked='true'], .choice:has(input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .button-primary { border: 2px solid ButtonText; }
+}

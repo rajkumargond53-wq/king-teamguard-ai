@@ -1,0 +1,21 @@
+node_modules/
+.idea/
+
+/.forge/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+static/main-custom-ui/test-results/
+static/main-custom-ui/playwright-report/
+static/main-custom-ui/coverage/
+.test-accel/
+
+# Private signing keys must never be committed
+*.kingkey
+*.kingkey.json
+private-key*.json

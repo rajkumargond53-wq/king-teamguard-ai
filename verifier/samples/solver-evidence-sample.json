@@ -1,0 +1,422 @@
+{
+  "schema": "king-solver-evidence-1",
+  "createdAt": "2026-12-22T08:49:32.844Z",
+  "solver": {
+    "name": "Z3",
+    "version": "5.5.0",
+    "build": "z3-solver npm package, WebAssembly build 5.5.0.0 a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c z3-5.5.0, z3-built.wasm sha256 b3c9cf615f5e20101572fcd865e6e25f10a2b1194966a32a7d2231789d7ba1b0",
+    "runsOutsideForge": true
+  },
+  "encoding": {
+    "version": "king-smt-1",
+    "semantics": [
+      "Boolean facts are Z3 Booleans. Facts that count things in whole numbers are Z3 integers. All other numbers are Z3 reals, so a threshold is an exact decimal, not a binary double.",
+      "A share is between 0 and 1. Every other number is 0 or more. These are the same limits the policy evaluator treats as usable.",
+      "A rule applies where its \"when\" holds, and then its requirement must hold. A guarded rule is an implication.",
+      "Questions are classical: every fact has one value. The production evaluator has four truth values, so a missing fact is a free variable here, and a result about a missing fact says what could be, not what is.",
+      "The solver does not know about evidence age, Jira, probabilities or the engine's forecast. It treats each fact as an independent number."
+    ],
+    "queryCount": 54,
+    "queriesDigest": "81ff0307e50559b640613c90a6c295751670b62fde70ead8b7bfc56b7c2ca847"
+  },
+  "inputDigest": "2663b90c331618316877cfa7e6379c15b4677b8b4d4711c70b7ab00b1f31aa6e",
+  "limits": {
+    "timeoutMs": 10000
+  },
+  "statuses": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUSUSSSSSSSSSSSX",
+  "details": {
+    "policy.together": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnOriginalDate": "0",
+        "chanceOnPlanDate": "7/10",
+        "deadlineMoveDays": "0",
+        "evidenceAgeHours": "0",
+        "evidenceComplete": "true",
+        "evidenceIsLive": "false",
+        "mandatoryScopeKept": "true",
+        "overtimeDays": "0",
+        "proposerApproved": "false",
+        "scopeAuthorized": "true",
+        "unconfirmedOverlaps": "0",
+        "withinEngineLimits": "true"
+      }
+    },
+    "policy.eligibility": {
+      "model": {
+        "approvalsRecorded": "0",
+        "chanceOnOriginalDate": "0",
+        "chanceOnPlanDate": "7/10",
+        "deadlineMoveDays": "0",
+        "evidenceAgeHours": "0",
+        "evidenceComplete": "true",
+        "evidenceIsLive": "false",
+        "mandatoryScopeKept": "true",
+        "overtimeDays": "0",
+        "proposerApproved": "false",
+        "scopeAuthorized": "true",
+        "unconfirmedOverlaps": "0",
+        "withinEngineLimits": "true"
+      }
+    },
+    "rule.0.met": {
+      "model": {
+        "scopeAuthorized": "true"
+      }
+    },
+    "rule.1.met": {
+      "model": {
+        "evidenceComplete": "true"
+      }
+    },
+    "rule.2.applies": {
+      "model": {
+        "evidenceAgeHours": "0",
+        "evidenceIsLive": "true"
+      }
+    },
+    "rule.2.met": {
+      "model": {
+        "evidenceAgeHours": "0",
+        "evidenceIsLive": "true"
+      }
+    },
+    "rule.3.met": {
+      "model": {
+        "withinEngineLimits": "true"
+      }
+    },
+    "rule.4.met": {
+      "model": {
+        "unconfirmedOverlaps": "0"
+      }
+    },
+    "rule.5.applies": {
+      "model": {
+        "chanceOnOriginalDate": "0",
+        "deadlineMoveDays": "1"
+      }
+    },
+    "rule.5.met": {
+      "model": {
+        "chanceOnOriginalDate": "0",
+        "deadlineMoveDays": "1"
+      }
+    },
+    "rule.6.met": {
+      "model": {
+        "proposerApproved": "false"
+      }
+    },
+    "rule.7.met": {
+      "model": {
+        "approvalsRecorded": "1"
+      }
+    },
+    "rule.8.met": {
+      "model": {
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "rule.9.met": {
+      "model": {
+        "mandatoryScopeKept": "true"
+      }
+    },
+    "rule.10.met": {
+      "model": {
+        "overtimeDays": "0"
+      }
+    },
+    "rule.11.met": {
+      "model": {
+        "approvalsRecorded": "1"
+      }
+    },
+    "rule.12.met": {
+      "model": {
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "rule.13.applies": {
+      "model": {
+        "approvalsRecorded": "0",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "rule.13.met": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.7.11.both": {
+      "model": {
+        "approvalsRecorded": "1"
+      }
+    },
+    "pair.7.11.first": {
+      "model": {
+        "approvalsRecorded": "1"
+      }
+    },
+    "pair.7.11.second": {
+      "model": {
+        "approvalsRecorded": "1"
+      }
+    },
+    "pair.7.13.both": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.7.13.first": {
+      "model": {
+        "approvalsRecorded": "1",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.7.13.second": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.8.12.both": {
+      "model": {
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.8.12.first": {
+      "model": {
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.8.12.second": {
+      "model": {
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.8.13.both": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.8.13.first": {
+      "model": {
+        "approvalsRecorded": "0",
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.8.13.second": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.11.13.both": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.11.13.first": {
+      "model": {
+        "approvalsRecorded": "1",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.11.13.second": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "pair.12.13.both": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.12.13.first": {
+      "model": {
+        "approvalsRecorded": "0",
+        "chanceOnPlanDate": "7/10"
+      }
+    },
+    "pair.12.13.second": {
+      "model": {
+        "approvalsRecorded": "2",
+        "chanceOnPlanDate": "0"
+      }
+    },
+    "plan.0.possible": {
+      "model": {
+        "chanceOnOriginalDate": "1/2",
+        "chanceOnPlanDate": "43/50",
+        "deadlineMoveDays": "0",
+        "evidenceAgeHours": "1",
+        "evidenceComplete": "true",
+        "evidenceIsLive": "true",
+        "mandatoryScopeKept": "true",
+        "overtimeDays": "0",
+        "scopeAuthorized": "true",
+        "unconfirmedOverlaps": "0",
+        "withinEngineLimits": "true"
+      }
+    },
+    "plan.1.necessary": {
+      "model": {
+        "chanceOnOriginalDate": "1/2",
+        "chanceOnPlanDate": "3/5",
+        "deadlineMoveDays": "0",
+        "evidenceAgeHours": "1",
+        "evidenceComplete": "true",
+        "evidenceIsLive": "true",
+        "mandatoryScopeKept": "true",
+        "overtimeDays": "0",
+        "scopeAuthorized": "true",
+        "unconfirmedOverlaps": "0",
+        "withinEngineLimits": "true"
+      }
+    },
+    "plan.1.fixB": {
+      "model": {
+        "chanceOnOriginalDate": "1/2",
+        "chanceOnPlanDate": "7/10",
+        "deadlineMoveDays": "0",
+        "evidenceAgeHours": "1",
+        "evidenceComplete": "true",
+        "evidenceIsLive": "true",
+        "mandatoryScopeKept": "true",
+        "overtimeDays": "0",
+        "scopeAuthorized": "true",
+        "unconfirmedOverlaps": "0",
+        "withinEngineLimits": "true"
+      }
+    },
+    "schedule.makespan.optimistic": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "1",
+        "s_iBEN_3": "2",
+        "makespan": "3"
+      }
+    },
+    "schedule.deadline.optimistic": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "1",
+        "s_iBEN_3": "2",
+        "makespan": "3"
+      }
+    },
+    "schedule.makespan.mostLikely": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "2",
+        "s_iBEN_3": "4",
+        "makespan": "6"
+      }
+    },
+    "schedule.deadline.mostLikely": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "2",
+        "s_iBEN_3": "4",
+        "makespan": "6"
+      }
+    },
+    "schedule.makespan.pessimistic": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "4",
+        "s_iBEN_3": "8",
+        "makespan": "12"
+      }
+    },
+    "schedule.deadline.pessimistic": {
+      "model": {
+        "s_iBEN_1": "0",
+        "s_iBEN_2": "4",
+        "s_iBEN_3": "8",
+        "makespan": "12"
+      }
+    },
+    "life.0.window": {
+      "model": {
+        "x0": "1798727249408"
+      }
+    },
+    "life.1.window": {
+      "reason": "The decision is already finished, so no further time is needed."
+    }
+  },
+  "findings": {
+    "policy": {
+      "satisfiableTogether": "SAT",
+      "eligibilityFeasible": "SAT",
+      "impossible": [],
+      "neverApplies": [],
+      "pairs": [],
+      "cores": [],
+      "pairsComplete": true
+    },
+    "plans": [
+      {
+        "id": "p1",
+        "possible": "SAT",
+        "necessary": "UNSAT",
+        "fixDecisions": "NOT_ASKED",
+        "fixForecast": "NOT_ASKED"
+      },
+      {
+        "id": "p2",
+        "possible": "UNSAT",
+        "necessary": "SAT",
+        "fixDecisions": "UNSAT",
+        "fixForecast": "SAT"
+      }
+    ],
+    "schedule": {
+      "acyclic": "SAT",
+      "makespan": {
+        "optimistic": "3",
+        "mostLikely": "6",
+        "pessimistic": "12"
+      },
+      "deadline": {
+        "optimistic": "SAT",
+        "mostLikely": "SAT",
+        "pessimistic": "SAT"
+      }
+    },
+    "lifecycle": [
+      {
+        "decisionId": "decision-dual",
+        "consistent": "SAT",
+        "window": "SAT"
+      },
+      {
+        "decisionId": "decision-single",
+        "consistent": "SAT",
+        "window": "UNSUPPORTED"
+      }
+    ]
+  },
+  "resources": {
+    "totalMs": 783,
+    "cpuMs": 983,
+    "peakRssMB": 269,
+    "node": "v24.24.0"
+  },
+  "statements": {
+    "solverResult": "A solver result answers one exact question in classical logic. It is not a Lean proof and not a measurement.",
+    "unsatTrust": "An UNSAT answer rests on Z3. It is cross-checked only where the production engine or the exhaustive grid reaches the same answer.",
+    "satTrust": "A SAT answer comes with a witness that independent code can evaluate.",
+    "authorization": "A solver answer never authorizes execution. The server decides execution, live.",
+    "mandatory": "The mandatory rules are always part of every question. A solver answer cannot remove or relax them."
+  }
+}

@@ -1,0 +1,41 @@
+# Development compatibility migration preparation
+
+> **Deferred.** The locally validated five-line compatibility proposal is archived on `archive/dev-cross-product-compatibility` at `28c2a1cd26d004e4571d96f8b61d596b518fcc1a`. The active candidate uses the deployed 5.4.0 manifest from `0805a30`. External MCP acceptance remains blocked by Atlassian error `-32014`. Preserve Development 5.4.0, both installations, their storage, the audit ledger and the fixtures. The runbook below is retained for a later authorization. A support inquiry for installation-specific retention evidence is optional future work and has not been sent.
+
+Prepared 21 December 2026, around 00:34–00:37 UTC. Started from clean `a9e969be003dfcc2b57cfda7de536cc0b866196f`. The hosted build remains 5.4.0, source `0805a3004a41aaf798451f0fa11f5b91506c2394` per the [deployment record](../hosted-5.4.0-0805a30/README.md). Discovery had returned Atlassian gateway error `-32014` before the app handler ran. The [December 15 report](https://community.developer.atlassian.com/t/rovo-mcp-external-endpoint-returns-not-allowed-to-expose-its-tools-when-enable-tools-is-turned-on-while-the-app-is-connected-to-jira-confluence/103670/6) confirms the compatibility migration and exposure reset for another app. TeamGuard remains pending.
+
+## Baseline
+
+App ARN `ari:cloud:ecosystem::app/a8565ed0-6897-4be6-8e19-860b24c956a7`, site `one-atlas-iytd.atlassian.net`, environment Development. Forge 16.1.0, read-only `forge install list -e development --json`, exit 0, returned two distinct up-to-date major 5 installations. `forge deploy list -e development --since 24h --json` returned the successful active deployment created at 2026-12-20T23:56:26.039Z, major 5. The CLI listings did not report the minor version or source SHA.
+
+| Check | Fresh result |
+| --- | --- |
+| Jira installation, continuity anchor | `73db9d4e-012c-4c6a-b3c9-761b12438c13` |
+| Standalone Confluence installation, removal gated | `b7dd8ed4-18c5-4129-b700-ca1a709fa63f` |
+| Jira governance audit, verified in the signed-in app | `valid=true`, `complete=true`, `issue=null`, sequence and verifiedThrough 14. Head `d57f35b73c5e1bc7e4e2fbd16870d2d289eacedd63d92431c555d72159802728`, matches the recorded head. Multi-role audit verified, zero events. |
+| Jira execution and storage controls | Execution disabled, Jira write permission displayed as Not authorized, rollback disabled. Durable storage self-check displayed Not verified. That screen reflects the absence of a current self-check receipt, not the absence of persisted data. The self-check was not run because it writes diagnostic records. |
+| TD-1 | Signed-in Jira GET returned issue ID `66408`, status To Do, updated `2026-12-20T18:11:32.443-0500`. Separate GET returned exactly remote links `10133` through `10136`. |
+| ENGS page `7176193` | Signed-in Confluence GET returned current version 2, space `2523144`, version timestamp `2026-12-20T23:11:08.787Z`. Existing Jira dossier read with the exact page and allowlisted space returned VERIFIED via `asUser`, displayed digest prefix `9a4063d2f396`. That matches the earlier independently captured full digest `9a4063d2f396f8cae384c2b1a9d2355fbd2c203ef73b469f83175b463eeea644`. Only the prefix was visible in this pass. Confluence evidence reaches its 168-hour age limit on 27 December 2026 at approximately 23:11 UTC. |
+
+No installation, permission, Jira, Confluence or governance-storage changes were made. The browser briefly opened an empty Jira creation dialog during navigation. It was cleared without submission.
+
+## Retention decision
+
+**Unknown for the standalone Confluence installation. Removal is blocked.** The verified Jira audit establishes live Jira-hosted governance state, including Custom Entity Store data. The current Confluence evidence/discovery readers do not persist page content, and the manifest has Jira UI modules with no Confluence UI module. These source facts do not establish the contents of the standalone Confluence namespace or cover previous builds and other module invocations.
+
+[Forge scopes storage per installation](https://developer.atlassian.com/platform/forge/storage/). The installed Forge CLI exposes local storage and custom-entity index administration, with no hosted record inventory command. The [Developer Console storage view](https://developer.atlassian.com/platform/forge/view-app-storage/) cannot isolate products on a site, inspect encrypted values or list Custom Entity Store records. An empty storage view, a zero-event Jira multi-role ledger and a lack of visible write logs cannot clear the removal gate.
+
+Request a read-only, installation-specific inventory or written retention assessment from Atlassian for the **standalone Confluence ID** above. Ask for record counts or an explicit no-data finding for KVS, Secret Store and the `governance` Custom Entity Store, with coverage of any other storage backend used by that installation. Counts or an attestation are sufficient and should exclude payloads and secrets. If data exists, identify its retention owner and agree on a supported preservation and verification plan before any removal. If Atlassian cannot establish contents or retention, leave both installations intact. No support request was sent from this task.
+
+## Prepared change and gated execution
+
+The only manifest change adds Jira as required and Confluence as optional under `app.compatibility`. A parsed before/after comparison after removing this block was exactly equal, including all six scopes, app ARN, 256 MB Node 24 ARM64 runtime, egress, triggers and storage schema. `forge lint --environment development`, the existing feature-preservation checker and `git diff --check` exited 0. Lint validated local configuration, not migration eligibility or hosted acceptance. Full-release tests were not rerun.
+
+After installation-scoped retention evidence and separate explicit approval:
+
+1. Reconfirm both IDs against the Development site and refresh the read-only audit and fixture baselines immediately before removal. Keep the old Jira installation and its data.
+2. Remove only the exact standalone Confluence installation ID under Development. Atlassian's [migration guide](https://developer.atlassian.com/platform/forge/migrating-a-forge-app-to-support-multiple-atlassian-apps/) requires removing existing non-required installations before migration. Expect a temporary Confluence evidence gap. Verify Jira still has the same ID and verified ledger before deploying.
+3. Deploy only the prepared manifest revision to Development with normal Forge verification. Check actual version and unchanged scopes. Stop on unexpected permissions, upgrade requirements or identity drift. Preserve the previous hosted source checkpoint `0805a30` for code provenance.
+4. Use the Development Jira app entry in Atlassian Administration to cycle external tool exposure and verify all 11 tools. Use **Connections → Confluence → Connect** on that app and review consent. Verify the products now share the Jira installation ID. Verify tool discovery immediately and after at least 15 minutes, then repeat external invocation, parity, evidence binding and denial checks with the intended user's existing permissions. Compare audit and fixtures with the baseline. Keep execution and unattended jobs disabled.
+
+[Forge app compatibility](https://developer.atlassian.com/platform/forge/app-compatibility/) documents shared installation identity, storage and residency under the required product. It does not merge content from a previously separate installation. If the connected optional product must be isolated again, use the [optional connection controls](https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/) and keep Jira installed. Reinstalling the retired standalone app creates a new installation ID. Recovery is support-mediated and subject to eligibility, with a 21-day request deadline and 28-day retention. Reverting Git source does not revert installation topology. The compatibility model cannot be reverted to single-product compatibility while installations exist, per the migration guide. [Forge recovery](https://developer.atlassian.com/platform/forge/recover-app-installation/)

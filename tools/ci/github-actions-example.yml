@@ -1,0 +1,23 @@
+# EXAMPLE ONLY. Not active: it lives outside .github/workflows, and no remote CI service was enabled.
+# To use it, a repository owner copies it into their own repository's .github/workflows/ folder.
+#
+# It verifies a Decision Passport committed with a change. It needs Node.js only: no Atlassian scope, account,
+# token or network access to Jira. The trust store and tenant id are the customer's own, kept in the repository
+# (the trust store holds public keys only) or in CI variables.
+name: Decision Passport gate
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  verify-passport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify the decision Passport for this change
+        run: tools/ci/verify-passport.sh decisions/release-passport.json decisions/trust-store.json "$KING_TENANT" 168
+        env:
+          KING_TENANT: ${{ vars.KING_TENANT }}

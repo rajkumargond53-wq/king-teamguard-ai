@@ -1,0 +1,2471 @@
+{
+  "schemaVersion": 1,
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "leanCommit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "kernelReplay": "passed",
+  "digests": {
+    "model": "12682e4f7fc18594496e30934b437594df222c52df4f776d58a55c3cb3b8516a",
+    "implementation": "110656fdc96cebe50ec1611184676361907a6772659a3460d080989bd3825e28",
+    "protocol": "940e103fbc09bfe7e7f876469edf40a12985d033a88469f1ce412ce64b1e80e4"
+  },
+  "assumptions": [
+    "Facts and rules are normalized typed inputs. Numeric ordering covers finite binary64 values. Mandatory rules are supplied by the Lean model.",
+    "TypeScript supplies normalized supplemental rules, policy problems and detected conflict groups. Conflict search completeness, parser correctness and source authenticity are outside the proofs.",
+    "Approval gate results are trusted inputs from the modeled-plan workflow. Jira identity, permissions, receipt recomputation, time, transaction isolation and replay enforcement are runtime responsibilities.",
+    "Proofs exclude sandbox label execution and rollback, numerical forecasting, receipt cryptography and hosted behavior."
+  ],
+  "evidence": {
+    "policyCases": 190,
+    "approvalCases": 90,
+    "parserRejections": 3,
+    "negativeProofs": 6,
+    "mutationTests": [
+      {
+        "id": "omit-large-contradictions",
+        "witnesses": [
+          "conditional-three-with-inactive-guard",
+          "conditional-three-with-unknown-guard",
+          "four-way-contradiction"
+        ]
+      },
+      {
+        "id": "require-every-guard-for-large-group",
+        "witnesses": [
+          "conditional-three-with-inactive-guard",
+          "conditional-three-with-unknown-guard"
+        ]
+      },
+      {
+        "id": "mark-inactive-conflict-rows",
+        "witnesses": [
+          "conditional-three-with-inactive-guard",
+          "conditional-three-with-unknown-guard"
+        ]
+      },
+      {
+        "id": "unknown-guard-becomes-inactive",
+        "witnesses": [
+          "conditional-three-with-unknown-guard"
+        ]
+      },
+      {
+        "id": "ignore-missing-explicit-evidence",
+        "witnesses": [
+          "missing-explicit-evidence"
+        ]
+      },
+      {
+        "id": "ignore-unresolved-approval",
+        "witnesses": [
+          "unknown-approval"
+        ]
+      },
+      {
+        "id": "omit-built-in-rules",
+        "witnesses": [
+          "absent-mandatory-scope"
+        ]
+      }
+    ],
+    "packRoundTrips": 190,
+    "caseDigest": "88853c145d55032288f258772c6b66a25c57cd57f33fab3558622687eb48292b",
+    "policyComparison": "Outcome, eligibility, approval status and ordered rule result/applicability. Conflict groups are an explicit input.",
+    "approvalComparison": "Pure planApprovalProblem guard only. Transition and trusted gate correspondence is by source inspection and runtime tests.",
+    "manifestTamperingTests": [
+      "statement",
+      "approvedAxiomList",
+      "unexpectedAxiom",
+      "theoremStatus",
+      "kernelReplay",
+      "policyCases",
+      "approvalCases",
+      "negativeCases",
+      "caseDigest",
+      "temporalCounterexample",
+      "temporalFixpoint",
+      "temporalSurvivor",
+      "temporalLiveness",
+      "temporalDifferential"
+    ]
+  },
+  "theorems": [
+    {
+      "id": "Assurance.eligibilitySoundness",
+      "status": "kernel-checked",
+      "statement": "Assurance.eligibilitySoundness (problems : Bool) (rows : List Trace) (pass : eligible problems rows = true) :\n  problems = false ∧ ∀ (row : Trace), row ∈ rows → withholding row = false",
+      "summary": "Eligibility requires a valid policy and no withholding row.",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#conclude",
+        "path": "analyzeLive / evaluateEvidence → reviewPlans → evaluateFacts → conclude, or Policy Playground → evaluateFacts",
+        "comparison": "Eligibility and each ordered rule verdict are compared against the Forge runtime build."
+      }
+    },
+    {
+      "id": "Assurance.missingFlagIsUnknown",
+      "status": "kernel-checked",
+      "statement": "Assurance.missingFlagIsUnknown (facts : Facts) (name : String) (expected : Bool)\n  (missing : facts.flags name = Evidence.missing) : truth facts (Condition.flag name expected) = Truth.unknown",
+      "summary": "A typed missing Boolean fact gives UNKNOWN in an atomic test.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#readFact, #truth",
+        "path": "After the TypeScript reader classifies a Boolean fact as missing, its atomic test yields UNKNOWN.",
+        "comparison": "Typed evidence is the theorem input. Shape and range validation are checked by fixtures."
+      }
+    },
+    {
+      "id": "Assurance.missingNumberIsUnknown",
+      "status": "kernel-checked",
+      "statement": "Assurance.missingNumberIsUnknown (facts : Facts) (name : String) (op : Comparison) (threshold : Int)\n  (missing : facts.numbers name = Evidence.missing) : truth facts (Condition.number name op threshold) = Truth.unknown",
+      "summary": "A typed missing numeric fact gives UNKNOWN in an atomic comparison.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#readFact, #truth",
+        "path": "After a numeric fact is classified as missing, a numeric comparison yields UNKNOWN at every threshold.",
+        "comparison": "The theorem assumes normalized evidence and does not establish JavaScript input classification."
+      }
+    },
+    {
+      "id": "Assurance.unknownGuardProducesUnknown",
+      "status": "kernel-checked",
+      "statement": "Assurance.unknownGuardProducesUnknown (facts : Facts) (rule : Rule) (guard : Condition)\n  (guarded : rule.guard = some guard) (unknown : truth facts guard = Truth.unknown) :\n  (evaluateRule facts rule).applies = none ∧ (evaluateRule facts rule).outcome = some Truth.unknown",
+      "summary": "An unknown guard produces an unresolved, UNKNOWN rule trace before conflict marking.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#evaluateRule",
+        "path": "An UNKNOWN guard yields unresolved applicability and UNKNOWN in the unmarked row.",
+        "comparison": "The conditional contradiction fixture confirms that an unresolved guard is not treated as inactive."
+      }
+    },
+    {
+      "id": "Assurance.missingRequiredProducesUnknown",
+      "status": "kernel-checked",
+      "statement": "Assurance.missingRequiredProducesUnknown (facts : Facts) (rule : Rule) (item : Fact)\n  (applies : (Option.map (truth facts) rule.guard).getD Truth.yes = Truth.yes) (required : item ∈ rule.evidence)\n  (missing : evidenceState facts item = Truth.unknown)\n  (noConflict : (List.map (evidenceState facts) rule.evidence).contains Truth.conflict = false) :\n  (evaluateRule facts rule).outcome = some Truth.unknown",
+      "summary": "An applicable rule with missing required evidence and no conflicting required fact yields UNKNOWN before conflict marking.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#evaluateRule, #readFact",
+        "path": "For an applicable rule with no conflicting required evidence, one missing required fact makes its unmarked row UNKNOWN even when the requirement would otherwise be satisfied.",
+        "comparison": "Explicit evidence survives the short-circuit cases. Contradiction marking and policy-level precedence are separate."
+      }
+    },
+    {
+      "id": "Assurance.unknownEligibilityFailsClosed",
+      "status": "kernel-checked",
+      "statement": "Assurance.unknownEligibilityFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (stage : row.stage = Stage.eligibility) (unknown : row.outcome = some Truth.unknown) : eligible problems rows = false",
+      "summary": "An unknown eligibility rule withholds the candidate.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#readFact, #evaluateRule, #conclude",
+        "path": "An eligibility row already marked UNKNOWN causes withholding; separate theorems cover some producers of UNKNOWN.",
+        "comparison": "Missing cost, malformed flags, unknown guards and missing approval evidence are covered."
+      }
+    },
+    {
+      "id": "Assurance.conflictFailsClosed",
+      "status": "kernel-checked",
+      "statement": "Assurance.conflictFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (conflict : row.outcome = some Truth.conflict) : eligible problems rows = false",
+      "summary": "A conflicting rule withholds the candidate at either stage.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#evaluateRule, #evaluateFacts, #conclude",
+        "path": "Observed disagreement and applicable reported contradictions withhold through the same ordered trace.",
+        "comparison": "The bounded TypeScript conflict finder supplies groups. Lean independently applies those groups to the trace. Finder completeness is outside the proof."
+      }
+    },
+    {
+      "id": "Assurance.mandatoryMonotonicity",
+      "status": "kernel-checked",
+      "statement": "Assurance.mandatoryMonotonicity (problems : Bool) (required additional : List Trace)\n  (pass : eligible problems (required ++ additional) = true) : eligible problems required = true",
+      "summary": "Appending rule results cannot turn failed mandatory eligibility into a pass. Narrowing individual thresholds and changing facts are outside this claim.",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#enforceRules, #orderedRules, #conclude",
+        "path": "An advisory policy enters through limitsPolicy or validated KDPL; The model establishes append monotonicity on fixed trace results; it does not prove changes to the TypeScript parser or conflict finder preserve trace rows.",
+        "comparison": "Canonical and generated cases retain a blocked mandatory rule when supplemental rules pass."
+      }
+    },
+    {
+      "id": "Assurance.deterministicEvaluation",
+      "status": "kernel-checked",
+      "statement": "Assurance.deterministicEvaluation (facts : Facts) (rules : List Rule) (groups : List (List String))\n  (first second : List Trace) (one : evaluate facts rules groups = first) (two : evaluate facts rules groups = second) :\n  first = second",
+      "summary": "Functional uniqueness only: two outputs of the same Lean evaluation on identical inputs are equal.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#orderedRules, #evaluateFacts, #conclude",
+        "path": "Forge reviews and the local Policy Playground use the same TypeScript evaluator with a fixed rule order.",
+        "comparison": "This is functional uniqueness, given two outputs of the same definition. The comparison checks traces, while Lean assumes the supplied order."
+      }
+    },
+    {
+      "id": "Assurance.mandatoryNonBypass",
+      "status": "kernel-checked",
+      "statement": "Assurance.mandatoryNonBypass (facts : Facts) (extra : List Rule) (groups : List (List String)) (problems : Bool)\n  (rule : Rule) (member : rule ∈ mandatoryRules) (failure : withholding (evaluateRule facts rule) = true) :\n  eligible problems (evaluate facts extra groups) = false",
+      "summary": "Any failing withholding rule in the built-in list still withholds after adding rules or marking conflicts.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#MANDATORY_POLICY, #enforceRules; src/quant/kdpl.ts#compileKdpl",
+        "path": "The evaluator always starts with the built-in rules. Reserved identifiers, forged policy origins, looser KDPL limits and disable syntax are refused.",
+        "comparison": "Lean defines the eight actual mandatory rules independently. Fixtures compare their traces and verify the runtime refuses attempted overrides."
+      }
+    },
+    {
+      "id": "Assurance.symbolicAuthorizationSafety",
+      "status": "kernel-checked",
+      "statement": "Assurance.symbolicAuthorizationSafety (problems : Bool) (rows : List Trace)\n  (recorded : approvalsRecorded problems rows = true) :\n  eligible problems rows = true ∧ ∀ (row : Trace), row ∈ rows → outstanding row = false",
+      "summary": "The symbolic approvals-recorded result implies eligibility and no outstanding approval rule.",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/quant/symbolic.ts#conclude; src/quant/policy-review.ts#planFacts",
+        "path": "The symbolic approvals summary is trace-derived. A recovery search supplies zero recorded approvals. A persisted human approval uses a separate service.",
+        "comparison": "Symbolic authorization states are compared, including unknown approval evidence. Approval counts as display metadata are outside the port."
+      }
+    },
+    {
+      "id": "Assurance.authorizationSafety",
+      "status": "kernel-checked",
+      "statement": "Assurance.authorizationSafety (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (accepted : nextApproval plan actor now dual checks evidence = some Status.approved) :\n  gate checks = true ∧ approvalProblem plan actor now = none ∧ evidence = Freshness.current",
+      "summary": "Model-plan approval requires passing the trusted server gates, current visible evidence and no local approval problem.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/jira-admin-page.js#approveRecoveryPlan; src/governance/plan-approvals.ts#approve, #load, #compare, #change",
+        "path": "Forge context → tenant and Jira project checks → saved digest → current evidence → revision and replay claim → modeled approval.",
+        "comparison": "The theorem accepts gate results as assumptions. The mapping is by inspection and existing resolver tests for hidden evidence, scope, tamper, replay and concurrent requests."
+      }
+    },
+    {
+      "id": "Assurance.distinctDualApproval",
+      "status": "kernel-checked",
+      "statement": "Assurance.distinctDualApproval (plan : Plan) (actor previous : String) (now : Nat) (first : plan.approvers = [previous])\n  (allowed : approvalProblem plan actor now = none) : actor ≠ previous",
+      "summary": "With one prior approval, a candidate for the next approval cannot be that same account.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/plan-rules.ts#planApprovalProblem, #requiredPlanApprovals; src/governance/plan-approvals.ts#approve, #assertPlanIntegrity",
+        "path": "The second reviewer cannot be the first reviewer or the proposer; service integrity checks the recorded list against the required count and digest.",
+        "comparison": "The pure approval guard is compared for same/different identities and expiry boundaries. The isolated resolver suite exercises the two-reviewer transition."
+      }
+    },
+    {
+      "id": "Assurance.dualApprovalHasTwoDistinctReviewers",
+      "status": "kernel-checked",
+      "statement": "Assurance.dualApprovalHasTwoDistinctReviewers (plan : Plan) (actor : String) (now : Nat) (checks : ApprovalChecks)\n  (evidence : Freshness) (pendingCount : plan.approvers.length < 2)\n  (priorIndependent : ∀ (reviewer : String), reviewer ∈ plan.approvers → reviewer ≠ plan.proposer)\n  (accepted : nextApproval plan actor now true checks evidence = some Status.approved) :\n  ∃ previous, plan.approvers = [previous] ∧ actor ≠ previous ∧ previous ≠ plan.proposer ∧ actor ≠ plan.proposer",
+      "summary": "Accepted dual approval with a valid pending approval count yields two distinct reviewers other than the proposer.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/plan-rules.ts#requiredPlanApprovals; src/governance/plan-approvals.ts#approve, #assertPlanIntegrity",
+        "path": "The integrity check admits only a below-threshold pending record with prior independent reviewers; a successful dual transition then requires a second distinct reviewer.",
+        "comparison": "The model proves the two identities from the persisted-record assumptions. The isolated resolver test drives both approval requests on the same plan."
+      }
+    },
+    {
+      "id": "Assurance.legalApprovalTransition",
+      "status": "kernel-checked",
+      "statement": "Assurance.legalApprovalTransition (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (target : Status) (step : nextApproval plan actor now dual checks evidence = some target) :\n  Legal plan.status target",
+      "summary": "Modeled approval leaves pending only for approved, expired or stale, or remains pending.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/plan-approvals.ts#approve, #problem, #compare, #change",
+        "path": "The modeled-plan approval resolver moves pending plans to pending, approved, expired or stale. Hidden evidence declines the action without closing the plan.",
+        "comparison": "Lean proves the transition for the typed gate model. Existing resolver tests cover the actual persisted transitions and compare-and-set contention."
+      }
+    },
+    {
+      "id": "Assurance.legalRejectionTransition",
+      "status": "kernel-checked",
+      "statement": "Assurance.legalRejectionTransition (status : Status) (checks : ApprovalChecks) (target : Status)\n  (step : nextRejection status checks = some target) : Legal status target",
+      "summary": "Modeled rejection can move only from pending to rejected.",
+      "axioms": [
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/jira-admin-page.js#rejectRecoveryPlan; src/governance/plan-approvals.ts#reject, #load, #change",
+        "path": "Modeled rejection checks reviewer access, digest and revision and only operates on a pending record.",
+        "comparison": "The Lean transition is based on the observed service path. It does not add an expiry or replay-key guard to rejection."
+      }
+    },
+    {
+      "id": "Assurance.terminalAbsorbing",
+      "status": "kernel-checked",
+      "statement": "Assurance.terminalAbsorbing (r : Run) (e : Ev) (h : terminal r.life = true) : step r e = none",
+      "summary": "Temporal model: rejected, expired, rolled-back, failed and conflict decisions accept no further event.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#reject, #approve, #execute, #rollback; src/governance/temporal.ts#verifyTrace",
+        "path": "Every service method refuses a decision in REJECTED, EXPIRED, ROLLED_BACK, FAILED or CONFLICT, and verifyTrace flags any later event as ILLEGAL_TRANSITION.",
+        "comparison": "Checked by the Lean-versus-TypeScript trace comparison and by bounded exploration of the real services. Whether the stored status is the real Jira state is a runtime assumption."
+      }
+    },
+    {
+      "id": "Assurance.approvalNeedsOpenPending",
+      "status": "kernel-checked",
+      "statement": "Assurance.approvalNeedsOpenPending (r t : Run) (actor : String) (reached : Bool) (now : Nat)\n  (h : step r (Ev.approve actor reached now) = some t) :\n  r.life = Life.pending ∧ now < r.expiresAt ∧ ¬actor ∈ r.approvers",
+      "summary": "Temporal model: an approval is recorded only while the decision is pending, before its expiry, from an account not already recorded.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#approve, src/governance/plan-approvals.ts#approve; src/governance/temporal.ts#verifyTrace",
+        "path": "approve refuses any status but PENDING_APPROVAL, any approval at or after the expiry and any repeated account. verifyTrace reports ILLEGAL_TRANSITION, EXPIRED_AUTHORIZATION and DUPLICATE_REVIEWER.",
+        "comparison": "Compared on generated traces. Clock correctness is a runtime assumption: the model takes recorded times as given."
+      }
+    },
+    {
+      "id": "Assurance.executionNeedsApproval",
+      "status": "kernel-checked",
+      "statement": "Assurance.executionNeedsApproval (r t : Run) (now : Nat) (h : step r (Ev.intent now) = some t) :\n  r.life = Life.approved ∧ now < r.expiresAt ∧ r.need ≤ r.approvers.length",
+      "summary": "Temporal model: execution starts only from approved, before expiry, with the required number of approvals recorded.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#execute; src/governance/temporal.ts#verifyTrace",
+        "path": "execute starts only for an APPROVED, unexpired decision whose approvals match the proposal. verifyTrace reports APPROVAL_BYPASS and EXPIRED_AUTHORIZATION.",
+        "comparison": "Compared on generated traces and by mutation: dropping the approval or expiry guard is killed by the bounded exploration."
+      }
+    },
+    {
+      "id": "Assurance.rollbackNeedsSettled",
+      "status": "kernel-checked",
+      "statement": "Assurance.rollbackNeedsSettled (r t : Run) (now : Nat) (h : step r (Ev.undoIntent now) = some t) :\n  settled r.life = true ∧ r.undo = Undo.idle",
+      "summary": "Temporal model: a rollback starts only from executed or partial with no earlier rollback.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#rollback, #verifiedRollbackChanges; src/governance/temporal.ts#verifyTrace",
+        "path": "rollback is allowed only for EXECUTED or PARTIAL with no earlier rollback status. verifyTrace reports INVALID_ROLLBACK.",
+        "comparison": "Compared on generated traces. Rollback truth against live Jira is outside the proof."
+      }
+    },
+    {
+      "id": "Assurance.statusNeverGoesDown",
+      "status": "kernel-checked",
+      "statement": "Assurance.statusNeverGoesDown (r t : Run) (e : Ev) (h : step r e = some t) : t.life = r.life ∨ rank r.life < rank t.life",
+      "summary": "Temporal model: every event keeps the status or moves it up the lifecycle order, so no status repeats.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/temporal.ts#LIFECYCLE",
+        "path": "The lifecycle table has no row that returns to an earlier status. A repeat is flagged as ILLEGAL_TRANSITION or REPLAY.",
+        "comparison": "Compared on generated traces. The rank is a property of the model table."
+      }
+    },
+    {
+      "id": "Assurance.termsNeverChange",
+      "status": "kernel-checked",
+      "statement": "Assurance.termsNeverChange (r t : Run) (e : Ev) (h : step r e = some t) :\n  t.need = r.need ∧ t.independent = r.independent ∧ t.expiresAt = r.expiresAt",
+      "summary": "Temporal model: required approvals, independence and expiry are never changed by an event.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#propose; src/governance/temporal.ts#TraceContext",
+        "path": "The approval count, independence and expiry are saved with the proposal and no later method rewrites them.",
+        "comparison": "Source inspection and the exploration of the real services. A change of stored terms outside these methods is a storage assumption."
+      }
+    },
+    {
+      "id": "Assurance.approvalsBeforeProgress",
+      "status": "kernel-checked",
+      "statement": "Assurance.approvalsBeforeProgress (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (p : progressed r.life = true) : start.need ≤ r.approvers.length",
+      "summary": "Temporal model: every reachable approved, executing, executed, partial, rolled-back, conflict or failed decision has at least the saved number of approvals.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#approve, #execute; src/governance/temporal.ts#verifyTrace",
+        "path": "No decision reaches APPROVED, EXECUTING or later without the saved number of approvals. verifyTrace reports APPROVAL_BYPASS.",
+        "comparison": "Compared on generated traces and by dual-as-single mutations killed in bounded exploration."
+      }
+    },
+    {
+      "id": "Assurance.reviewersAreDistinct",
+      "status": "kernel-checked",
+      "statement": "Assurance.reviewersAreDistinct (start r : Run) (hs : Fresh start) (h : Reach start r) : r.approvers.Nodup",
+      "summary": "Temporal model: no account is recorded twice as an approver on any reachable decision.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#approve; src/governance/plan-rules.ts#planApprovalProblem; src/governance/temporal.ts#verifyTrace",
+        "path": "An account already recorded cannot approve again. verifyTrace reports DUPLICATE_REVIEWER.",
+        "comparison": "Compared on generated traces and by duplicate-reviewer mutations killed in bounded exploration. Account identity comes from Jira."
+      }
+    },
+    {
+      "id": "Assurance.proposerNeverApproves",
+      "status": "kernel-checked",
+      "statement": "Assurance.proposerNeverApproves (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (ind : start.independent = true) : ¬r.proposer ∈ r.approvers",
+      "summary": "Temporal model: when independent approval is saved, the proposer is never among the approvers of a reachable decision.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#approve; src/governance/plan-rules.ts#planApprovalProblem; src/governance/temporal.ts#verifyTrace",
+        "path": "The proposer is refused when independent approval is saved. verifyTrace reports SELF_APPROVAL.",
+        "comparison": "Compared on generated traces and by self-approval mutations killed in bounded exploration."
+      }
+    },
+    {
+      "id": "Assurance.rolledBackWasVerified",
+      "status": "kernel-checked",
+      "statement": "Assurance.rolledBackWasVerified (start r : Run) (hs : Fresh start) (h : Reach start r) (rb : r.life = Life.rolledBack) :\n  r.undo = Undo.verified",
+      "summary": "Temporal model: a reachable rolled-back decision has a verified rollback result.",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "correspondence": {
+        "source": "src/governance/core.ts#rollback, #verifiedRollbackChanges; src/governance/temporal.ts#verifyTrace",
+        "path": "ROLLED_BACK is recorded only by a rollback result after verified changes. verifyTrace allows ROLLBACK_RESULT only after ROLLBACK_INTENT.",
+        "comparison": "Compared on generated traces. Verification against live Jira is a runtime assumption."
+      }
+    }
+  ],
+  "temporal": {
+    "schemaVersion": "king-temporal-run-1",
+    "bounds": {
+      "explorationDepth": 7,
+      "mutationDepth": 6,
+      "maxStatesPerWorkflow": 40000,
+      "actors": [
+        "proposer",
+        "a",
+        "b"
+      ],
+      "clockReadings": 3
+    },
+    "explorations": [
+      {
+        "id": "decision-single",
+        "workflow": "sandbox decision, single approval",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "approve(a,x)",
+          "approve(a,y)",
+          "approve(b,x)",
+          "reject(a)",
+          "execute(k1)",
+          "execute(k2)",
+          "reconcile",
+          "rollback",
+          "clock+31s",
+          "clock+2h",
+          "jira:fail-writes",
+          "jira:external-edit",
+          "policy:change"
+        ],
+        "depth": 7,
+        "states": 2616,
+        "transitions": 23985,
+        "fixpoint": false,
+        "truncatedByStateLimit": false,
+        "errorCodes": {
+          "NOT_FOUND": 216,
+          "DUPLICATE_DECISION": 1040,
+          "POLICY_OR_APPROVAL_STALE": 2974,
+          "INVALID_STATE": 9570,
+          "POLICY_BLOCKED": 547,
+          "DECISION_EXPIRED": 2879,
+          "STALE_SNAPSHOT": 64,
+          "ROLLBACK_CONFLICT": 1456,
+          "EXECUTION_STILL_PENDING": 104
+        },
+        "eventTypes": {
+          "PROPOSED": 12,
+          "APPROVAL_RECORDED": 48,
+          "REJECTED": 24,
+          "EXECUTION_INTENT": 64,
+          "EXECUTION_RESULT": 32,
+          "EXPIRED": 192,
+          "ROLLBACK_INTENT": 264,
+          "ROLLBACK_RESULT": 264,
+          "EXECUTION_RECONCILIATION_REQUIRED": 32,
+          "ROLLBACK_CONFLICT": 176,
+          "EXECUTION_RECONCILED": 72
+        },
+        "counterexample": null
+      },
+      {
+        "id": "decision-dual",
+        "workflow": "sandbox decision, dual approval",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "approve(a,x)",
+          "approve(a,y)",
+          "approve(b,x)",
+          "reject(a)",
+          "execute(k1)",
+          "execute(k2)",
+          "reconcile",
+          "rollback",
+          "clock+31s",
+          "clock+2h",
+          "jira:fail-writes",
+          "jira:external-edit",
+          "policy:change"
+        ],
+        "depth": 7,
+        "states": 2347,
+        "transitions": 19515,
+        "fixpoint": false,
+        "truncatedByStateLimit": false,
+        "errorCodes": {
+          "NOT_FOUND": 216,
+          "DUPLICATE_DECISION": 851,
+          "SELF_APPROVAL_NOT_ALLOWED": 210,
+          "POLICY_OR_APPROVAL_STALE": 2470,
+          "INVALID_STATE": 7130,
+          "POLICY_BLOCKED": 438,
+          "REPLAY_OR_DUPLICATE_APPROVER": 80,
+          "DECISION_EXPIRED": 3495,
+          "STALE_SNAPSHOT": 80,
+          "ROLLBACK_CONFLICT": 200,
+          "EXECUTION_STILL_PENDING": 56
+        },
+        "eventTypes": {
+          "PROPOSED": 12,
+          "APPROVAL_RECORDED": 100,
+          "REJECTED": 120,
+          "EXPIRED": 374,
+          "EXECUTION_INTENT": 80,
+          "EXECUTION_RESULT": 40,
+          "ROLLBACK_INTENT": 208,
+          "ROLLBACK_RESULT": 208,
+          "EXECUTION_RECONCILIATION_REQUIRED": 40,
+          "ROLLBACK_CONFLICT": 72,
+          "EXECUTION_RECONCILED": 16
+        },
+        "counterexample": null
+      },
+      {
+        "id": "decision-multi",
+        "workflow": "sandbox decision, two fields, single approval",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "approve(a,x)",
+          "approve(a,y)",
+          "approve(b,x)",
+          "reject(a)",
+          "execute(k1)",
+          "execute(k2)",
+          "reconcile",
+          "rollback",
+          "clock+31s",
+          "clock+2h",
+          "jira:fail-writes",
+          "jira:external-edit",
+          "policy:change",
+          "jira:partial-write"
+        ],
+        "depth": 7,
+        "states": 5455,
+        "transitions": 44800,
+        "fixpoint": false,
+        "truncatedByStateLimit": false,
+        "errorCodes": {
+          "NOT_FOUND": 432,
+          "DUPLICATE_DECISION": 1919,
+          "POLICY_OR_APPROVAL_STALE": 5168,
+          "INVALID_STATE": 16621,
+          "POLICY_BLOCKED": 857,
+          "DECISION_EXPIRED": 4850,
+          "STALE_SNAPSHOT": 128,
+          "ROLLBACK_CONFLICT": 1736,
+          "EXECUTION_STILL_PENDING": 360
+        },
+        "eventTypes": {
+          "PROPOSED": 24,
+          "APPROVAL_RECORDED": 96,
+          "REJECTED": 48,
+          "EXECUTION_INTENT": 128,
+          "EXECUTION_RESULT": 32,
+          "EXPIRED": 364,
+          "ROLLBACK_INTENT": 456,
+          "ROLLBACK_RESULT": 456,
+          "EXECUTION_RECONCILIATION_REQUIRED": 96,
+          "ROLLBACK_CONFLICT": 240,
+          "EXECUTION_RECONCILED": 192
+        },
+        "counterexample": null
+      },
+      {
+        "id": "plan-single",
+        "workflow": "modeled plan, single approval",
+        "actions": [
+          "approve(proposer,x)",
+          "approve(a,x)",
+          "approve(a,y)",
+          "approve(b,x)",
+          "reject(a)",
+          "clock+2h",
+          "evidence:changed",
+          "evidence:hidden",
+          "evidence:current"
+        ],
+        "depth": 7,
+        "states": 60,
+        "transitions": 540,
+        "fixpoint": true,
+        "truncatedByStateLimit": false,
+        "errorCodes": {
+          "SELF_APPROVAL_NOT_ALLOWED": 6,
+          "INVALID_STATE": 270,
+          "DECISION_EXPIRED": 99,
+          "STALE_EVIDENCE": 183,
+          "PLAN_EVIDENCE_NOT_VISIBLE": 3
+        },
+        "eventTypes": {
+          "PLAN_APPROVAL_RECORDED": 3,
+          "PLAN_REJECTED": 6,
+          "PLAN_EXPIRED": 9,
+          "PLAN_STALE": 3
+        },
+        "counterexample": null
+      },
+      {
+        "id": "plan-dual",
+        "workflow": "modeled plan, dual approval",
+        "actions": [
+          "approve(proposer,x)",
+          "approve(a,x)",
+          "approve(a,y)",
+          "approve(b,x)",
+          "reject(a)",
+          "clock+2h",
+          "evidence:changed",
+          "evidence:hidden",
+          "evidence:current"
+        ],
+        "depth": 7,
+        "states": 147,
+        "transitions": 1323,
+        "fixpoint": true,
+        "truncatedByStateLimit": false,
+        "errorCodes": {
+          "SELF_APPROVAL_NOT_ALLOWED": 24,
+          "DUPLICATE_APPROVER": 30,
+          "INVALID_STATE": 615,
+          "DECISION_EXPIRED": 231,
+          "STALE_EVIDENCE": 427,
+          "PLAN_EVIDENCE_NOT_VISIBLE": 7
+        },
+        "eventTypes": {
+          "PLAN_APPROVAL_RECORDED": 7,
+          "PLAN_REJECTED": 24,
+          "PLAN_EXPIRED": 21,
+          "PLAN_STALE": 7
+        },
+        "counterexample": null
+      }
+    ],
+    "simulation": {
+      "realSteps": 209,
+      "distinctObserved": 209,
+      "unmatched": [],
+      "tableEventsObserved": 15,
+      "tableEvents": 16,
+      "tableEventsNotObserved": [
+        "plan:PLAN_PROPOSED"
+      ]
+    },
+    "propertyList": [
+      {
+        "id": "B1",
+        "name": "Final statuses are absorbing",
+        "kind": "safety",
+        "statement": "Once a decision is REJECTED, EXPIRED, ROLLED_BACK, FAILED or CONFLICT (plans: also APPROVED or STALE), no later event changes its status.",
+        "families": [
+          "decision",
+          "plan"
+        ],
+        "guards": [
+          "GovernanceService.*",
+          "PlanApprovalService.*"
+        ]
+      },
+      {
+        "id": "B2",
+        "name": "No approval after a decision closed",
+        "kind": "safety",
+        "statement": "No approval is recorded once the decision is not waiting for approval.",
+        "families": [
+          "decision",
+          "plan"
+        ],
+        "guards": [
+          "planApprovalProblem",
+          "GovernanceService.approve"
+        ]
+      },
+      {
+        "id": "B3",
+        "name": "No execution without the required approvals",
+        "kind": "safety",
+        "statement": "The status never reaches EXECUTING, EXECUTED or ROLLED_BACK with fewer approvals than the proposal requires.",
+        "families": [
+          "decision"
+        ],
+        "guards": [
+          "GovernanceService.execute",
+          "approvalsMatchProposal"
+        ]
+      },
+      {
+        "id": "B4",
+        "name": "Rollback result follows a verified rollback",
+        "kind": "safety",
+        "statement": "ROLLED_BACK is reached only after a rollback intent and a verified result.",
+        "families": [
+          "decision"
+        ],
+        "guards": [
+          "GovernanceService.rollback",
+          "verifiedRollbackChanges"
+        ]
+      },
+      {
+        "id": "B5",
+        "name": "Rollback starts only from EXECUTED or PARTIAL",
+        "kind": "safety",
+        "statement": "A rollback intent is recorded only when the status is EXECUTED or PARTIAL.",
+        "families": [
+          "decision"
+        ],
+        "guards": [
+          "verifiedRollbackChanges"
+        ]
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "statement": "Whenever a decision is waiting for approval, it later leaves that status.",
+        "families": [
+          "decision",
+          "plan"
+        ],
+        "guards": [
+          "GovernanceService.approve",
+          "PlanApprovalService.approve",
+          "planApprovalProblem"
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Execution eventually settles",
+        "kind": "liveness",
+        "statement": "Whenever a decision is EXECUTING, it later reaches EXECUTED, FAILED, PARTIAL or CONFLICT.",
+        "families": [
+          "decision"
+        ],
+        "guards": [
+          "GovernanceService.execute",
+          "GovernanceService.reconcile"
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "A pending rollback eventually resolves",
+        "kind": "liveness",
+        "statement": "Whenever a rollback intent is recorded, a rollback result is later recorded.",
+        "families": [
+          "decision"
+        ],
+        "guards": [
+          "GovernanceService.rollback"
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "id": "B1",
+        "name": "Final statuses are absorbing",
+        "kind": "safety",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 82,
+        "productEdges": 221,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B2",
+        "name": "No approval after a decision closed",
+        "kind": "safety",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 82,
+        "productEdges": 221,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B3",
+        "name": "No execution without the required approvals",
+        "kind": "safety",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 82,
+        "productEdges": 221,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B4",
+        "name": "Rollback result follows a verified rollback",
+        "kind": "safety",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 82,
+        "productEdges": 221,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B5",
+        "name": "Rollback starts only from EXECUTED or PARTIAL",
+        "kind": "safety",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 82,
+        "productEdges": 221,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [
+          "time-passes",
+          "expiry-recorded"
+        ],
+        "holds": true,
+        "productStates": 88,
+        "productEdges": 243,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 88,
+        "productEdges": 243,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "TICK→PENDING_APPROVAL (window closed)"
+          ],
+          "cycle": [
+            "IDLE→PENDING_APPROVAL (window closed)"
+          ],
+          "explanation": "After 3 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is waiting for approval, it later leaves that status."
+        }
+      },
+      {
+        "id": "L2",
+        "name": "Execution eventually settles",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [
+          "jira-answers"
+        ],
+        "holds": true,
+        "productStates": 99,
+        "productEdges": 314,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L2",
+        "name": "Execution eventually settles",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 99,
+        "productEdges": 314,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→APPROVED",
+            "EXECUTION_INTENT→EXECUTING",
+            "TICK→EXECUTING (window closed)"
+          ],
+          "cycle": [
+            "EXECUTION_RECONCILIATION_REQUIRED→EXECUTING (window closed)"
+          ],
+          "explanation": "After 5 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is EXECUTING, it later reaches EXECUTED, FAILED, PARTIAL or CONFLICT."
+        }
+      },
+      {
+        "id": "L3",
+        "name": "A pending rollback eventually resolves",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [
+          "rollback-completes"
+        ],
+        "holds": true,
+        "productStates": 96,
+        "productEdges": 275,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L3",
+        "name": "A pending rollback eventually resolves",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 1,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 96,
+        "productEdges": 275,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→APPROVED",
+            "EXECUTION_INTENT→EXECUTING",
+            "EXECUTION_RESULT→EXECUTED",
+            "ROLLBACK_INTENT→EXECUTED[rollback pending]",
+            "TICK→EXECUTED[rollback pending] (window closed)"
+          ],
+          "cycle": [
+            "IDLE→EXECUTED[rollback pending] (window closed)"
+          ],
+          "explanation": "After 7 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a rollback intent is recorded, a rollback result is later recorded."
+        }
+      },
+      {
+        "id": "B1",
+        "name": "Final statuses are absorbing",
+        "kind": "safety",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 92,
+        "productEdges": 241,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B2",
+        "name": "No approval after a decision closed",
+        "kind": "safety",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 92,
+        "productEdges": 241,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B3",
+        "name": "No execution without the required approvals",
+        "kind": "safety",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 92,
+        "productEdges": 241,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B4",
+        "name": "Rollback result follows a verified rollback",
+        "kind": "safety",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 92,
+        "productEdges": 241,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B5",
+        "name": "Rollback starts only from EXECUTED or PARTIAL",
+        "kind": "safety",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 92,
+        "productEdges": 241,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [
+          "time-passes",
+          "expiry-recorded"
+        ],
+        "holds": true,
+        "productStates": 104,
+        "productEdges": 287,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 104,
+        "productEdges": 287,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→PENDING_APPROVAL",
+            "TICK→PENDING_APPROVAL (window closed)"
+          ],
+          "cycle": [
+            "IDLE→PENDING_APPROVAL (window closed)"
+          ],
+          "explanation": "After 4 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is waiting for approval, it later leaves that status."
+        }
+      },
+      {
+        "id": "L2",
+        "name": "Execution eventually settles",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [
+          "jira-answers"
+        ],
+        "holds": true,
+        "productStates": 109,
+        "productEdges": 334,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L2",
+        "name": "Execution eventually settles",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 109,
+        "productEdges": 334,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→APPROVED",
+            "EXECUTION_INTENT→EXECUTING",
+            "TICK→EXECUTING (window closed)"
+          ],
+          "cycle": [
+            "EXECUTION_RECONCILIATION_REQUIRED→EXECUTING (window closed)"
+          ],
+          "explanation": "After 6 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is EXECUTING, it later reaches EXECUTED, FAILED, PARTIAL or CONFLICT."
+        }
+      },
+      {
+        "id": "L3",
+        "name": "A pending rollback eventually resolves",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [
+          "rollback-completes"
+        ],
+        "holds": true,
+        "productStates": 106,
+        "productEdges": 295,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L3",
+        "name": "A pending rollback eventually resolves",
+        "kind": "liveness",
+        "family": "decision",
+        "required": 2,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 106,
+        "productEdges": 295,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PROPOSED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→PENDING_APPROVAL",
+            "APPROVAL_RECORDED→APPROVED",
+            "EXECUTION_INTENT→EXECUTING",
+            "EXECUTION_RESULT→EXECUTED",
+            "ROLLBACK_INTENT→EXECUTED[rollback pending]",
+            "TICK→EXECUTED[rollback pending] (window closed)"
+          ],
+          "cycle": [
+            "IDLE→EXECUTED[rollback pending] (window closed)"
+          ],
+          "explanation": "After 8 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a rollback intent is recorded, a rollback result is later recorded."
+        }
+      },
+      {
+        "id": "B1",
+        "name": "Final statuses are absorbing",
+        "kind": "safety",
+        "family": "plan",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 24,
+        "productEdges": 50,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B2",
+        "name": "No approval after a decision closed",
+        "kind": "safety",
+        "family": "plan",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 24,
+        "productEdges": 50,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "plan",
+        "required": 1,
+        "withFairness": true,
+        "fairness": [
+          "time-passes",
+          "expiry-recorded"
+        ],
+        "holds": true,
+        "productStates": 32,
+        "productEdges": 80,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "plan",
+        "required": 1,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 32,
+        "productEdges": 80,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PLAN_PROPOSED→PENDING_APPROVAL",
+            "TICK→PENDING_APPROVAL (window closed)"
+          ],
+          "cycle": [
+            "IDLE→PENDING_APPROVAL (window closed)"
+          ],
+          "explanation": "After 3 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is waiting for approval, it later leaves that status."
+        }
+      },
+      {
+        "id": "B1",
+        "name": "Final statuses are absorbing",
+        "kind": "safety",
+        "family": "plan",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 39,
+        "productEdges": 81,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "B2",
+        "name": "No approval after a decision closed",
+        "kind": "safety",
+        "family": "plan",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [],
+        "holds": true,
+        "productStates": 39,
+        "productEdges": 81,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "plan",
+        "required": 2,
+        "withFairness": true,
+        "fairness": [
+          "time-passes",
+          "expiry-recorded"
+        ],
+        "holds": true,
+        "productStates": 55,
+        "productEdges": 143,
+        "referenceAgrees": true,
+        "lassoValid": null,
+        "counterexample": null
+      },
+      {
+        "id": "L1",
+        "name": "A pending decision is eventually closed or decided",
+        "kind": "liveness",
+        "family": "plan",
+        "required": 2,
+        "withFairness": false,
+        "fairness": [],
+        "holds": false,
+        "productStates": 55,
+        "productEdges": 143,
+        "referenceAgrees": true,
+        "lassoValid": true,
+        "counterexample": {
+          "prefix": [
+            "INIT→NONE",
+            "PLAN_PROPOSED→PENDING_APPROVAL",
+            "PLAN_APPROVAL_RECORDED→PENDING_APPROVAL",
+            "TICK→PENDING_APPROVAL (window closed)"
+          ],
+          "cycle": [
+            "IDLE→PENDING_APPROVAL (window closed)"
+          ],
+          "explanation": "After 4 step(s) the run repeats 1 state(s) forever with no fairness assumed: Whenever a decision is waiting for approval, it later leaves that status."
+        }
+      }
+    ],
+    "tableMutants": [
+      {
+        "id": "approve-after-expiry",
+        "description": "An expired decision can still record an approval.",
+        "family": "decision",
+        "expected": [
+          "B1",
+          "B2"
+        ],
+        "violated": [
+          "B1",
+          "B2"
+        ],
+        "killed": true
+      },
+      {
+        "id": "execute-without-approval",
+        "description": "Execution can start while the decision is still pending.",
+        "family": "decision",
+        "expected": [
+          "B3"
+        ],
+        "violated": [
+          "B3"
+        ],
+        "killed": true
+      },
+      {
+        "id": "rollback-from-conflict",
+        "description": "A rollback can start from CONFLICT.",
+        "family": "decision",
+        "expected": [
+          "B5"
+        ],
+        "violated": [
+          "B5",
+          "L3"
+        ],
+        "killed": true
+      },
+      {
+        "id": "plan-cannot-expire",
+        "description": "Nothing records an expired plan.",
+        "family": "plan",
+        "expected": [
+          "L1"
+        ],
+        "violated": [
+          "L1"
+        ],
+        "killed": true
+      },
+      {
+        "id": "execution-cannot-settle",
+        "description": "Execution has no decisive result.",
+        "family": "decision",
+        "expected": [
+          "L2"
+        ],
+        "violated": [
+          "L2"
+        ],
+        "killed": true
+      },
+      {
+        "id": "rollback-cannot-finish",
+        "description": "A rollback intent has no result.",
+        "family": "decision",
+        "expected": [
+          "L3"
+        ],
+        "violated": [
+          "L3"
+        ],
+        "killed": true
+      },
+      {
+        "id": "rejected-reopens",
+        "description": "A rejected plan can be approved later.",
+        "family": "plan",
+        "expected": [
+          "B1",
+          "B2"
+        ],
+        "violated": [
+          "B1",
+          "B2"
+        ],
+        "killed": true
+      }
+    ],
+    "mutations": [
+      {
+        "id": "decision-self-approval",
+        "description": "Drop the proposer check when approving a sandbox decision.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, dual approval",
+        "invariant": "temporal:SELF_APPROVAL",
+        "actions": [
+          "propose",
+          "approve(proposer,x)"
+        ],
+        "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, dual approval",
+          "invariant": "temporal:SELF_APPROVAL",
+          "actions": [
+            "propose",
+            "approve(proposer,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T4",
+              "code": "SELF_APPROVAL",
+              "name": "Proposer does not approve"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+          },
+          "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+        }
+      },
+      {
+        "id": "decision-duplicate-reviewer",
+        "description": "Allow the same account to approve twice with a fresh replay key.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, dual approval",
+        "invariant": "temporal:DUPLICATE_REVIEWER",
+        "actions": [
+          "propose",
+          "approve(a,x)",
+          "approve(a,y)"
+        ],
+        "explanation": "Account acct-a was recorded as an approver a second time.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, dual approval",
+          "invariant": "temporal:DUPLICATE_REVIEWER",
+          "actions": [
+            "propose",
+            "approve(a,x)",
+            "approve(a,y)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T3",
+              "code": "DUPLICATE_REVIEWER",
+              "name": "Distinct reviewers"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 2,
+            "sequence": 3,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [
+                "acct-a"
+              ],
+              "rollback": "none"
+            },
+            "explanation": "Account acct-a was recorded as an approver a second time."
+          },
+          "explanation": "Account acct-a was recorded as an approver a second time."
+        }
+      },
+      {
+        "id": "decision-dual-as-single",
+        "description": "Mark a dual-approval decision approved after one approval.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, dual approval",
+        "invariant": "temporal:APPROVAL_BYPASS",
+        "actions": [
+          "propose",
+          "approve(a,x)"
+        ],
+        "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, dual approval",
+          "invariant": "temporal:APPROVAL_BYPASS",
+          "actions": [
+            "propose",
+            "approve(a,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T2",
+              "code": "APPROVAL_BYPASS",
+              "name": "No approval bypass"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+          },
+          "explanation": "APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+        }
+      },
+      {
+        "id": "decision-approval-after-expiry",
+        "description": "Accept an approval after the proposal expired.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, single approval",
+        "invariant": "temporal:EXPIRED_AUTHORIZATION",
+        "actions": [
+          "propose",
+          "clock+2h",
+          "approve(proposer,x)"
+        ],
+        "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, single approval",
+          "invariant": "temporal:EXPIRED_AUTHORIZATION",
+          "actions": [
+            "propose",
+            "clock+2h",
+            "approve(proposer,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T5",
+              "code": "EXPIRED_AUTHORIZATION",
+              "name": "No authority after expiry"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T02:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+          },
+          "explanation": "APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+        }
+      },
+      {
+        "id": "decision-execute-after-expiry",
+        "description": "Start execution after approval expired.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, single approval",
+        "invariant": "temporal:EXPIRED_AUTHORIZATION",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "clock+2h",
+          "execute(k1)"
+        ],
+        "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, single approval",
+          "invariant": "temporal:EXPIRED_AUTHORIZATION",
+          "actions": [
+            "propose",
+            "approve(proposer,x)",
+            "clock+2h",
+            "execute(k1)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T5",
+              "code": "EXPIRED_AUTHORIZATION",
+              "name": "No authority after expiry"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 2,
+            "sequence": 3,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "EXECUTION_INTENT",
+                "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T02:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "APPROVED",
+              "approvers": [
+                "acct-proposer"
+              ],
+              "rollback": "none"
+            },
+            "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+          },
+          "explanation": "EXECUTION_INTENT happened after the approval window closed. Execution is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+        }
+      },
+      {
+        "id": "decision-silent-approval",
+        "description": "Approve without writing the audit event.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, single approval",
+        "invariant": "temporal:APPROVAL_BYPASS",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "execute(k1)"
+        ],
+        "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, single approval",
+          "invariant": "temporal:APPROVAL_BYPASS",
+          "actions": [
+            "propose",
+            "approve(proposer,x)",
+            "execute(k1)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T2",
+              "code": "APPROVAL_BYPASS",
+              "name": "No approval bypass"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "EXECUTION_INTENT",
+                "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval."
+          },
+          "explanation": "EXECUTION_INTENT moved the decision forward without the approvals it needs. Execution started while the decision was still waiting for approval."
+        }
+      },
+      {
+        "id": "decision-rollback-any-status",
+        "description": "Allow rollback from any status that has an execution record.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, two fields, single approval",
+        "invariant": "temporal:INVALID_ROLLBACK",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "jira:partial-write",
+          "execute(k1)",
+          "rollback"
+        ],
+        "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, two fields, single approval",
+          "invariant": "temporal:INVALID_ROLLBACK",
+          "actions": [
+            "propose",
+            "approve(proposer,x)",
+            "jira:partial-write",
+            "execute(k1)",
+            "rollback"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T8",
+              "code": "INVALID_ROLLBACK",
+              "name": "Rollback only after verified execution"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 4,
+            "sequence": 5,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "EXECUTION_INTENT",
+                "outcome": "8059f66fb74060ae83948bdbeb5d82cb049e246b3b1fba5fa6ffc7fdfe1e88da",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 3,
+                "sequence": 4,
+                "eventType": "EXECUTION_RECONCILIATION_REQUIRED",
+                "outcome": "unresolved Jira state; ambiguous responses=1; unreadable issues=0",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 4,
+                "sequence": 5,
+                "eventType": "ROLLBACK_INTENT",
+                "outcome": "rollback intent",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "EXECUTING",
+              "approvers": [
+                "acct-proposer"
+              ],
+              "rollback": "none"
+            },
+            "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it."
+          },
+          "explanation": "ROLLBACK_INTENT is not a valid rollback step here. Status EXECUTING with rollback none does not allow it."
+        }
+      },
+      {
+        "id": "decision-rollback-twice",
+        "description": "Allow a second rollback after a verified one.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "sandbox decision, single approval",
+        "invariant": "temporal:INVALID_ROLLBACK",
+        "actions": [
+          "propose",
+          "approve(proposer,x)",
+          "execute(k1)",
+          "rollback",
+          "rollback"
+        ],
+        "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "sandbox decision, single approval",
+          "invariant": "temporal:INVALID_ROLLBACK",
+          "actions": [
+            "propose",
+            "approve(proposer,x)",
+            "execute(k1)",
+            "rollback",
+            "rollback"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T8",
+              "code": "INVALID_ROLLBACK",
+              "name": "Rollback only after verified execution"
+            },
+            "decisionId": "decision-1",
+            "family": "decision",
+            "atIndex": 6,
+            "sequence": 7,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PROPOSED",
+                "outcome": "pending approval",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "EXECUTION_INTENT",
+                "outcome": "14864370e37954b16a04d1162c5c430aa78f93f64f56cf42021b415520d91fef",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 3,
+                "sequence": 4,
+                "eventType": "EXECUTION_RESULT",
+                "outcome": "EXECUTED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 4,
+                "sequence": 5,
+                "eventType": "ROLLBACK_INTENT",
+                "outcome": "rollback intent",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 5,
+                "sequence": 6,
+                "eventType": "ROLLBACK_RESULT",
+                "outcome": "ROLLED_BACK",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 6,
+                "sequence": 7,
+                "eventType": "ROLLBACK_CONFLICT",
+                "outcome": "current field differs from recorded post-state",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "ROLLED_BACK",
+              "approvers": [
+                "acct-proposer"
+              ],
+              "rollback": "verified"
+            },
+            "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it."
+          },
+          "explanation": "ROLLBACK_CONFLICT is not a valid rollback step here. Status ROLLED_BACK with rollback verified does not allow it."
+        }
+      },
+      {
+        "id": "plan-duplicate-approver",
+        "description": "Drop the duplicate-approver rule for plans.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, dual approval",
+        "invariant": "temporal:DUPLICATE_REVIEWER",
+        "actions": [
+          "approve(a,x)",
+          "approve(a,y)"
+        ],
+        "explanation": "Account acct-a was recorded as an approver a second time.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, dual approval",
+          "invariant": "temporal:DUPLICATE_REVIEWER",
+          "actions": [
+            "approve(a,x)",
+            "approve(a,y)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T3",
+              "code": "DUPLICATE_REVIEWER",
+              "name": "Distinct reviewers"
+            },
+            "decisionId": "plan-1",
+            "family": "plan",
+            "atIndex": 2,
+            "sequence": 3,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PLAN_PROPOSED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [
+                "acct-a"
+              ],
+              "rollback": "none"
+            },
+            "explanation": "Account acct-a was recorded as an approver a second time."
+          },
+          "explanation": "Account acct-a was recorded as an approver a second time."
+        }
+      },
+      {
+        "id": "plan-self-approval",
+        "description": "Drop the proposer rule for plans.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, single approval",
+        "invariant": "temporal:SELF_APPROVAL",
+        "actions": [
+          "approve(proposer,x)"
+        ],
+        "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, single approval",
+          "invariant": "temporal:SELF_APPROVAL",
+          "actions": [
+            "approve(proposer,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T4",
+              "code": "SELF_APPROVAL",
+              "name": "Proposer does not approve"
+            },
+            "decisionId": "plan-1",
+            "family": "plan",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PLAN_PROPOSED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+          },
+          "explanation": "Account acct-proposer proposed this decision and was also recorded as its approver."
+        }
+      },
+      {
+        "id": "plan-approval-after-expiry",
+        "description": "Drop the expiry rule for plans.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, single approval",
+        "invariant": "temporal:EXPIRED_AUTHORIZATION",
+        "actions": [
+          "clock+2h",
+          "approve(a,x)"
+        ],
+        "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, single approval",
+          "invariant": "temporal:EXPIRED_AUTHORIZATION",
+          "actions": [
+            "clock+2h",
+            "approve(a,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T5",
+              "code": "EXPIRED_AUTHORIZATION",
+              "name": "No authority after expiry"
+            },
+            "decisionId": "plan-1",
+            "family": "plan",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PLAN_PROPOSED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T02:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+          },
+          "explanation": "PLAN_APPROVAL_RECORDED happened after the approval window closed. The approval is dated 2030-01-01T02:00:00.000Z, at or after the expiry 2030-01-01T01:00:00.000Z."
+        }
+      },
+      {
+        "id": "plan-approval-after-close",
+        "description": "Allow approving a plan that is no longer pending.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, single approval",
+        "invariant": "temporal:ILLEGAL_TRANSITION",
+        "actions": [
+          "approve(a,x)",
+          "approve(b,x)"
+        ],
+        "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, single approval",
+          "invariant": "temporal:ILLEGAL_TRANSITION",
+          "actions": [
+            "approve(a,x)",
+            "approve(b,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T1",
+              "code": "ILLEGAL_TRANSITION",
+              "name": "Legal transitions only"
+            },
+            "decisionId": "plan-1",
+            "family": "plan",
+            "atIndex": 2,
+            "sequence": 3,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PLAN_PROPOSED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 2,
+                "sequence": 3,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-b",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "APPROVED",
+              "approvers": [
+                "acct-a"
+              ],
+              "rollback": "none"
+            },
+            "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED."
+          },
+          "explanation": "PLAN_APPROVAL_RECORDED with outcome \"APPROVED\" cannot follow status APPROVED."
+        }
+      },
+      {
+        "id": "plan-approve-on-stale-evidence",
+        "description": "Record an approval even when current evidence differs.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, single approval",
+        "invariant": "approval-on-stale-or-expired",
+        "actions": [
+          "evidence:changed",
+          "approve(a,x)"
+        ],
+        "explanation": "An approval was recorded approve(a,x) with evidence changed at clock 0.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, single approval",
+          "invariant": "approval-on-stale-or-expired",
+          "actions": [
+            "evidence:changed",
+            "approve(a,x)"
+          ],
+          "detail": [
+            "approve(a,x) with evidence changed at clock 0"
+          ],
+          "explanation": "An approval was recorded approve(a,x) with evidence changed at clock 0."
+        }
+      },
+      {
+        "id": "plan-dual-as-single",
+        "description": "Mark a dual-approval plan approved after one approval.",
+        "equivalent": null,
+        "killed": true,
+        "workflow": "modeled plan, dual approval",
+        "invariant": "temporal:APPROVAL_BYPASS",
+        "actions": [
+          "approve(a,x)"
+        ],
+        "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed.",
+        "counterexample": {
+          "schemaVersion": "king-temporal-counterexample-1",
+          "source": "bounded-exploration",
+          "workflow": "modeled plan, dual approval",
+          "invariant": "temporal:APPROVAL_BYPASS",
+          "actions": [
+            "approve(a,x)"
+          ],
+          "detail": {
+            "schemaVersion": "king-temporal-counterexample-1",
+            "property": {
+              "id": "T2",
+              "code": "APPROVAL_BYPASS",
+              "name": "No approval bypass"
+            },
+            "decisionId": "plan-1",
+            "family": "plan",
+            "atIndex": 1,
+            "sequence": 2,
+            "trace": [
+              {
+                "index": 0,
+                "sequence": 1,
+                "eventType": "PLAN_PROPOSED",
+                "outcome": "PENDING_APPROVAL",
+                "actor": "acct-proposer",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              },
+              {
+                "index": 1,
+                "sequence": 2,
+                "eventType": "PLAN_APPROVAL_RECORDED",
+                "outcome": "APPROVED",
+                "actor": "acct-a",
+                "occurredAt": "2030-01-01T00:00:00.000Z"
+              }
+            ],
+            "stateBefore": {
+              "status": "PENDING_APPROVAL",
+              "approvers": [],
+              "rollback": "none"
+            },
+            "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+          },
+          "explanation": "PLAN_APPROVAL_RECORDED moved the decision forward without the approvals it needs. 1 approval(s) recorded, 2 needed."
+        }
+      }
+    ],
+    "randomReference": {
+      "cases": 3000,
+      "agree": 3000,
+      "nonEmpty": 692,
+      "lassoChecked": 692,
+      "seed": 20261217
+    },
+    "differential": {
+      "traces": 900,
+      "agree": 900,
+      "legal": 559,
+      "illegal": 341,
+      "seed": 20261217
+    }
+  }
+}

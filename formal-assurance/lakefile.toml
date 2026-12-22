@@ -1,0 +1,6 @@
+name = "teamguard-assurance"
+version = "0.1.0"
+defaultTargets = ["Assurance"]
+
+[[lean_lib]]
+name = "Assurance"

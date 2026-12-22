@@ -1,0 +1,60 @@
+# Phases A–D integrated security verification (baseline `570b6b8`, fix commit `4040432`)
+
+**Scope.** Independent review of the Phase A–D code that other agents committed between `24f8a3d` and `570b6b8`: Unified Release Dossier, Confluence discovery, release status for UI/Rovo/MCP, historical calibration and scheduled assurance. Local only. Nothing was deployed, no hosted site was read or written, scheduled assurance was not activated, and no scope, dependency or egress was added.
+
+**Method.** Read every changed server file (`src/scheduled-assurance*.js`, `src/release-status*.js`, `src/confluence-discovery.js`, `src/historical-calibration.js`, resolver changes in `src/jira-admin-page.js`, `manifest.yml`) and the dossier UI. Compared each claim with the code, wrote a failing or discriminating test for each suspected defect, then fixed it. Two fixes were also mutation-checked: with the fix removed, the new test fails.
+
+## Confirmed defects and fixes
+
+| # | Area | Defect (before) | Fix | Test |
+|---|---|---|---|---|
+| 1 | Rovo/MCP identity | `getReleaseStatus` read `context.cloudId`/`context.accountId`. Rovo and MCP send `installation.contexts[].cloudId` and `principal.accountId` (as the other 10 MCP tools read them), so on a real invocation the tool would refuse every call with `IDENTITY_REQUIRED`. No test called the handler; only its manifest mapping was checked. It also accepted unknown fields and an unchecked `payload.context.cloudId`. | Identity from the verified invocation (one installation context and the principal). Unknown fields, site mismatch, bad seed, deadline, page ID or space IDs are refused before any Jira read. The deadline uses the existing `parseUtcDeadline`. | `release-status-parity.integration.test.ts` |
+| 2 | UI/Rovo/MCP parity | The UI resolver and the MCP handler each built their own readers. Only MCP read history, so the same project gave a different `statusDigest`, and MCP used a second governance service instance. | One exported `releaseStatusDeps(context)` used by both. Test: the same caller and project give identical verdict, sources, receipt digest and `statusDigest` through the UI resolver and the MCP tool. | same |
+| 3 | Dossier verdict binding | The Unified Release Dossier computed its verdict entirely in the browser and never called the server release status, although the API wrapper existed. | The dossier now asks the server for the same project, seed, deadline and page. Its verdict never exceeds the server's, a server block or refusal blocks it, a different server receipt digest keeps it partial, and the server `statusDigest` is bound into `dossierDigest`. Multi-project analyses and synthetic scenarios say why they were not checked. | `release-dossier.test.tsx` (3 new) |
+| 4 | Seal authenticity | `sealScheduledAssuranceWatch` stored a page-supplied snapshot: any user who can browse an opted-in project could seal arbitrary digests and timestamps, or overwrite the project's "latest" snapshot so a watch stays `current`. | The resolver refuses any page-sent snapshot (`CLIENT_SNAPSHOT_NOT_ACCEPTED`) and builds it from its own asUser reads: a complete Math Receipt (`receipt`) or complete live history (`history`). Page-built kinds (`dossier`, `release`, `job`) are refused (`KIND_NOT_SERVER_SEALABLE`). The sealed digest binds tenant and project. | `scheduled-assurance-security.test.ts`, parity test |
+| 5 | Cancel authorization | `cancelScheduledAssuranceWatch` checked only the tenant. Any user on the site could cancel a watch for a project they cannot browse, using a watch ID that status listed. | Cancel requires browse access to the watch's project (asUser). | both |
+| 6 | Status leakage | `getScheduledAssuranceStatus` returned every watch and every opted-in project key to any user on the site. | Watches and opted-in keys are filtered by the caller's browse permission (at most 10 permission reads per call; a failed read withholds). Only counts of withheld items are shown. | both |
+| 7 | Cancellation race | The tick re-read the watch generation and then wrote, without atomicity. A cancel landing between the two was overwritten and the watch came back as `current`. Forge KVS has no conditional write for plain keys (only `FAIL_IF_EXISTS`; transaction conditions are for custom entities). | Cancel writes a marker (`assurance-cancel:<site>:<watchId>`) before the cancelled watch; the tick skips marked watches and re-reads the marker after its write, restoring the cancel if it raced. Reset refuses a marked watch. | race test, **mutation-checked**: without the re-check the watch ends `current` |
+| 8 | Development-only reachability | Ticks were correctly gated (Development **and** `TEAMGUARD_SCHEDULED_ASSURANCE=on`), but opt-in and sealing wrote app storage in Staging and Production too. | Opt-in and sealing are refused outside Development (`SCHEDULED_ASSURANCE_ENVIRONMENT_REFUSED`). Disabling still works everywhere. | parity test |
+| 9 | Calibration abstention | Calibration was computed even when the Jira history read was truncated. The backtest abstains for issues with incomplete changelogs but cannot see issues the read never returned, so a partial read could report calibration or miscalibration. The page recomputed it the same way. | `buildCalibrationBundle({ retrievalComplete })` withholds every method on a partial read. The status summary and the dossier do the same. | `historical-calibration.integration.test.ts`, `release-dossier.test.tsx` |
+| 10 | Discovery request bounds | The 64 KiB cap applied only to WHATWG streams; Forge returns a Node stream, so the body was buffered whole by `text()`. The 5 s timeout covered headers only, and 10 sequential reads had no overall budget against the 25 s resolver limit. | Reuses the evidence reader's bounded reader (declared Content-Length, Node async-iterator cutoff). One deadline covers request and body; the scan stops at 15 s. | `discovery-and-release-status.integration.test.ts` (3 new) |
+| 11 | Untrusted text | Titles dropped only C0 controls, so bidirectional overrides, zero-width and C1 characters could hide or reorder text shown to people or Rovo. | One `sanitizeUntrustedText` for discovery titles, the evidence page title and the release-status title. | discovery test |
+
+## Verified without change
+
+- **Scheduled activation is reachable only through Development controls.** The only caller of `runScheduledTick` is the hourly `scheduledTrigger` → `assurance-tick`. It runs only when `environmentType === 'DEVELOPMENT'` and the developer-set Forge variable `TEAMGUARD_SCHEDULED_ASSURANCE === 'on'`; opt-in needs a server-verified global Jira administrator. `SCHEDULED_ASSURANCE_ENABLED = false` is reported in status but is **not** a third runtime switch; earlier notes that called it a "triple gate" were inaccurate, and the code comment and UI text now say so.
+- **Sealed-snapshot monitoring never checks live sources.** The trigger passes no `asUser` or `asApp` client; every result carries `liveSourceDriftChecked: false`; the UI says sealed-snapshot freshness and digest changes only.
+- **Trigger identity, lease, expiry and replay.** Tenant comes from `installContext` only; the persistent lease uses `FAIL_IF_EXISTS` with an owner token, a 120 s TTL above the 60 s function timeout and a 20 s tick budget. Watches expire after max age + 24 h. With server sealing, a replayed or stale snapshot cannot be sealed: sealed digests are server-derived and tenant- and project-bound, and stale or future timestamps withdraw the watch.
+- **Opt-in privilege.** Configure and disable require a server-verified global administrator; the page's claims are not trusted.
+- **Historical leakage.** `summarizeScopeChanges` ignores events after `asOf`; the runtime `calibration.js` is byte-identical to a fresh `tsc` compile of `src/quant/calibration.ts` (and `backtest.js`, `engine.js`, `history.js` match too). Thresholds (20 releases) and 1,000 iterations are unchanged; synthetic history never counts as live.
+- **Prompt injection and sensitive data.** The agent prompt treats Jira, Confluence and evidence text as untrusted. Release status returns no raw issue text (tested with an injection string in issue summaries), no account IDs, and only error codes in blockers. Log lines carry codes and counts only.
+- **Tenant isolation.** KVS keys use a hashed site ID; every read checks the stored `tenantId`; Confluence and governance results are compared with the caller's tenant.
+
+## Not changed (limitations)
+
+- **VERIFIED is unreachable by design** on both server and page: release status does not evaluate per-decision multi-role sign-offs, so `serverAuthorizationVerified` stays `false`. This is fail-closed, not a defect.
+- The dossier re-reads Jira and, when a page is given, Confluence on the server, so one dossier build makes about two analyses and two Confluence reads. This is accepted for parity.
+- The cancellation marker narrows the race to the restore write itself. Two concurrent restore writes both write `cancelled`, so the end state is correct. Opt-in revisions are still read-then-write (administrators only).
+- `build:engine` in `static/main-custom-ui/package.json` does not list `calibration.ts`, so `src/quant/runtime/calibration.js` is regenerated by hand. It is identical today; adding it to the script needs approval because package files are locked.
+- Nothing here was exercised on a hosted site; all results are local.
+
+## Results (local, 20 December 2026)
+
+| Step | Result |
+|---|---|
+| Targeted suites first (assurance, dossier, discovery/release status, calibration, intelligence, immune, admin panels) | PASS; new tests: 3 scheduled-security, 5 resolver parity/authorization, 3 dossier binding/calibration, 2 dossier component, 3 discovery bounds/text, 1 calibration abstention |
+| Mutation check, cancellation race | Without the marker re-check the raced watch ends `current` (test fails); with it, `cancelled` |
+| UI `tsc` | PASS |
+| Preservation check / negative tests | PASS (`problems: []`) / 16/16 |
+| Derived artifacts | `formal-assurance/verify.sh --write` (26 kernel-checked theorems, 6 negative proofs rejected, 190 policy and 90 approval comparisons); `verifier/build.mjs`; `pqc/build.mjs`; `z3/build.mjs` + `king-z3-sample.mjs`; `king-pqc-sample.mjs` (ephemeral ML-DSA-65 sample key `6af10d94f2db741b…`, private keys discarded); `vite build`. New `digests.implementation`: `a85734816deaf8bad36f2e31db3a829900867570105f0823528cd75705238107`. Historical `verifier/samples/historical/` untouched. |
+| `node tools/test-accel/run.mjs full-release` on clean `4040432` (`--workers=1`) | **PASS, 14 of 14 steps**, 866,067 ms: 3 typechecks; Vitest **1,530/1,530** (121 files); Playwright **226/226**; `forge lint --environment development` "No issues found."; preservation; preservation negatives 16/16; CI self-test 33/33; Forge bundle check (7 entry points, 47 JS / 11 TS, 0 errors); build + Lean replay; verifier and assurance checksums OK; `git diff --check`. Evidence recorded valid for `4040432`. The tree was still clean after the rebuild. |
+| `npm audit --json` (root, UI, `pqc`, `z3`) | 0 vulnerabilities in each |
+| Isolated ZKP suite `node --test zkp/test.mjs` (run separately) | **14/14 PASS**, 9,690 ms |
+
+This is the first full-release run that passed all 14 steps. The earlier recorded run (13/14 on `9777346`) failed only `forge lint` on the major-version approval rule, and that history stays as recorded. These are local results on this machine; nothing was deployed or checked on a hosted site.
+
+## Failures during this work (recorded honestly)
+
+- My first resolver edit passed `{ cloudId, accountId }` where the release-status service expects `tenantId`; the new parity test caught it (`IDENTITY_REQUIRED`) and it was fixed before commit.
+- One new assertion expected `undefined` for a missing KVS key; the store adapter returns `null`. The assertion was corrected; the code was right.
+- `lab.seed` is a text value; passing it as a number failed `tsc` and was fixed by parsing it.

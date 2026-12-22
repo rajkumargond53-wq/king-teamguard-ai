@@ -1,0 +1,2234 @@
+{
+  "schema": "king-head-to-head-benchmark-1",
+  "generatedAt": "2026-12-22T01:43:52.347Z",
+  "environment": {
+    "node": "v24.24.0",
+    "arch": "arm64",
+    "platform": "darwin",
+    "cpu": "Apple M1",
+    "memoryGb": 8
+  },
+  "hostedPairedTelemetry": {
+    "sourceFile": "docs/enterprise-scale/hosted-precision-bdb4358/dev-logs-window-0436-0448Z.txt",
+    "candidate": "bdb4358",
+    "eventCount": 217,
+    "warnOrErrorCount": 0,
+    "pairedPageSummary": {
+      "totalPairedPages": 72,
+      "full100IssuePages": 63,
+      "jiraReadMs": {
+        "min": 154,
+        "p50": 221.5,
+        "p95": 277.3,
+        "max": 339,
+        "mean": 226.3
+      },
+      "teamguardAdvanceMs": {
+        "min": 413,
+        "p50": 490,
+        "p95": 784.5,
+        "max": 903,
+        "mean": 536.6
+      },
+      "teamguardOverheadMs": {
+        "min": 214,
+        "p50": 264.5,
+        "p95": 576.1,
+        "max": 680,
+        "mean": 310.3
+      },
+      "meanJiraSharePct": 42.2,
+      "meanTeamguardOverheadSharePct": 57.8,
+      "overheadPctAboveJiraRead": 137.1,
+      "throughput100IssuePages": {
+        "jiraOnlyIssuesPerSec": 437.3,
+        "teamguardAdvanceIssuesPerSec": 194.2
+      }
+    },
+    "rangeChecks": {
+      "count": 21,
+      "p50Ms": 156,
+      "p95Ms": 190,
+      "maxMs": 244
+    },
+    "boundaryChecks": {
+      "count": 3,
+      "valuesMs": [
+        157,
+        154,
+        157
+      ],
+      "meanMs": 156
+    },
+    "runs": [
+      {
+        "startTs": "2026-12-20T04:40:14.602Z",
+        "startMs": 1014,
+        "rangeChecks": [
+          {
+            "answer": "not-found",
+            "ms": 129
+          },
+          {
+            "answer": "found",
+            "ms": 156
+          },
+          {
+            "answer": "found",
+            "ms": 190
+          },
+          {
+            "answer": "found",
+            "ms": 244
+          },
+          {
+            "answer": "found",
+            "ms": 175
+          }
+        ],
+        "boundaryMs": 157,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 339,
+            "advanceMs": 682,
+            "overheadMs": 343,
+            "rssMb": 110
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 246,
+            "advanceMs": 597,
+            "overheadMs": 351,
+            "rssMb": 111
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 274,
+            "advanceMs": 570,
+            "overheadMs": 296,
+            "rssMb": 113
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 280,
+            "advanceMs": 728,
+            "overheadMs": 448,
+            "rssMb": 114
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 271,
+            "advanceMs": 509,
+            "overheadMs": 238,
+            "rssMb": 114
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 275,
+            "advanceMs": 555,
+            "overheadMs": 280,
+            "rssMb": 114
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 235,
+            "advanceMs": 514,
+            "overheadMs": 279,
+            "rssMb": 115
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 255,
+            "advanceMs": 519,
+            "overheadMs": 264,
+            "rssMb": 116
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 254,
+            "advanceMs": 521,
+            "overheadMs": 267,
+            "rssMb": 118
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 261,
+            "advanceMs": 526,
+            "overheadMs": 265,
+            "rssMb": 119
+          }
+        ],
+        "step": {
+          "issueCount": 1000,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359819,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 1829,
+          "workerMs": 2486,
+          "rssMb": 116,
+          "heapUsedMb": 21
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2690,
+          "advanceSumMs": 5721,
+          "teamguardPageOverheadSumMs": 3031,
+          "rangeCheckSumMs": 894,
+          "boundaryCheckMs": 157,
+          "queueMs": 1829,
+          "workerMs": 2486,
+          "serverProcessingTotalMs": 9378,
+          "jiraPctOfAdvancePhase": 47,
+          "teamguardOverheadPctOfAdvancePhase": 53
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:41:18.265Z",
+        "startMs": 941,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 173
+          },
+          {
+            "answer": "found",
+            "ms": 152
+          }
+        ],
+        "boundaryMs": 154,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 313,
+            "advanceMs": 627,
+            "overheadMs": 314,
+            "rssMb": 124
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 217,
+            "advanceMs": 479,
+            "overheadMs": 262,
+            "rssMb": 124
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 251,
+            "advanceMs": 903,
+            "overheadMs": 652,
+            "rssMb": 124
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 229,
+            "advanceMs": 482,
+            "overheadMs": 253,
+            "rssMb": 123
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 226,
+            "advanceMs": 483,
+            "overheadMs": 257,
+            "rssMb": 123
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 256,
+            "advanceMs": 549,
+            "overheadMs": 293,
+            "rssMb": 123
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 214,
+            "advanceMs": 464,
+            "overheadMs": 250,
+            "rssMb": 123
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 224,
+            "advanceMs": 461,
+            "overheadMs": 237,
+            "rssMb": 124
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 218,
+            "advanceMs": 472,
+            "overheadMs": 254,
+            "rssMb": 124
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 224,
+            "advanceMs": 520,
+            "overheadMs": 296,
+            "rssMb": 124
+          }
+        ],
+        "step": {
+          "issueCount": 1000,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359819,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 979,
+          "workerMs": 1349,
+          "rssMb": 118,
+          "heapUsedMb": 25
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2372,
+          "advanceSumMs": 5440,
+          "teamguardPageOverheadSumMs": 3068,
+          "rangeCheckSumMs": 325,
+          "boundaryCheckMs": 154,
+          "queueMs": 979,
+          "workerMs": 1349,
+          "serverProcessingTotalMs": 7884,
+          "jiraPctOfAdvancePhase": 43.6,
+          "teamguardOverheadPctOfAdvancePhase": 56.4
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:41:46.199Z",
+        "startMs": 735,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 143
+          },
+          {
+            "answer": "found",
+            "ms": 150
+          }
+        ],
+        "boundaryMs": 157,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 212,
+            "advanceMs": 771,
+            "overheadMs": 559,
+            "rssMb": 126
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 202,
+            "advanceMs": 471,
+            "overheadMs": 269,
+            "rssMb": 126
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 234,
+            "advanceMs": 541,
+            "overheadMs": 307,
+            "rssMb": 126
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 222,
+            "advanceMs": 487,
+            "overheadMs": 265,
+            "rssMb": 128
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 211,
+            "advanceMs": 469,
+            "overheadMs": 258,
+            "rssMb": 129
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 199,
+            "advanceMs": 413,
+            "overheadMs": 214,
+            "rssMb": 129
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 208,
+            "advanceMs": 450,
+            "overheadMs": 242,
+            "rssMb": 129
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 231,
+            "advanceMs": 461,
+            "overheadMs": 230,
+            "rssMb": 130
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 236,
+            "advanceMs": 529,
+            "overheadMs": 293,
+            "rssMb": 130
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 202,
+            "advanceMs": 441,
+            "overheadMs": 239,
+            "rssMb": 131
+          }
+        ],
+        "step": {
+          "issueCount": 1000,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359819,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 857,
+          "workerMs": 1269,
+          "rssMb": 118,
+          "heapUsedMb": 25
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2157,
+          "advanceSumMs": 5033,
+          "teamguardPageOverheadSumMs": 2876,
+          "rangeCheckSumMs": 293,
+          "boundaryCheckMs": 157,
+          "queueMs": 857,
+          "workerMs": 1269,
+          "serverProcessingTotalMs": 7194,
+          "jiraPctOfAdvancePhase": 42.9,
+          "teamguardOverheadPctOfAdvancePhase": 57.1
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:42:24.119Z",
+        "startMs": 921,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 187
+          },
+          {
+            "answer": "found",
+            "ms": 140
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 241,
+            "advanceMs": 493,
+            "overheadMs": 252,
+            "rssMb": 132
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 248,
+            "advanceMs": 508,
+            "overheadMs": 260,
+            "rssMb": 132
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 198,
+            "advanceMs": 465,
+            "overheadMs": 267,
+            "rssMb": 133
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 208,
+            "advanceMs": 452,
+            "overheadMs": 244,
+            "rssMb": 133
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 214,
+            "advanceMs": 465,
+            "overheadMs": 251,
+            "rssMb": 133
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 211,
+            "advanceMs": 852,
+            "overheadMs": 641,
+            "rssMb": 133
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 204,
+            "advanceMs": 434,
+            "overheadMs": 230,
+            "rssMb": 135
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 222,
+            "advanceMs": 469,
+            "overheadMs": 247,
+            "rssMb": 135
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 253,
+            "advanceMs": 500,
+            "overheadMs": 247,
+            "rssMb": 135
+          },
+          {
+            "returned": 99,
+            "jiraReadMs": 238,
+            "advanceMs": 761,
+            "overheadMs": 523,
+            "rssMb": 135
+          }
+        ],
+        "step": {
+          "issueCount": 999,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359451,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 768,
+          "workerMs": 1278,
+          "rssMb": 118,
+          "heapUsedMb": 22
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2237,
+          "advanceSumMs": 5399,
+          "teamguardPageOverheadSumMs": 3162,
+          "rangeCheckSumMs": 327,
+          "boundaryCheckMs": 0,
+          "queueMs": 768,
+          "workerMs": 1278,
+          "serverProcessingTotalMs": 7598,
+          "jiraPctOfAdvancePhase": 41.4,
+          "teamguardOverheadPctOfAdvancePhase": 58.6
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:43:09.502Z",
+        "startMs": 789,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 134
+          },
+          {
+            "answer": "found",
+            "ms": 157
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 248,
+            "advanceMs": 487,
+            "overheadMs": 239,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 242,
+            "advanceMs": 523,
+            "overheadMs": 281,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 215,
+            "advanceMs": 502,
+            "overheadMs": 287,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 223,
+            "advanceMs": 457,
+            "overheadMs": 234,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 180,
+            "advanceMs": 448,
+            "overheadMs": 268,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 227,
+            "advanceMs": 446,
+            "overheadMs": 219,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 210,
+            "advanceMs": 450,
+            "overheadMs": 240,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 221,
+            "advanceMs": 451,
+            "overheadMs": 230,
+            "rssMb": 136
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 214,
+            "advanceMs": 525,
+            "overheadMs": 311,
+            "rssMb": 136
+          },
+          {
+            "returned": 99,
+            "jiraReadMs": 197,
+            "advanceMs": 573,
+            "overheadMs": 376,
+            "rssMb": 136
+          }
+        ],
+        "step": {
+          "issueCount": 999,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359451,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 590,
+          "workerMs": 884,
+          "rssMb": 120,
+          "heapUsedMb": 27
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2177,
+          "advanceSumMs": 4862,
+          "teamguardPageOverheadSumMs": 2685,
+          "rangeCheckSumMs": 291,
+          "boundaryCheckMs": 0,
+          "queueMs": 590,
+          "workerMs": 884,
+          "serverProcessingTotalMs": 6535,
+          "jiraPctOfAdvancePhase": 44.8,
+          "teamguardOverheadPctOfAdvancePhase": 55.2
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:43:32.707Z",
+        "startMs": 806,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 185
+          },
+          {
+            "answer": "found",
+            "ms": 130
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 228,
+            "advanceMs": 467,
+            "overheadMs": 239,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 216,
+            "advanceMs": 438,
+            "overheadMs": 222,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 189,
+            "advanceMs": 475,
+            "overheadMs": 286,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 204,
+            "advanceMs": 463,
+            "overheadMs": 259,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 224,
+            "advanceMs": 524,
+            "overheadMs": 300,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 199,
+            "advanceMs": 454,
+            "overheadMs": 255,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 211,
+            "advanceMs": 453,
+            "overheadMs": 242,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 218,
+            "advanceMs": 448,
+            "overheadMs": 230,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 184,
+            "advanceMs": 431,
+            "overheadMs": 247,
+            "rssMb": 137
+          },
+          {
+            "returned": 99,
+            "jiraReadMs": 181,
+            "advanceMs": 699,
+            "overheadMs": 518,
+            "rssMb": 137
+          }
+        ],
+        "step": {
+          "issueCount": 999,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 359451,
+          "resultParts": 2,
+          "snapshotChunks": 10,
+          "queueMs": 871,
+          "workerMs": 1310,
+          "rssMb": 120,
+          "heapUsedMb": 22
+        },
+        "totals": {
+          "pages": 10,
+          "jiraReadSumMs": 2054,
+          "advanceSumMs": 4852,
+          "teamguardPageOverheadSumMs": 2798,
+          "rangeCheckSumMs": 315,
+          "boundaryCheckMs": 0,
+          "queueMs": 871,
+          "workerMs": 1310,
+          "serverProcessingTotalMs": 6968,
+          "jiraPctOfAdvancePhase": 42.3,
+          "teamguardOverheadPctOfAdvancePhase": 57.7
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:44:04.262Z",
+        "startMs": 757,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 138
+          },
+          {
+            "answer": "found",
+            "ms": 168
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 240,
+            "advanceMs": 474,
+            "overheadMs": 234,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 204,
+            "advanceMs": 457,
+            "overheadMs": 253,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 216,
+            "advanceMs": 481,
+            "overheadMs": 265,
+            "rssMb": 137
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 204,
+            "advanceMs": 801,
+            "overheadMs": 597,
+            "rssMb": 138
+          },
+          {
+            "returned": 100,
+            "jiraReadMs": 206,
+            "advanceMs": 442,
+            "overheadMs": 236,
+            "rssMb": 138
+          },
+          {
+            "returned": 0,
+            "jiraReadMs": 154,
+            "advanceMs": 646,
+            "overheadMs": 492,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 500,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 179806,
+          "resultParts": 1,
+          "snapshotChunks": 6,
+          "queueMs": 681,
+          "workerMs": 571,
+          "rssMb": 120,
+          "heapUsedMb": 23
+        },
+        "totals": {
+          "pages": 6,
+          "jiraReadSumMs": 1224,
+          "advanceSumMs": 3301,
+          "teamguardPageOverheadSumMs": 2077,
+          "rangeCheckSumMs": 306,
+          "boundaryCheckMs": 0,
+          "queueMs": 681,
+          "workerMs": 571,
+          "serverProcessingTotalMs": 4629,
+          "jiraPctOfAdvancePhase": 37.1,
+          "teamguardOverheadPctOfAdvancePhase": 62.9
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:44:32.573Z",
+        "startMs": 788,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 179
+          },
+          {
+            "answer": "found",
+            "ms": 150
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 100,
+            "jiraReadMs": 264,
+            "advanceMs": 512,
+            "overheadMs": 248,
+            "rssMb": 138
+          },
+          {
+            "returned": 90,
+            "jiraReadMs": 260,
+            "advanceMs": 673,
+            "overheadMs": 413,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 190,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 68348,
+          "resultParts": 1,
+          "snapshotChunks": 2,
+          "queueMs": 545,
+          "workerMs": 429,
+          "rssMb": 120,
+          "heapUsedMb": 25
+        },
+        "totals": {
+          "pages": 2,
+          "jiraReadSumMs": 524,
+          "advanceSumMs": 1185,
+          "teamguardPageOverheadSumMs": 661,
+          "rangeCheckSumMs": 329,
+          "boundaryCheckMs": 0,
+          "queueMs": 545,
+          "workerMs": 429,
+          "serverProcessingTotalMs": 2402,
+          "jiraPctOfAdvancePhase": 44.2,
+          "teamguardOverheadPctOfAdvancePhase": 55.8
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:44:56.065Z",
+        "startMs": 817,
+        "rangeChecks": [
+          {
+            "answer": "found",
+            "ms": 182
+          },
+          {
+            "answer": "found",
+            "ms": 154
+          }
+        ],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 25,
+            "jiraReadMs": 209,
+            "advanceMs": 759,
+            "overheadMs": 550,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 25,
+          "state": "complete",
+          "engineState": "insufficient-evidence",
+          "resultBytes": 9629,
+          "resultParts": 1,
+          "snapshotChunks": 1,
+          "queueMs": 703,
+          "workerMs": 308,
+          "rssMb": 120,
+          "heapUsedMb": 24
+        },
+        "totals": {
+          "pages": 1,
+          "jiraReadSumMs": 209,
+          "advanceSumMs": 759,
+          "teamguardPageOverheadSumMs": 550,
+          "rangeCheckSumMs": 336,
+          "boundaryCheckMs": 0,
+          "queueMs": 703,
+          "workerMs": 308,
+          "serverProcessingTotalMs": 1884,
+          "jiraPctOfAdvancePhase": 27.5,
+          "teamguardOverheadPctOfAdvancePhase": 72.5
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:45:08.376Z",
+        "startMs": 534,
+        "rangeChecks": [],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 0,
+            "jiraReadMs": 174,
+            "advanceMs": 541,
+            "overheadMs": 367,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 0,
+          "state": "complete",
+          "engineState": "empty",
+          "resultBytes": 878,
+          "resultParts": 1,
+          "snapshotChunks": 1,
+          "queueMs": 606,
+          "workerMs": 298,
+          "rssMb": 120,
+          "heapUsedMb": 25
+        },
+        "totals": {
+          "pages": 1,
+          "jiraReadSumMs": 174,
+          "advanceSumMs": 541,
+          "teamguardPageOverheadSumMs": 367,
+          "rangeCheckSumMs": 0,
+          "boundaryCheckMs": 0,
+          "queueMs": 606,
+          "workerMs": 298,
+          "serverProcessingTotalMs": 1373,
+          "jiraPctOfAdvancePhase": 32.2,
+          "teamguardOverheadPctOfAdvancePhase": 67.8
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:45:36.546Z",
+        "startMs": 569,
+        "rangeChecks": [],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 56,
+            "jiraReadMs": 294,
+            "advanceMs": 677,
+            "overheadMs": 383,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 56,
+          "state": "partial",
+          "engineState": null,
+          "resultBytes": 0,
+          "resultParts": 0,
+          "snapshotChunks": 1,
+          "queueMs": 747,
+          "workerMs": 230,
+          "rssMb": 121,
+          "heapUsedMb": 25
+        },
+        "totals": {
+          "pages": 1,
+          "jiraReadSumMs": 294,
+          "advanceSumMs": 677,
+          "teamguardPageOverheadSumMs": 383,
+          "rangeCheckSumMs": 0,
+          "boundaryCheckMs": 0,
+          "queueMs": 747,
+          "workerMs": 230,
+          "serverProcessingTotalMs": 1476,
+          "jiraPctOfAdvancePhase": 43.4,
+          "teamguardOverheadPctOfAdvancePhase": 56.6
+        }
+      },
+      {
+        "startTs": "2026-12-20T04:45:48.816Z",
+        "startMs": 434,
+        "rangeChecks": [],
+        "boundaryMs": null,
+        "pages": [
+          {
+            "returned": 4,
+            "jiraReadMs": 184,
+            "advanceMs": 864,
+            "overheadMs": 680,
+            "rssMb": 138
+          }
+        ],
+        "step": {
+          "issueCount": 4,
+          "state": "complete",
+          "engineState": "complete",
+          "resultBytes": 3782,
+          "resultParts": 1,
+          "snapshotChunks": 1,
+          "queueMs": 966,
+          "workerMs": 300,
+          "rssMb": 121,
+          "heapUsedMb": 26
+        },
+        "totals": {
+          "pages": 1,
+          "jiraReadSumMs": 184,
+          "advanceSumMs": 864,
+          "teamguardPageOverheadSumMs": 680,
+          "rangeCheckSumMs": 0,
+          "boundaryCheckMs": 0,
+          "queueMs": 966,
+          "workerMs": 300,
+          "serverProcessingTotalMs": 1598,
+          "jiraPctOfAdvancePhase": 21.3,
+          "teamguardOverheadPctOfAdvancePhase": 78.7
+        }
+      }
+    ],
+    "pairedPages": [
+      {
+        "invocationId": "5c1a1f4a-0ac4-4236-8709-c4ada6c6c8a2",
+        "timestamp": "2026-12-20T04:40:16.332Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 339,
+        "teamguardAdvanceMs": 682,
+        "teamguardOverheadMs": 343,
+        "rssMb": 110,
+        "heapUsedMb": 23
+      },
+      {
+        "invocationId": "29efd6f5-7c17-4587-8338-2f2d256c7ca7",
+        "timestamp": "2026-12-20T04:40:17.518Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 246,
+        "teamguardAdvanceMs": 597,
+        "teamguardOverheadMs": 351,
+        "rssMb": 111,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "f5fb6761-467f-40e4-9781-df49a8f4093f",
+        "timestamp": "2026-12-20T04:40:18.965Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 274,
+        "teamguardAdvanceMs": 570,
+        "teamguardOverheadMs": 296,
+        "rssMb": 113,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "882deb0f-2b80-49ee-b161-b98103b89fe3",
+        "timestamp": "2026-12-20T04:40:20.360Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 280,
+        "teamguardAdvanceMs": 728,
+        "teamguardOverheadMs": 448,
+        "rssMb": 114,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "65af9d0b-db3b-4e5b-ac04-20bee98b8389",
+        "timestamp": "2026-12-20T04:40:21.572Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 271,
+        "teamguardAdvanceMs": 509,
+        "teamguardOverheadMs": 238,
+        "rssMb": 114,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "c3013e86-bda7-4553-847f-99f3ea5ed5ad",
+        "timestamp": "2026-12-20T04:40:22.962Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 275,
+        "teamguardAdvanceMs": 555,
+        "teamguardOverheadMs": 280,
+        "rssMb": 114,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "420601f3-e915-401d-b51c-8a47253e7317",
+        "timestamp": "2026-12-20T04:40:23.958Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 235,
+        "teamguardAdvanceMs": 514,
+        "teamguardOverheadMs": 279,
+        "rssMb": 115,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "64ae1c60-e9d4-4d59-bdfb-e8e2b3e1f739",
+        "timestamp": "2026-12-20T04:40:24.938Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 255,
+        "teamguardAdvanceMs": 519,
+        "teamguardOverheadMs": 264,
+        "rssMb": 116,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "3acae186-7555-42a6-9d88-c0c60246cbc2",
+        "timestamp": "2026-12-20T04:40:25.935Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 254,
+        "teamguardAdvanceMs": 521,
+        "teamguardOverheadMs": 267,
+        "rssMb": 118,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "564179c7-8192-40e8-a7c7-25850d2db718",
+        "timestamp": "2026-12-20T04:40:27.286Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 261,
+        "teamguardAdvanceMs": 526,
+        "teamguardOverheadMs": 265,
+        "rssMb": 119,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "24916a4d-4c23-4820-acff-038682795dd1",
+        "timestamp": "2026-12-20T04:41:19.407Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 313,
+        "teamguardAdvanceMs": 627,
+        "teamguardOverheadMs": 314,
+        "rssMb": 124,
+        "heapUsedMb": 31
+      },
+      {
+        "invocationId": "67dfdb81-77d7-47c9-b03a-4e4ee924b2c0",
+        "timestamp": "2026-12-20T04:41:20.375Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 217,
+        "teamguardAdvanceMs": 479,
+        "teamguardOverheadMs": 262,
+        "rssMb": 124,
+        "heapUsedMb": 30
+      },
+      {
+        "invocationId": "1cef23c3-98de-48c3-a586-613a94c358e3",
+        "timestamp": "2026-12-20T04:41:21.739Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 251,
+        "teamguardAdvanceMs": 903,
+        "teamguardOverheadMs": 652,
+        "rssMb": 124,
+        "heapUsedMb": 30
+      },
+      {
+        "invocationId": "f5fcda9a-e9ae-45ad-8037-9798f47d058e",
+        "timestamp": "2026-12-20T04:41:22.792Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 229,
+        "teamguardAdvanceMs": 482,
+        "teamguardOverheadMs": 253,
+        "rssMb": 123,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "6a322df5-8920-4bf0-a6b0-e646fde5c875",
+        "timestamp": "2026-12-20T04:41:23.744Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 226,
+        "teamguardAdvanceMs": 483,
+        "teamguardOverheadMs": 257,
+        "rssMb": 123,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "ea5d9528-8280-47c7-b341-d51e3bcc9df9",
+        "timestamp": "2026-12-20T04:41:24.807Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 256,
+        "teamguardAdvanceMs": 549,
+        "teamguardOverheadMs": 293,
+        "rssMb": 123,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "9a811db2-683d-416a-8a20-e9fd34586fc0",
+        "timestamp": "2026-12-20T04:41:25.880Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 214,
+        "teamguardAdvanceMs": 464,
+        "teamguardOverheadMs": 250,
+        "rssMb": 123,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "be5962d6-c491-43ae-a80d-7e0100d9a83c",
+        "timestamp": "2026-12-20T04:41:27.024Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 224,
+        "teamguardAdvanceMs": 461,
+        "teamguardOverheadMs": 237,
+        "rssMb": 124,
+        "heapUsedMb": 28
+      },
+      {
+        "invocationId": "9ae9c7e2-bb5a-4f69-b659-64af81473865",
+        "timestamp": "2026-12-20T04:41:27.947Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 218,
+        "teamguardAdvanceMs": 472,
+        "teamguardOverheadMs": 254,
+        "rssMb": 124,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "b6737602-2ad0-4124-a5f3-9f09d14f7a3a",
+        "timestamp": "2026-12-20T04:41:28.940Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 224,
+        "teamguardAdvanceMs": 520,
+        "teamguardOverheadMs": 296,
+        "rssMb": 124,
+        "heapUsedMb": 28
+      },
+      {
+        "invocationId": "067d742e-3871-4790-9e9c-a4d5ad93e636",
+        "timestamp": "2026-12-20T04:41:47.479Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 212,
+        "teamguardAdvanceMs": 771,
+        "teamguardOverheadMs": 559,
+        "rssMb": 126,
+        "heapUsedMb": 29
+      },
+      {
+        "invocationId": "fa1f707e-b0d4-411c-8e5e-0b042ccd747f",
+        "timestamp": "2026-12-20T04:41:48.487Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 202,
+        "teamguardAdvanceMs": 471,
+        "teamguardOverheadMs": 269,
+        "rssMb": 126,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "ca254823-b9cc-4c65-b138-9938d3c4af8b",
+        "timestamp": "2026-12-20T04:41:49.489Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 234,
+        "teamguardAdvanceMs": 541,
+        "teamguardOverheadMs": 307,
+        "rssMb": 126,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "0f84f5c4-22c7-4854-a383-d9babc5475a9",
+        "timestamp": "2026-12-20T04:41:50.440Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 222,
+        "teamguardAdvanceMs": 487,
+        "teamguardOverheadMs": 265,
+        "rssMb": 128,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "5719fce8-8850-4708-ab4f-30db46988f5d",
+        "timestamp": "2026-12-20T04:41:51.715Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 211,
+        "teamguardAdvanceMs": 469,
+        "teamguardOverheadMs": 258,
+        "rssMb": 129,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "9f643ef6-fa58-44b7-9b86-137c1711da1f",
+        "timestamp": "2026-12-20T04:41:52.800Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 199,
+        "teamguardAdvanceMs": 413,
+        "teamguardOverheadMs": 214,
+        "rssMb": 129,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "ee97af3d-8992-49fe-b701-5064b08b1950",
+        "timestamp": "2026-12-20T04:41:53.823Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 208,
+        "teamguardAdvanceMs": 450,
+        "teamguardOverheadMs": 242,
+        "rssMb": 129,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "f06172ef-b9ca-4a89-b2aa-d2212fcf5a13",
+        "timestamp": "2026-12-20T04:41:55.065Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 231,
+        "teamguardAdvanceMs": 461,
+        "teamguardOverheadMs": 230,
+        "rssMb": 130,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "e9058e0d-8269-4935-b9bb-4f3679065feb",
+        "timestamp": "2026-12-20T04:41:56.409Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 236,
+        "teamguardAdvanceMs": 529,
+        "teamguardOverheadMs": 293,
+        "rssMb": 130,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "054f63e8-2b39-4d68-b3e4-75ceaae969ce",
+        "timestamp": "2026-12-20T04:41:57.323Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 202,
+        "teamguardAdvanceMs": 441,
+        "teamguardOverheadMs": 239,
+        "rssMb": 131,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "8201a83e-088a-486c-8fb5-4199494a08f2",
+        "timestamp": "2026-12-20T04:42:25.235Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 241,
+        "teamguardAdvanceMs": 493,
+        "teamguardOverheadMs": 252,
+        "rssMb": 132,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "706f3ee6-a2b5-4e2a-8ad6-ddd66714bdf4",
+        "timestamp": "2026-12-20T04:42:26.598Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 248,
+        "teamguardAdvanceMs": 508,
+        "teamguardOverheadMs": 260,
+        "rssMb": 132,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "a51c1e6d-945e-42d5-aa49-759ef43782fd",
+        "timestamp": "2026-12-20T04:42:27.526Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 198,
+        "teamguardAdvanceMs": 465,
+        "teamguardOverheadMs": 267,
+        "rssMb": 133,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "01fcfa60-cc8e-4f25-88ba-8d2ae9a0276a",
+        "timestamp": "2026-12-20T04:42:28.451Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 208,
+        "teamguardAdvanceMs": 452,
+        "teamguardOverheadMs": 244,
+        "rssMb": 133,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "20d81db9-8fe0-4674-b424-dd8dbdbbf0cf",
+        "timestamp": "2026-12-20T04:42:29.405Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 214,
+        "teamguardAdvanceMs": 465,
+        "teamguardOverheadMs": 251,
+        "rssMb": 133,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "06a6a53b-7e36-49ff-83c9-8dffbc6f3bb6",
+        "timestamp": "2026-12-20T04:42:30.719Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 211,
+        "teamguardAdvanceMs": 852,
+        "teamguardOverheadMs": 641,
+        "rssMb": 133,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "c9c27600-21a2-40b5-94b6-0df2b0b8d19f",
+        "timestamp": "2026-12-20T04:42:31.903Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 204,
+        "teamguardAdvanceMs": 434,
+        "teamguardOverheadMs": 230,
+        "rssMb": 135,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "8f1aa269-1707-4ba3-bb09-b00f9feab643",
+        "timestamp": "2026-12-20T04:42:32.874Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 222,
+        "teamguardAdvanceMs": 469,
+        "teamguardOverheadMs": 247,
+        "rssMb": 135,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "3a5f30dc-a32b-454e-91eb-5870beeea614",
+        "timestamp": "2026-12-20T04:42:33.806Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 253,
+        "teamguardAdvanceMs": 500,
+        "teamguardOverheadMs": 247,
+        "rssMb": 135,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "24a154ab-28c3-4cee-81f6-ef9489466015",
+        "timestamp": "2026-12-20T04:42:35.024Z",
+        "returned": 99,
+        "isLast": true,
+        "jiraReadMs": 238,
+        "teamguardAdvanceMs": 761,
+        "teamguardOverheadMs": 523,
+        "rssMb": 135,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "96649aac-36f9-4d40-8a45-bd3e5469a295",
+        "timestamp": "2026-12-20T04:43:10.486Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 248,
+        "teamguardAdvanceMs": 487,
+        "teamguardOverheadMs": 239,
+        "rssMb": 136,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "940cf33e-06f0-46c8-a50a-294ae448baf9",
+        "timestamp": "2026-12-20T04:43:11.476Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 242,
+        "teamguardAdvanceMs": 523,
+        "teamguardOverheadMs": 281,
+        "rssMb": 136,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "67c299fa-e527-4f4d-a95c-ba376fe2e35c",
+        "timestamp": "2026-12-20T04:43:12.769Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 215,
+        "teamguardAdvanceMs": 502,
+        "teamguardOverheadMs": 287,
+        "rssMb": 136,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "7278474c-3195-4bd5-8b04-669558ec38ed",
+        "timestamp": "2026-12-20T04:43:13.712Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 223,
+        "teamguardAdvanceMs": 457,
+        "teamguardOverheadMs": 234,
+        "rssMb": 136,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "33edd33e-13bb-412c-a5d0-8f45a010fc3e",
+        "timestamp": "2026-12-20T04:43:14.597Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 180,
+        "teamguardAdvanceMs": 448,
+        "teamguardOverheadMs": 268,
+        "rssMb": 136,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "c68a6ba0-719b-4aba-9b40-dafbc1788a02",
+        "timestamp": "2026-12-20T04:43:15.892Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 227,
+        "teamguardAdvanceMs": 446,
+        "teamguardOverheadMs": 219,
+        "rssMb": 136,
+        "heapUsedMb": 28
+      },
+      {
+        "invocationId": "c5b61bde-8790-4bd6-a6b5-2d6c284b9b58",
+        "timestamp": "2026-12-20T04:43:16.821Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 210,
+        "teamguardAdvanceMs": 450,
+        "teamguardOverheadMs": 240,
+        "rssMb": 136,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "253bde0e-06ff-4702-a159-3db619bdc66e",
+        "timestamp": "2026-12-20T04:43:17.766Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 221,
+        "teamguardAdvanceMs": 451,
+        "teamguardOverheadMs": 230,
+        "rssMb": 136,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "33741f1b-8298-49aa-a4f3-aa82b3be6355",
+        "timestamp": "2026-12-20T04:43:18.918Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 214,
+        "teamguardAdvanceMs": 525,
+        "teamguardOverheadMs": 311,
+        "rssMb": 136,
+        "heapUsedMb": 28
+      },
+      {
+        "invocationId": "b8fef893-da35-4bbe-8a0a-9bc2e4cbf6bb",
+        "timestamp": "2026-12-20T04:43:20.330Z",
+        "returned": 99,
+        "isLast": true,
+        "jiraReadMs": 197,
+        "teamguardAdvanceMs": 573,
+        "teamguardOverheadMs": 376,
+        "rssMb": 136,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "9ba29b6d-fb23-4600-9faa-3805b6d454b5",
+        "timestamp": "2026-12-20T04:43:33.977Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 228,
+        "teamguardAdvanceMs": 467,
+        "teamguardOverheadMs": 239,
+        "rssMb": 137,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "689648fb-18b2-4c41-ba40-2698526ca8d6",
+        "timestamp": "2026-12-20T04:43:35.124Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 216,
+        "teamguardAdvanceMs": 438,
+        "teamguardOverheadMs": 222,
+        "rssMb": 137,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "1570c461-877f-4932-809e-6c634a35f4f0",
+        "timestamp": "2026-12-20T04:43:36.183Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 189,
+        "teamguardAdvanceMs": 475,
+        "teamguardOverheadMs": 286,
+        "rssMb": 137,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "776d1153-c023-43a0-a9e6-92e9acba63ce",
+        "timestamp": "2026-12-20T04:43:37.096Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 204,
+        "teamguardAdvanceMs": 463,
+        "teamguardOverheadMs": 259,
+        "rssMb": 137,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "f93cdc47-08bc-44b3-8680-1978a82f10e0",
+        "timestamp": "2026-12-20T04:43:38.421Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 224,
+        "teamguardAdvanceMs": 524,
+        "teamguardOverheadMs": 300,
+        "rssMb": 137,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "0766ed41-9ad6-4a62-aeab-d89b4c82fcac",
+        "timestamp": "2026-12-20T04:43:39.511Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 199,
+        "teamguardAdvanceMs": 454,
+        "teamguardOverheadMs": 255,
+        "rssMb": 137,
+        "heapUsedMb": 24
+      },
+      {
+        "invocationId": "bda4f20b-8b33-41bc-8ded-410e7a2ac552",
+        "timestamp": "2026-12-20T04:43:40.744Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 211,
+        "teamguardAdvanceMs": 453,
+        "teamguardOverheadMs": 242,
+        "rssMb": 137,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "4d80c52d-f999-4883-b509-e2c303dbad16",
+        "timestamp": "2026-12-20T04:43:42.044Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 218,
+        "teamguardAdvanceMs": 448,
+        "teamguardOverheadMs": 230,
+        "rssMb": 137,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "1346bf73-4f56-4ba4-a70b-09fc353e39c5",
+        "timestamp": "2026-12-20T04:43:42.958Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 184,
+        "teamguardAdvanceMs": 431,
+        "teamguardOverheadMs": 247,
+        "rssMb": 137,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "2960c758-6964-4031-ba84-1b6d3308677f",
+        "timestamp": "2026-12-20T04:43:44.395Z",
+        "returned": 99,
+        "isLast": true,
+        "jiraReadMs": 181,
+        "teamguardAdvanceMs": 699,
+        "teamguardOverheadMs": 518,
+        "rssMb": 137,
+        "heapUsedMb": 26
+      },
+      {
+        "invocationId": "bde60e21-7cb7-4307-b758-35522cebda6b",
+        "timestamp": "2026-12-20T04:44:05.537Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 240,
+        "teamguardAdvanceMs": 474,
+        "teamguardOverheadMs": 234,
+        "rssMb": 137,
+        "heapUsedMb": 28
+      },
+      {
+        "invocationId": "9d2aedcc-ef0f-4b56-97a0-a05079e93336",
+        "timestamp": "2026-12-20T04:44:06.469Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 204,
+        "teamguardAdvanceMs": 457,
+        "teamguardOverheadMs": 253,
+        "rssMb": 137,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "e9520ec0-9962-4cbe-9ff7-a121c7c0ef64",
+        "timestamp": "2026-12-20T04:44:07.741Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 216,
+        "teamguardAdvanceMs": 481,
+        "teamguardOverheadMs": 265,
+        "rssMb": 137,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "b2060a55-c579-4db4-8479-a5207ac9098e",
+        "timestamp": "2026-12-20T04:44:09.049Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 204,
+        "teamguardAdvanceMs": 801,
+        "teamguardOverheadMs": 597,
+        "rssMb": 138,
+        "heapUsedMb": 29
+      },
+      {
+        "invocationId": "d84cec6a-db2c-4f26-90fe-5bfbc3577380",
+        "timestamp": "2026-12-20T04:44:09.937Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 206,
+        "teamguardAdvanceMs": 442,
+        "teamguardOverheadMs": 236,
+        "rssMb": 138,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "b09f707a-0168-445d-962f-bcfa389b0189",
+        "timestamp": "2026-12-20T04:44:11.068Z",
+        "returned": 0,
+        "isLast": true,
+        "jiraReadMs": 154,
+        "teamguardAdvanceMs": 646,
+        "teamguardOverheadMs": 492,
+        "rssMb": 138,
+        "heapUsedMb": 25
+      },
+      {
+        "invocationId": "54afd2c6-de04-490e-9a0e-c2099628fe51",
+        "timestamp": "2026-12-20T04:44:33.557Z",
+        "returned": 100,
+        "isLast": false,
+        "jiraReadMs": 264,
+        "teamguardAdvanceMs": 512,
+        "teamguardOverheadMs": 248,
+        "rssMb": 138,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "e36c735e-5157-419b-ab7f-dfa62185230d",
+        "timestamp": "2026-12-20T04:44:35.043Z",
+        "returned": 90,
+        "isLast": true,
+        "jiraReadMs": 260,
+        "teamguardAdvanceMs": 673,
+        "teamguardOverheadMs": 413,
+        "rssMb": 138,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "2e9a05d1-f3c3-43f4-a2bc-80ada843eae3",
+        "timestamp": "2026-12-20T04:44:57.331Z",
+        "returned": 25,
+        "isLast": true,
+        "jiraReadMs": 209,
+        "teamguardAdvanceMs": 759,
+        "teamguardOverheadMs": 550,
+        "rssMb": 138,
+        "heapUsedMb": 27
+      },
+      {
+        "invocationId": "3f665a09-3677-46fb-b8cd-7ab96792ccb6",
+        "timestamp": "2026-12-20T04:45:09.420Z",
+        "returned": 0,
+        "isLast": true,
+        "jiraReadMs": 174,
+        "teamguardAdvanceMs": 541,
+        "teamguardOverheadMs": 367,
+        "rssMb": 138,
+        "heapUsedMb": 29
+      },
+      {
+        "invocationId": "0f6fc9a0-0c95-425e-a9f2-8be02e4bffef",
+        "timestamp": "2026-12-20T04:45:38.216Z",
+        "returned": 56,
+        "isLast": true,
+        "jiraReadMs": 294,
+        "teamguardAdvanceMs": 677,
+        "teamguardOverheadMs": 383,
+        "rssMb": 138,
+        "heapUsedMb": 29
+      },
+      {
+        "invocationId": "09364a8c-80bb-40d8-80df-b0d9fa035f96",
+        "timestamp": "2026-12-20T04:45:50.164Z",
+        "returned": 4,
+        "isLast": true,
+        "jiraReadMs": 184,
+        "teamguardAdvanceMs": 864,
+        "teamguardOverheadMs": 680,
+        "rssMb": 138,
+        "heapUsedMb": 30
+      }
+    ]
+  },
+  "localSyntheticEngineBenchmark": [
+    {
+      "size": 25,
+      "edges": 24,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "e610a756aa7859996ef12e96821916b666468fdf1e24f20e5f0c47df744c2a69",
+      "resultHash": "f3b2388b6e05bd2c6eff21f6dea2f46d656142829692be17b96b78c3a4a88888",
+      "cpmDays": 33.375,
+      "p50Days": 41.32,
+      "p80Days": 43.93,
+      "p95Days": 46.38,
+      "coldRun": {
+        "wallMs": 13.79,
+        "cpuTotalMs": 16.82,
+        "rssMb": 20.5,
+        "heapUsedMb": 6.6
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 1.01,
+          "p95": 3.68,
+          "max": 7.6,
+          "min": 0.81,
+          "mean": 1.53
+        },
+        "cpuTotalMs": {
+          "p50": 2.52,
+          "p95": 7.74,
+          "max": 12.29
+        },
+        "rssMbMax": 28,
+        "heapUsedMbMax": 7.8,
+        "throughputIssuesPerSecP50": 24805.7,
+        "throughputMcDrawsPerSecP50": 992227.9
+      },
+      "coldToWarmRatio": 13.69,
+      "rawWarmWallMs": [
+        7.6,
+        2,
+        1.34,
+        1.38,
+        1.14,
+        1.29,
+        1.04,
+        0.81,
+        0.88,
+        0.88,
+        0.91,
+        1.01,
+        0.91,
+        0.85,
+        0.86
+      ]
+    },
+    {
+      "size": 50,
+      "edges": 47,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "1f8aed0e2717d6e437798019daf12e4fc0534670b6d86c86bdb3f88749a813dd",
+      "resultHash": "073b056a0365422532b8b557d8f734039368fd99f9fdb7fc19c85329ee877c4c",
+      "cpmDays": 24.75,
+      "p50Days": 30.13,
+      "p80Days": 32.86,
+      "p95Days": 35.6,
+      "coldRun": {
+        "wallMs": 1.81,
+        "cpuTotalMs": 1.91,
+        "rssMb": 28,
+        "heapUsedMb": 6.6
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 1.49,
+          "p95": 1.65,
+          "max": 1.77,
+          "min": 1.37,
+          "mean": 1.52
+        },
+        "cpuTotalMs": {
+          "p50": 1.59,
+          "p95": 3.48,
+          "max": 3.55
+        },
+        "rssMbMax": 28.7,
+        "heapUsedMbMax": 7.9,
+        "throughputIssuesPerSecP50": 33521.4,
+        "throughputMcDrawsPerSecP50": 670428.7
+      },
+      "coldToWarmRatio": 1.22,
+      "rawWarmWallMs": [
+        1.59,
+        1.77,
+        1.49,
+        1.48,
+        1.47,
+        1.37,
+        1.6,
+        1.58,
+        1.51,
+        1.6,
+        1.46,
+        1.49,
+        1.43,
+        1.44,
+        1.5
+      ]
+    },
+    {
+      "size": 100,
+      "edges": 109,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "471d67002dc72de1e412e8d6cbcaba068915242b16b040e32148917e73d3f5f2",
+      "resultHash": "6ceb09082f2c7bd2fb524a3e200fcd088e5d5d6db21408866646638e6adcae08",
+      "cpmDays": 115.875,
+      "p50Days": 143.01,
+      "p80Days": 148.03,
+      "p95Days": 152.66,
+      "coldRun": {
+        "wallMs": 3.48,
+        "cpuTotalMs": 7.86,
+        "rssMb": 28.8,
+        "heapUsedMb": 6.9
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 3.1,
+          "p95": 3.4,
+          "max": 3.52,
+          "min": 2.94,
+          "mean": 3.16
+        },
+        "cpuTotalMs": {
+          "p50": 3.17,
+          "p95": 7.11,
+          "max": 7.52
+        },
+        "rssMbMax": 37.3,
+        "heapUsedMbMax": 9,
+        "throughputIssuesPerSecP50": 32244.6,
+        "throughputMcDrawsPerSecP50": 322446.3
+      },
+      "coldToWarmRatio": 1.12,
+      "rawWarmWallMs": [
+        3.29,
+        3.34,
+        3.05,
+        3.06,
+        3.3,
+        3.26,
+        3.2,
+        3.02,
+        3.06,
+        3.06,
+        3.15,
+        3.02,
+        3.1,
+        2.94,
+        3.52
+      ]
+    },
+    {
+      "size": 200,
+      "edges": 184,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "72ad2705e75275dd84e8c636675af064c49c2330a7b0210b3f45b104735e6302",
+      "resultHash": "c12f5d2472625be42faec0b772bfeedbb67410b6745ad174c3c6c270c6ef55f0",
+      "cpmDays": 64.875,
+      "p50Days": 79.53,
+      "p80Days": 83.42,
+      "p95Days": 87.94,
+      "coldRun": {
+        "wallMs": 6.58,
+        "cpuTotalMs": 11.51,
+        "rssMb": 37.4,
+        "heapUsedMb": 10.3
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 5.75,
+          "p95": 18.98,
+          "max": 33.94,
+          "min": 5.6,
+          "mean": 8.1
+        },
+        "cpuTotalMs": {
+          "p50": 5.88,
+          "p95": 11.81,
+          "max": 14.56
+        },
+        "rssMbMax": 40.3,
+        "heapUsedMbMax": 10.4,
+        "throughputIssuesPerSecP50": 34788.9,
+        "throughputMcDrawsPerSecP50": 173944.6
+      },
+      "coldToWarmRatio": 1.14,
+      "rawWarmWallMs": [
+        33.94,
+        12.58,
+        6,
+        5.65,
+        5.69,
+        5.75,
+        5.76,
+        5.73,
+        5.6,
+        5.62,
+        5.79,
+        6.17,
+        5.71,
+        5.72,
+        5.85
+      ]
+    },
+    {
+      "size": 500,
+      "edges": 505,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "928587224463cbb9baf830156bbc5c0f7806999a129664b17fd094290350d190",
+      "resultHash": "a110c0ebd3825363e4f36dc9709ae6439495022bd0c9115bdd21b3f7934cff84",
+      "cpmDays": 84,
+      "p50Days": 104.33,
+      "p80Days": 108.83,
+      "p95Days": 113.06,
+      "coldRun": {
+        "wallMs": 16.63,
+        "cpuTotalMs": 17.31,
+        "rssMb": 43.6,
+        "heapUsedMb": 8.9
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 15.32,
+          "p95": 16.6,
+          "max": 17.86,
+          "min": 14.84,
+          "mean": 15.5
+        },
+        "cpuTotalMs": {
+          "p50": 15.81,
+          "p95": 22.58,
+          "max": 29.96
+        },
+        "rssMbMax": 55.6,
+        "heapUsedMbMax": 15.6,
+        "throughputIssuesPerSecP50": 32647.1,
+        "throughputMcDrawsPerSecP50": 65294.2
+      },
+      "coldToWarmRatio": 1.09,
+      "rawWarmWallMs": [
+        15.61,
+        15.91,
+        15.5,
+        16.05,
+        15.36,
+        15.28,
+        15.04,
+        14.84,
+        17.86,
+        15.32,
+        15.04,
+        15.54,
+        15.27,
+        14.9,
+        15.01
+      ]
+    },
+    {
+      "size": 1000,
+      "edges": 1055,
+      "draws": 1000,
+      "state": "complete",
+      "errors": 0,
+      "deterministicHashesMatch": true,
+      "inputHash": "c5b616e01060e6f9a0fa658f5921fe788a9fc75aa084f638c085f3f43f6d9073",
+      "resultHash": "cd16657beb3110683b8bec9428630049340b8f970535f0f6c7f0f6d6e4f5548e",
+      "cpmDays": 119.625,
+      "p50Days": 148.21,
+      "p80Days": 153.62,
+      "p95Days": 158.83,
+      "coldRun": {
+        "wallMs": 42.39,
+        "cpuTotalMs": 51.48,
+        "rssMb": 75.1,
+        "heapUsedMb": 8.1
+      },
+      "warmRuns": {
+        "count": 15,
+        "wallMs": {
+          "p50": 33.45,
+          "p95": 38.54,
+          "max": 38.91,
+          "min": 31.87,
+          "mean": 34.34
+        },
+        "cpuTotalMs": {
+          "p50": 35.82,
+          "p95": 57.26,
+          "max": 63.22
+        },
+        "rssMbMax": 178,
+        "heapUsedMbMax": 30.2,
+        "throughputIssuesPerSecP50": 29896.7,
+        "throughputMcDrawsPerSecP50": 29896.7
+      },
+      "coldToWarmRatio": 1.27,
+      "rawWarmWallMs": [
+        36.94,
+        33.73,
+        33.61,
+        32.19,
+        31.87,
+        32.86,
+        32.17,
+        33.04,
+        32.94,
+        32.85,
+        37.1,
+        38.91,
+        35.12,
+        33.45,
+        38.38
+      ]
+    }
+  ],
+  "crossVersionHostedWorkerImprovement": [
+    {
+      "issues": 25,
+      "baseline641382bMs": 1103,
+      "optimizedBdb4358Ms": 308,
+      "pctChange": -72.1,
+      "speedupX": 3.6
+    },
+    {
+      "issues": 190,
+      "baseline641382bMs": 1687,
+      "optimizedBdb4358Ms": 429,
+      "pctChange": -74.6,
+      "speedupX": 3.9
+    },
+    {
+      "issues": 500,
+      "baseline641382bMs": 2815,
+      "optimizedBdb4358Ms": 571,
+      "pctChange": -79.7,
+      "speedupX": 4.9
+    },
+    {
+      "issues": 999,
+      "baseline641382bMs": 5588,
+      "optimizedBdb4358Ms": 1278,
+      "pctChange": -77.1,
+      "speedupX": 4.4,
+      "note": "median of 3 runs each"
+    }
+  ],
+  "notMeasuredOrBlocked": [
+    "Standalone native Jira UI / direct unproxied REST benchmarks outside Forge (no authenticated browser/API token in CLI session; never fabricated).",
+    "Hosted TeamGuard job runs at exact 50 and 100 issues (existing hosted logs cover 0, 4, 25, 56, 190, 500, 999, 1,000; jobs remain OFF).",
+    "Forge server-side CPU % (not exposed by Atlassian Forge runtime).",
+    "Native Jira CPM / Monte Carlo / CVaR / Pareto / EVPI / ML-DSA-65 / Lean 4 compute (native Jira does not provide these operations)."
+  ]
+}

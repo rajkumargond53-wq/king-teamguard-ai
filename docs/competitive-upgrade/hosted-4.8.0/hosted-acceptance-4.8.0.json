@@ -1,0 +1,337 @@
+{
+  "deployment": {
+    "environment": "development",
+    "version": "4.8.0",
+    "commit": "5cd93ee75d0d85f7a472d0c85255899b0f20b432"
+  },
+  "ranAt": "2026-12-19T06:36:50.532Z",
+  "method": "Playwright connectOverCDP to a temporary signed-in Chrome profile; files set with setInputFiles inside the Forge frame",
+  "results": [
+    {
+      "test": "setup",
+      "assertion": "Scenario Lab is active (synthetic data)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "A",
+      "assertion": "Decision timeline appears",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "A",
+      "assertion": "Genuine Passport accepted",
+      "result": "PASS",
+      "detail": "passport-valid.json: passport, accepted. | passport-tampered-receipt.json: passport, not used (REJECTED). A check failed. The file was altered, is malformed, or does not hold up. Do not rely on it."
+    },
+    {
+      "test": "A",
+      "assertion": "Tampered Passport rejected and not used",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "A",
+      "assertion": "Exactly one valid decision record",
+      "result": "PASS",
+      "detail": "2026-12-12 · Decision record (Passport). 2 of 2 recorded decisions have bound approval evidence. Made 2026-12-17. Signer: not established. Approval evidence is history, not authority to execute."
+    },
+    {
+      "test": "A",
+      "assertion": "One forecast dated 2026-12-12 at 100.0%",
+      "result": "PASS",
+      "detail": "2026-12-12\t2026-12-30\t100.0%\t8.0 business days\tYes"
+    },
+    {
+      "test": "A",
+      "assertion": "Currency reported as current",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B",
+      "assertion": "Files about different projects are refused",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "B",
+      "assertion": "Refusal names both scopes",
+      "result": "PASS",
+      "detail": "The accepted files cover different projects (BEN; SYNTH_LAB). Open files about one decision only."
+    },
+    {
+      "test": "B",
+      "assertion": "No combined timeline or forecast table",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C",
+      "assertion": "Stale result cleared: Test A timeline is gone after a new selection",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C",
+      "assertion": "Corrupted JSON refused",
+      "result": "PASS",
+      "detail": "corrupted.json: unrecognized, not used (invalid). The file is not JSON."
+    },
+    {
+      "test": "C",
+      "assertion": "Duplicate counted once",
+      "result": "PASS",
+      "detail": "1 accepted file about BEN. 1 duplicate file was counted once."
+    },
+    {
+      "test": "C",
+      "assertion": "Hostile file name shown as plain text, not executed",
+      "result": "PASS",
+      "detail": "owned=undefined imgs=0"
+    },
+    {
+      "test": "C",
+      "assertion": "More than 12 files refused as a whole, nothing read",
+      "result": "PASS",
+      "detail": "A twin takes at most 12 files, 4 MiB each and 16 MiB in all. You chose 13 files (1536691 bytes). Nothing was read."
+    },
+    {
+      "test": "C",
+      "assertion": "No silent truncation and the earlier twin is cleared",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C",
+      "assertion": "Input resets: the same file opens again after a refusal",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "C",
+      "assertion": "No new localStorage or sessionStorage keys",
+      "result": "PASS",
+      "detail": "local 3 keys, session 0 keys (names compared, values not read)"
+    },
+    {
+      "test": "C",
+      "assertion": "No network requests from the app frame during the twin tests",
+      "result": "PASS",
+      "detail": "0 from app frame; 1 from Jira's own page"
+    },
+    {
+      "test": "C",
+      "assertion": "Existing Passport verifier still accepts the genuine sample",
+      "result": "PASS",
+      "detail": "Accepted with limits"
+    },
+    {
+      "test": "C",
+      "assertion": "Existing Passport verifier still rejects the tampered sample",
+      "result": "PASS",
+      "detail": "Rejected"
+    },
+    {
+      "test": "logs",
+      "assertion": "No console errors or page errors from the app",
+      "result": "PASS",
+      "detail": "36 console errors in total, 0 from the app"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "at": "2026-12-19T06:36:11.275Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:11.447Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:11.842Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/jira-spa.984396b2.js",
+      "text": "Permissions policy violation: compute-pressure is not allowed in this document."
+    },
+    {
+      "at": "2026-12-19T06:36:11.955Z",
+      "source": "https://o55978.ingest.sentry.io/api/5988809/envelope/",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.007Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.014Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.092Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.404Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.597Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:12.911Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:14.028Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:14.029Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:14.607Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:14.916Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:18.536Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:18.537Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Faile"
+    },
+    {
+      "at": "2026-12-19T06:36:18.539Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:18.540Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Failed"
+    },
+    {
+      "at": "2026-12-19T06:36:19.110Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:19.110Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Faile"
+    },
+    {
+      "at": "2026-12-19T06:36:19.424Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:19.425Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Faile"
+    },
+    {
+      "at": "2026-12-19T06:36:19.952Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:20.439Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:22.446Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:22.521Z",
+      "source": "https://one-atlas-iytd.atlassian.net/rest/api/3/mypreferences",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "at": "2026-12-19T06:36:22.535Z",
+      "source": "https://one-atlas-iytd.atlassian.net/rest/api/3/mypreferences",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "at": "2026-12-19T06:36:22.588Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/shared~commons~ar.15d69bb6.js",
+      "text": "Permissions policy violation: unload is not allowed in this document."
+    },
+    {
+      "at": "2026-12-19T06:36:23.293Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/shared~commons~ar.15d69bb6.js",
+      "text": "Permissions policy violation: unload is not allowed in this document."
+    },
+    {
+      "at": "2026-12-19T06:36:26.952Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:26.953Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Failed"
+    },
+    {
+      "at": "2026-12-19T06:36:31.234Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:31.735Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:33.739Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:38.242Z",
+      "source": "https://xp.atlassian.com/v1/rgstr",
+      "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT"
+    },
+    {
+      "at": "2026-12-19T06:36:38.242Z",
+      "source": "https://jira-fe.prod-east.frontend.public.atl-paas.net/assets/parse-gates-and-init-controls-early-entry.81780fe5.js",
+      "text": " ERROR  [Statsig] A networking error occurred during POST request to https://xp.atlassian.com/v1/rgstr?[query removed] TypeError: Failed to fetch TypeError: Failed"
+    }
+  ],
+  "requestsDuringTwinTests": [
+    {
+      "type": "fetch",
+      "method": "POST",
+      "host": "as.atlassian.com",
+      "path": "/api/v1/batch",
+      "fromApp": false
+    }
+  ],
+  "notes": [
+    "App frame host: w59sge-ggih3he1-1a148iyk2b--1aph3v4-14rhtkyja1-1g8qjrj1rb.cdn.prod.atlassian-dev.net"
+  ]
+}

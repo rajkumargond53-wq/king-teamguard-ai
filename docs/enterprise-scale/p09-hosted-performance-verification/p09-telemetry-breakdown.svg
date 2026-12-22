@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" font-family="system-ui,-apple-system,sans-serif">
+  <rect width="760" height="260" fill="#ffffff"/>
+  <text x="24" y="30" font-size="16" font-weight="700" fill="#172b4d">P08-D Hosted Advance Decomposition (Mean across n=71 invocations)</text>
+  <text x="24" y="50" font-size="11.5" fill="#5e6c84">Measured privacy-safe telemetry from Forge logs · authMs (152.0 ms) is 99.2% hidden behind Jira readMs (269.5 ms)</text>
+  <rect x="24.0" y="86" width="48.7" height="44" fill="#6554c0" rx="2"/>
+  <rect x="72.7" y="86" width="459.0" height="44" fill="#0052cc" rx="2"/>
+  <rect x="531.7" y="86" width="50.4" height="44" fill="#ff991f" rx="2"/>
+  <rect x="582.0" y="86" width="120.7" height="44" fill="#00875a" rx="2"/>
+  <rect x="702.8" y="86" width="33.2" height="44" fill="#5e6c84" rx="2"/>
+  <rect x="24" y="160" width="12" height="12" fill="#6554c0" rx="2"/><text x="42" y="170" font-size="11" fill="#172b4d">KVS GET #1: 28.7 ms (6.8%)</text>
+  <rect x="264" y="160" width="12" height="12" fill="#0052cc" rx="2"/><text x="282" y="170" font-size="11" fill="#172b4d">Parallel I/O (Jira + Auth): 270.7 ms (64.5%)</text>
+  <rect x="504" y="160" width="12" height="12" fill="#ff991f" rx="2"/><text x="522" y="170" font-size="11" fill="#172b4d">KVS GET #2 (P08-B): 29.7 ms (7.1%)</text>
+  <rect x="24" y="186" width="12" height="12" fill="#00875a" rx="2"/><text x="42" y="196" font-size="11" fill="#172b4d">Atomic transact: 71.2 ms (17.0%)</text>
+  <rect x="264" y="186" width="12" height="12" fill="#5e6c84" rx="2"/><text x="282" y="196" font-size="11" fill="#172b4d">Queue (final): 19.6 ms (4.7%)</text>
+  <rect x="24" y="218" width="712" height="24" fill="#f4f5f7" rx="4"/>
+  <text x="34" y="234" font-size="11" fill="#172b4d">Serialization + SHA-256 (serializeHashMs): mean 0.4 ms · P50 0.3 ms · max 0.8 ms (0.09% of total advance 420.9 ms)</text>
+</svg>

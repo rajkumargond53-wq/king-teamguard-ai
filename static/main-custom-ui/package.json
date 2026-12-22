@@ -1,0 +1,45 @@
+{
+  "name": "main-custom-ui-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:engine && sh ../../formal-assurance/verify.sh && vite build",
+    "build:engine": "tsc --ignoreConfig --target ES2022 --module ESNext --lib ES2022,DOM --skipLibCheck --strict --types node --rootDir ../../src/quant --outDir ../../src/quant/runtime ../../src/quant/engine.ts ../../src/quant/phase3b.ts ../../src/quant/phase4a.ts ../../src/quant/criticality.ts ../../src/quant/recovery.ts ../../src/quant/remaining.ts ../../src/quant/combined.ts ../../src/quant/gate.ts ../../src/quant/history.ts ../../src/quant/backtest.ts ../../src/quant/verdict.ts ../../src/quant/interpretation.ts ../../src/quant/calendar.ts ../../src/quant/replay.ts ../../src/quant/outcome.ts ../../src/quant/cross-project.ts ../../src/quant/symbolic.ts ../../src/quant/policy-review.ts ../../src/quant/policy-pack.ts ../../src/quant/kdpl.ts ../../src/quant/intel-kernel.ts ../../src/quant/intel-robust.ts ../../src/quant/intel-counter.ts ../../src/quant/intel-info.ts ../../src/quant/intelligence.ts && rm -f ../../src/quant/runtime/contracts.js",
+    "benchmark:engine": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --expose-gc scripts/benchmark-engine.mjs",
+    "benchmark:phase3b": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --expose-gc scripts/benchmark-phase3b.mjs",
+    "benchmark:resolvers": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-resolvers.mjs",
+    "benchmark:symbolic": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-symbolic.mjs",
+    "benchmark:kdpl": "node --expose-gc --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/benchmark-kdpl.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "build:verifier": "node ../../verifier/build.mjs"
+  },
+  "dependencies": {
+    "@atlaskit/css-reset": "^6.6.2",
+    "@forge/bridge": "^7.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.0.0",
+    "jsdom": "^31.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@forge/manifest": "13.11.0-next.4",
+    "prosemirror-view": "^1.42.3"
+  },
+  "type": "module"
+}

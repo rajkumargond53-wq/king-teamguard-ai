@@ -1,0 +1,17 @@
+{
+  "name": "king-z3-constraint-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline Z3 SMT tooling for KING TeamGuard AI. Not part of the Forge app bundle.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "z3-solver": "5.5.0"
+  },
+  "scripts": {
+    "build": "cd ../static/main-custom-ui && node ../../z3/build.mjs",
+    "typecheck": "../static/main-custom-ui/node_modules/.bin/tsc -p ."
+  }
+}

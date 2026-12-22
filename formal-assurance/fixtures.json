@@ -1,0 +1,33 @@
+{
+  "facts": {
+    "scopeAuthorized": true, "evidenceComplete": true, "evidenceIsLive": true,
+    "evidenceAgeHours": 24, "withinEngineLimits": true, "unconfirmedOverlaps": 0,
+    "deadlineMoveDays": 0, "chanceOnOriginalDate": 0.5, "chanceOnPlanDate": 0.867,
+    "changeCount": 1, "approvalsRecorded": 2, "proposerApproved": false
+  },
+  "policies": {
+    "threshold": "rule threshold \"Threshold\" { require chance.plan >= 86.7% otherwise \"Below threshold.\" }",
+    "cost": "rule cost-cap \"Cap\" { require cost.total <= 5 otherwise \"Cost unavailable or above cap.\" }",
+    "conflict": "rule lower \"Lower\" { require cost.total >= 8 otherwise \"Too low.\" } rule upper \"Upper\" { require cost.total <= 4 otherwise \"Too high.\" }",
+    "nested": "rule nested \"Nested\" { when evidence.live is yes or scope.authorized is yes require chance.plan >= 80% and not changes.count > 2 otherwise \"Outside limits.\" }",
+    "dual": "approval dual \"Two reviewers\" { require approvals.recorded >= 2 otherwise \"More approvals required.\" }",
+    "loosen": "rule loosen \"Loosen overlap\" { require overlap.unconfirmed <= 1 otherwise \"Too many.\" }",
+    "reserved": "rule king.overlap-confirmed \"Override\" { require overlap.unconfirmed <= 0 otherwise \"Ignored.\" }",
+    "disable": "disable king.overlap-confirmed"
+  },
+  "cases": [
+    {"id":"threshold-at","policy":"threshold","expected":"SATISFIED"},
+    {"id":"threshold-below","policy":"threshold","override":{"chanceOnPlanDate":0.8669999999999999},"expected":"VIOLATED"},
+    {"id":"missing-cost","policy":"cost","expected":"UNKNOWN"},
+    {"id":"contradictory-cost","policy":"conflict","override":{"cost":6},"expected":"CONFLICT"},
+    {"id":"conflicting-observation","policy":"cost","override":{"cost":{"conflicting":[2,9]}},"expected":"CONFLICT"},
+    {"id":"mandatory-overlap","policy":"threshold","override":{"unconfirmedOverlaps":1},"expected":"VIOLATED"},
+    {"id":"unknown-applicability","policy":"nested","override":{"evidenceIsLive":null},"expected":"UNKNOWN"},
+    {"id":"unknown-approval","policy":"dual","override":{"approvalsRecorded":null},"expected":"SATISFIED","expectedAuthorization":"NOT_AUTHORIZED"},
+    {"id":"invalid-flag","policy":"nested","override":{"scopeAuthorized":1},"expected":"UNKNOWN"},
+    {"id":"synthetic-skips-freshness","policy":"threshold","override":{"evidenceIsLive":false,"evidenceAgeHours":null},"expected":"SATISFIED"},
+    {"id":"looser-mandatory-bypass","policy":"loosen","compileRefused":"KDPL403"},
+    {"id":"reserved-name-bypass","policy":"reserved","compileRefused":"KDPL402"},
+    {"id":"disable-bypass","policy":"disable","compileRefused":"KDPL401"}
+  ]
+}

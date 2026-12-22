@@ -1,0 +1,173 @@
+{
+  "generatedBy": "scripts/benchmark-scale.mjs",
+  "node": "v24.24.0",
+  "cpu": "Apple M1",
+  "memoryGb": 8,
+  "scope": "Local synthetic benchmark. Not a hosted measurement.",
+  "rows": [
+    {
+      "size": 200,
+      "edges": 188,
+      "state": "complete",
+      "gaps": {
+        "retrieval": null,
+        "unresolvedEndpoints": [],
+        "duplicateIssues": 0
+      },
+      "pages": 2,
+      "timingsMs": {
+        "acquireAllPages": 1.9,
+        "snapshotVerifyAndGraph": 34.7,
+        "engineCpmMonteCarlo": 13.9,
+        "readWithReauthorization": 1.1,
+        "slowestSingleStep": 48.6,
+        "directEngineRun": 9.9
+      },
+      "memory": {
+        "peakRssMb": 86.9,
+        "heapGrowthMb": 4.4
+      },
+      "storage": {
+        "bytes": 169353,
+        "writes": 9,
+        "largestAllowedChunkBytes": 204800
+      },
+      "graphComplete": true,
+      "equivalence": {
+        "snapshotSameAcrossPageSizes": true,
+        "resultSameAcrossPageSizes": true,
+        "deterministicRepeat": true,
+        "equalsDirectEngineRun": true
+      },
+      "recovery": {
+        "state": "complete",
+        "attempts": 2,
+        "revalidatedOnRead": true,
+        "sameResult": true
+      }
+    },
+    {
+      "size": 500,
+      "edges": 515,
+      "state": "complete",
+      "gaps": {
+        "retrieval": null,
+        "unresolvedEndpoints": [],
+        "duplicateIssues": 0
+      },
+      "pages": 5,
+      "timingsMs": {
+        "acquireAllPages": 3,
+        "snapshotVerifyAndGraph": 88.7,
+        "engineCpmMonteCarlo": 25.8,
+        "readWithReauthorization": 1.8,
+        "slowestSingleStep": 114.6,
+        "directEngineRun": 20.1
+      },
+      "memory": {
+        "peakRssMb": 119.9,
+        "heapGrowthMb": 4.2
+      },
+      "storage": {
+        "bytes": 426907,
+        "writes": 16,
+        "largestAllowedChunkBytes": 204800
+      },
+      "graphComplete": true,
+      "equivalence": {
+        "snapshotSameAcrossPageSizes": true,
+        "resultSameAcrossPageSizes": true,
+        "deterministicRepeat": true,
+        "equalsDirectEngineRun": true
+      },
+      "recovery": {
+        "state": "complete",
+        "attempts": 2,
+        "revalidatedOnRead": true,
+        "sameResult": true
+      }
+    },
+    {
+      "size": 1000,
+      "edges": 1075,
+      "state": "complete",
+      "gaps": {
+        "retrieval": null,
+        "unresolvedEndpoints": [],
+        "duplicateIssues": 0
+      },
+      "pages": 10,
+      "timingsMs": {
+        "acquireAllPages": 4.5,
+        "snapshotVerifyAndGraph": 182,
+        "engineCpmMonteCarlo": 50.4,
+        "readWithReauthorization": 3.6,
+        "slowestSingleStep": 232.4,
+        "directEngineRun": 40.5
+      },
+      "memory": {
+        "peakRssMb": 185.1,
+        "heapGrowthMb": 8
+      },
+      "storage": {
+        "bytes": 861057,
+        "writes": 28,
+        "largestAllowedChunkBytes": 204800
+      },
+      "graphComplete": true,
+      "equivalence": {
+        "snapshotSameAcrossPageSizes": true,
+        "resultSameAcrossPageSizes": true,
+        "deterministicRepeat": true,
+        "equalsDirectEngineRun": true
+      },
+      "recovery": {
+        "state": "complete",
+        "attempts": 2,
+        "revalidatedOnRead": true,
+        "sameResult": true
+      }
+    },
+    {
+      "size": 2000,
+      "edges": 2092,
+      "state": "exceeds-supported-limit",
+      "gaps": {
+        "retrieval": null,
+        "unresolvedEndpoints": [],
+        "duplicateIssues": 0
+      },
+      "pages": 20,
+      "timingsMs": {
+        "acquireAllPages": 7.3,
+        "snapshotVerifyAndGraph": 11.3,
+        "engineCpmMonteCarlo": 0,
+        "readWithReauthorization": 0.1,
+        "slowestSingleStep": 11.3,
+        "directEngineRun": null
+      },
+      "memory": {
+        "peakRssMb": 79.7,
+        "heapGrowthMb": 5.3
+      },
+      "storage": {
+        "bytes": 303359,
+        "writes": 43,
+        "largestAllowedChunkBytes": 204800
+      },
+      "graphComplete": true,
+      "equivalence": {
+        "snapshotSameAcrossPageSizes": true,
+        "resultSameAcrossPageSizes": true,
+        "deterministicRepeat": true,
+        "equalsDirectEngineRun": null
+      },
+      "recovery": {
+        "state": "exceeds-supported-limit",
+        "attempts": 1,
+        "revalidatedOnRead": false,
+        "sameResult": true
+      }
+    }
+  ]
+}

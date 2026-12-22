@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="780" height="330" fill="#ffffff"/>
+  <text x="130" y="26" font-size="15" font-weight="700" fill="#111827">Hosted Latency Breakdown: Native Jira REST vs TeamGuard Pipeline (bdb4358)</text>
+  <text x="130" y="42" font-size="11" fill="#6b7280">Real Atlassian Cloud telemetry (dev-logs-window-0436-0448Z.txt) — 0 WARN, 0 ERROR, 0 HTTP 429</text>
+  <line x1="130.0" y1="46" x2="130.0" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="130.0" y="292" text-anchor="middle" font-size="11" fill="#6b7280">0s</text>
+<line x1="240.3" y1="46" x2="240.3" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="240.3" y="292" text-anchor="middle" font-size="11" fill="#6b7280">2s</text>
+<line x1="350.6" y1="46" x2="350.6" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="350.6" y="292" text-anchor="middle" font-size="11" fill="#6b7280">4s</text>
+<line x1="461.0" y1="46" x2="461.0" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="461.0" y="292" text-anchor="middle" font-size="11" fill="#6b7280">6s</text>
+<line x1="571.3" y1="46" x2="571.3" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="571.3" y="292" text-anchor="middle" font-size="11" fill="#6b7280">8s</text>
+<line x1="681.6" y1="46" x2="681.6" y2="274" stroke="#e5e7eb" stroke-dasharray="3,3"/><text x="681.6" y="292" text-anchor="middle" font-size="11" fill="#6b7280">10s</text>
+  
+      <text x="120" y="69" text-anchor="end" font-size="12" fill="#1f2937">25 issues</text>
+      <rect x="130" y="52" width="11.5" height="26" fill="#0052cc"/>
+      <rect x="141.5" y="52" width="30.3" height="26" fill="#00875a"/>
+      <rect x="171.9" y="52" width="38.8" height="26" fill="#97a0af"/>
+      <rect x="210.6" y="52" width="17.0" height="26" fill="#6554c0"/>
+      <text x="235.6" y="69" font-size="11" fill="#374151">1.77s</text>
+
+      <text x="120" y="107" text-anchor="end" font-size="12" fill="#1f2937">190 issues</text>
+      <rect x="130" y="90" width="28.9" height="26" fill="#0052cc"/>
+      <rect x="158.9" y="90" width="36.5" height="26" fill="#00875a"/>
+      <rect x="195.4" y="90" width="30.1" height="26" fill="#97a0af"/>
+      <rect x="225.4" y="90" width="23.7" height="26" fill="#6554c0"/>
+      <text x="257.1" y="107" font-size="11" fill="#374151">2.16s</text>
+
+      <text x="120" y="145" text-anchor="end" font-size="12" fill="#1f2937">500 issues</text>
+      <rect x="130" y="128" width="67.5" height="26" fill="#0052cc"/>
+      <rect x="197.5" y="128" width="114.6" height="26" fill="#00875a"/>
+      <rect x="312.1" y="128" width="37.6" height="26" fill="#97a0af"/>
+      <rect x="349.6" y="128" width="31.5" height="26" fill="#6554c0"/>
+      <text x="389.1" y="145" font-size="11" fill="#374151">4.55s</text>
+
+      <text x="120" y="183" text-anchor="end" font-size="12" fill="#1f2937">999 issues (med)</text>
+      <rect x="130" y="166" width="120.1" height="26" fill="#0052cc"/>
+      <rect x="250.1" y="166" width="148.1" height="26" fill="#00875a"/>
+      <rect x="398.2" y="166" width="32.5" height="26" fill="#97a0af"/>
+      <rect x="430.7" y="166" width="48.8" height="26" fill="#6554c0"/>
+      <text x="487.5" y="183" font-size="11" fill="#374151">6.34s</text>
+
+      <text x="120" y="221" text-anchor="end" font-size="12" fill="#1f2937">1,000 (cold R1)</text>
+      <rect x="130" y="204" width="148.4" height="26" fill="#0052cc"/>
+      <rect x="278.4" y="204" width="167.2" height="26" fill="#00875a"/>
+      <rect x="445.6" y="204" width="100.9" height="26" fill="#97a0af"/>
+      <rect x="546.4" y="204" width="137.1" height="26" fill="#6554c0"/>
+      <text x="691.6" y="221" font-size="11" fill="#374151">10.04s</text>
+
+      <text x="120" y="259" text-anchor="end" font-size="12" fill="#1f2937">1,000 (warm R3)</text>
+      <rect x="130" y="242" width="119.0" height="26" fill="#0052cc"/>
+      <rect x="249.0" y="242" width="158.6" height="26" fill="#00875a"/>
+      <rect x="407.6" y="242" width="47.3" height="26" fill="#97a0af"/>
+      <rect x="454.9" y="242" width="70.0" height="26" fill="#6554c0"/>
+      <text x="532.9" y="259" font-size="11" fill="#374151">7.16s</text>
+  <g transform="translate(130, 304)" font-size="11" fill="#374151">
+    <rect x="0" y="0" width="12" height="12" fill="#0052cc"/><text x="16" y="10">Jira REST Read</text>
+    <rect x="115" y="0" width="12" height="12" fill="#00875a"/><text x="131" y="10">TeamGuard Page Overhead (hash/KVS)</text>
+    <rect x="355" y="0" width="12" height="12" fill="#97a0af"/><text x="371" y="10">Platform Queue</text>
+    <rect x="475" y="0" width="12" height="12" fill="#6554c0"/><text x="491" y="10">Worker Step (seal/graph/store)</text>
+  </g>
+</svg>

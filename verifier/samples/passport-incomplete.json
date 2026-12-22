@@ -1,0 +1,1175 @@
+{
+  "schema": "king-passport-1",
+  "createdAt": "2026-12-17T12:00:00.000Z",
+  "generator": {
+    "product": "KING TeamGuard AI",
+    "passportVersion": "1.0.0",
+    "engineVersion": "king-quant-3b.1.0.1",
+    "receiptVersion": "king-phase3b.1.0.0",
+    "symbolicVersion": "king-symbolic.1.0.0",
+    "kdplVersion": "1.0",
+    "governanceVersion": "phase4b-governance-1.1.0"
+  },
+  "authenticity": {
+    "signed": false,
+    "statement": "This passport is not signed. A matching digest does not show who produced it."
+  },
+  "sections": {
+    "mathematics": {
+      "receipt": {
+        "schemaVersion": "1.0.0",
+        "algorithmVersion": "king-phase3b.1.0.0",
+        "engineVersion": "king-quant-3b.1.0.1",
+        "normalizedInput": {
+          "capturedAt": "2026-12-12T09:00:00.000Z",
+          "projectKeys": [
+            "BEN"
+          ],
+          "issueKeys": [
+            "BEN-1",
+            "BEN-2",
+            "BEN-3"
+          ],
+          "dependencies": [
+            {
+              "predecessor": "BEN-1",
+              "successor": "BEN-2",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            },
+            {
+              "predecessor": "BEN-2",
+              "successor": "BEN-3",
+              "relation": "blocks",
+              "source": "jira-issue-link",
+              "assumptionId": null
+            }
+          ],
+          "durationsByIssue": {
+            "BEN-1": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-1"
+            },
+            "BEN-2": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-2"
+            },
+            "BEN-3": {
+              "kind": "triangular",
+              "optimisticDays": 1,
+              "mostLikelyDays": 2,
+              "pessimisticDays": 4,
+              "source": "human-estimate",
+              "assumptionId": "fixture:BEN-3"
+            }
+          },
+          "deadline": "2026-12-30T23:59:59.000Z",
+          "seed": 77,
+          "runCount": 1000,
+          "calendar": "UTC weekdays Monday-Friday; 8 hours/business day; no holidays",
+          "percentileMethod": "nearest-rank ceil(p*n)-1"
+        },
+        "graphSnapshotSha256": "6b1361600cd9b08b9084abbd4a687c54f5d7b68d68d226cbbdd593d94768b1c5",
+        "mathematicalResultHash": "4cd4dd75989ed3626880fdea273a99f6b72e335a6f2261ae7709f3e649d97b16",
+        "result": {
+          "state": "complete",
+          "cpm": {
+            "state": "computed",
+            "inputHash": "d161b70cc7506476013ab55cf53ccae8fbc2c067fed80c3e997b689c8b80f0d6",
+            "algorithmVersion": "king-quant-3b.1.0.1",
+            "projectDurationDays": 6,
+            "deadlineMet": true,
+            "criticalPath": [
+              "BEN-1",
+              "BEN-2",
+              "BEN-3"
+            ],
+            "nodeTimings": [
+              {
+                "issueKey": "BEN-1",
+                "earliestStartDays": 0,
+                "earliestFinishDays": 2,
+                "latestStartDays": 0,
+                "latestFinishDays": 2,
+                "slackDays": 0,
+                "critical": true
+              },
+              {
+                "issueKey": "BEN-2",
+                "earliestStartDays": 2,
+                "earliestFinishDays": 4,
+                "latestStartDays": 2,
+                "latestFinishDays": 4,
+                "slackDays": 0,
+                "critical": true
+              },
+              {
+                "issueKey": "BEN-3",
+                "earliestStartDays": 4,
+                "earliestFinishDays": 6,
+                "latestStartDays": 4,
+                "latestFinishDays": 6,
+                "slackDays": 0,
+                "critical": true
+              }
+            ]
+          },
+          "monteCarlo": {
+            "state": "computed",
+            "inputHash": "d161b70cc7506476013ab55cf53ccae8fbc2c067fed80c3e997b689c8b80f0d6",
+            "algorithmVersion": "king-quant-3b.1.0.1",
+            "seed": 77,
+            "runCount": 1000,
+            "completionDays": {
+              "p50Days": 7.036541620975855,
+              "p80Days": 7.9976121948738985,
+              "p95Days": 8.952900597460198
+            },
+            "deadlineSuccessProbability": 1,
+            "resultHash": "f54e38a9bc767d4c5e0459f022af43c89b620b4b87df4a1228e5047b8681faa2",
+            "validationIssues": []
+          }
+        }
+      },
+      "assumptions": [
+        "Durations are synthetic triangular estimates."
+      ],
+      "forecast": {
+        "p50Days": 7.036541620975855,
+        "p80Days": 7.9976121948738985,
+        "p95Days": 8.952900597460198,
+        "meanDays": null,
+        "deadline": "2026-12-30T23:59:59.000Z",
+        "deadlineProbability": 1
+      }
+    },
+    "recovery": {
+      "candidates": [
+        {
+          "id": "p1",
+          "label": "Reduce BEN-2 by 1 day (p1)",
+          "outcome": {
+            "p50Days": 5,
+            "p80Days": 6,
+            "p95Days": 8,
+            "deadlineProbability": 0.86
+          }
+        },
+        {
+          "id": "p2",
+          "label": "Reduce BEN-2 by 1 day (p2)",
+          "outcome": {
+            "p50Days": 5,
+            "p80Days": 6,
+            "p95Days": 8,
+            "deadlineProbability": 0.6
+          }
+        }
+      ],
+      "statement": "Candidate outcomes were produced by the optimizer in the app. A verifier checks that they agree with the policy facts; it does not re-run the optimizer."
+    },
+    "policy": {
+      "kdplSource": "kdpl 1.0\npolicy team.release version 1.0.0 \"Team release guardrails\" {\n  rule enough-chance \"The plan is likely enough\" {\n    priority 300\n    require chance.plan >= 70%\n    otherwise \"The chance is too low.\"\n  }\n  approval two-people \"Two people approve\" { when chance.plan < 90% require approvals.recorded >= 2 otherwise \"Two people must approve.\" }\n}",
+      "kdplCanonical": "kdpl 1.0\n\npolicy team.release version 1.0.0 \"Team release guardrails\" {\n  rule enough-chance \"The plan is likely enough\" {\n    priority 300\n    require chance.plan >= 70%\n    otherwise \"The chance is too low.\"\n  }\n  approval two-people \"Two people approve\" {\n    priority 100\n    when chance.plan < 90%\n    require approvals.recorded >= 2\n    otherwise \"Two people must approve.\"\n  }\n}\n",
+      "kdplDigest": "bcb401174749c52ab29d7ac2d1a7cbba57a292b3b40279dea4b2e764a914e46e",
+      "algorithmVersion": "king-symbolic.1.0.0",
+      "policies": [
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "king.mandatory",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "built-in",
+            "description": "Security, evidence and approval rules that ship with TeamGuard."
+          },
+          "rules": [
+            {
+              "id": "king.scope-authorized",
+              "title": "The change stays inside the authorized scope",
+              "stage": "eligibility",
+              "priority": 900,
+              "require": {
+                "op": "eq",
+                "fact": "scopeAuthorized",
+                "value": true
+              },
+              "evidence": [
+                "scopeAuthorized"
+              ],
+              "failure": "The change names work outside the evidence this user may read."
+            },
+            {
+              "id": "king.evidence-complete",
+              "title": "The evidence is complete",
+              "stage": "eligibility",
+              "priority": 800,
+              "require": {
+                "op": "eq",
+                "fact": "evidenceComplete",
+                "value": true
+              },
+              "evidence": [
+                "evidenceComplete"
+              ],
+              "failure": "Only part of the requested evidence was read."
+            },
+            {
+              "id": "king.evidence-fresh",
+              "title": "Jira evidence is recent",
+              "stage": "eligibility",
+              "priority": 790,
+              "when": {
+                "op": "eq",
+                "fact": "evidenceIsLive",
+                "value": true
+              },
+              "require": {
+                "op": "lte",
+                "fact": "evidenceAgeHours",
+                "value": 24
+              },
+              "evidence": [
+                "evidenceAgeHours"
+              ],
+              "failure": "The Jira evidence is too old. Run the search again."
+            },
+            {
+              "id": "king.engine-limits",
+              "title": "The change is feasible in the model",
+              "stage": "eligibility",
+              "priority": 700,
+              "require": {
+                "op": "eq",
+                "fact": "withinEngineLimits",
+                "value": true
+              },
+              "evidence": [
+                "withinEngineLimits"
+              ],
+              "failure": "The engine refused this change."
+            },
+            {
+              "id": "king.overlap-confirmed",
+              "title": "Every overlap has a recorded reason",
+              "stage": "eligibility",
+              "priority": 690,
+              "require": {
+                "op": "lte",
+                "fact": "unconfirmedOverlaps",
+                "value": 0
+              },
+              "evidence": [
+                "unconfirmedOverlaps"
+              ],
+              "failure": "No person has recorded why the linked work can overlap."
+            },
+            {
+              "id": "king.original-date-shown",
+              "title": "A moved deadline also shows the original date",
+              "stage": "eligibility",
+              "priority": 600,
+              "when": {
+                "op": "gt",
+                "fact": "deadlineMoveDays",
+                "value": 0
+              },
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnOriginalDate",
+                "value": 0
+              },
+              "evidence": [
+                "chanceOnOriginalDate"
+              ],
+              "failure": "The chance of meeting the original date is missing."
+            },
+            {
+              "id": "king.approval-independent",
+              "title": "The proposer does not approve their own plan",
+              "stage": "authorization",
+              "priority": 500,
+              "require": {
+                "op": "eq",
+                "fact": "proposerApproved",
+                "value": false
+              },
+              "evidence": [
+                "proposerApproved"
+              ],
+              "failure": "The person who proposed a plan cannot approve it."
+            },
+            {
+              "id": "king.approval-human",
+              "title": "A person approves the plan",
+              "stage": "authorization",
+              "priority": 490,
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 1
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "No person has approved this plan."
+            }
+          ]
+        },
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "limits.search",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "user-limits",
+            "description": "Limits chosen for this search."
+          },
+          "rules": [
+            {
+              "id": "limits.chance",
+              "title": "The plan reaches the required chance",
+              "stage": "eligibility",
+              "priority": 580,
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnPlanDate",
+                "value": 0.7
+              },
+              "evidence": [
+                "chanceOnPlanDate"
+              ],
+              "failure": "The chance is below the required 70.0%."
+            },
+            {
+              "id": "limits.mandatory-scope",
+              "title": "Only optional work is deferred",
+              "stage": "eligibility",
+              "priority": 570,
+              "require": {
+                "op": "eq",
+                "fact": "mandatoryScopeKept",
+                "value": true
+              },
+              "evidence": [
+                "mandatoryScopeKept"
+              ],
+              "failure": "The plan defers work that nobody marked optional."
+            },
+            {
+              "id": "limits.capacity",
+              "title": "Extra capacity stays within the limit",
+              "stage": "eligibility",
+              "priority": 560,
+              "require": {
+                "op": "lte",
+                "fact": "overtimeDays",
+                "value": 2
+              },
+              "evidence": [
+                "overtimeDays"
+              ],
+              "failure": "The plan needs more extra capacity than allowed."
+            },
+            {
+              "id": "limits.approval",
+              "title": "One person approves the plan",
+              "stage": "authorization",
+              "priority": 480,
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 1
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "One person must approve this plan."
+            }
+          ]
+        },
+        {
+          "schemaVersion": "king-policy.1.0.0",
+          "id": "team.release",
+          "version": "1.0.0",
+          "provenance": {
+            "source": "organization",
+            "description": "Draft written in KDPL. It is evaluated on request and is not in force."
+          },
+          "rules": [
+            {
+              "id": "enough-chance",
+              "title": "The plan is likely enough",
+              "stage": "eligibility",
+              "priority": 300,
+              "require": {
+                "op": "gte",
+                "fact": "chanceOnPlanDate",
+                "value": 0.7
+              },
+              "evidence": [
+                "chanceOnPlanDate"
+              ],
+              "failure": "The chance is too low."
+            },
+            {
+              "id": "two-people",
+              "title": "Two people approve",
+              "stage": "authorization",
+              "priority": 100,
+              "when": {
+                "op": "lt",
+                "fact": "chanceOnPlanDate",
+                "value": 0.9
+              },
+              "require": {
+                "op": "gte",
+                "fact": "approvalsRecorded",
+                "value": 2
+              },
+              "evidence": [
+                "approvalsRecorded"
+              ],
+              "failure": "Two people must approve."
+            }
+          ]
+        }
+      ],
+      "problems": [],
+      "report": {
+        "conflicts": [],
+        "undecided": []
+      },
+      "reviewDigest": "70bb4695663ac0a21103c9d8d14e290b0f4a5b416bef7c7e5e1b41836a297451",
+      "plans": [
+        {
+          "id": "p1",
+          "facts": {
+            "chanceOnPlanDate": 0.86,
+            "chanceOnOriginalDate": 0.5,
+            "deadlineMoveDays": 0,
+            "changeCount": 1,
+            "unconfirmedOverlaps": 0,
+            "overtimeDays": 0,
+            "cost": null,
+            "scopeAuthorized": true,
+            "mandatoryScopeKept": true,
+            "withinEngineLimits": true,
+            "evidenceComplete": true,
+            "evidenceIsLive": true,
+            "evidenceAgeHours": 1,
+            "receiptVerified": null,
+            "approvalsRecorded": 0,
+            "proposerApproved": false
+          },
+          "outcome": "SATISFIED",
+          "eligibility": "ELIGIBLE",
+          "withheldBy": [],
+          "authorization": {
+            "state": "NOT_AUTHORIZED",
+            "approvalsRequired": 2,
+            "outstanding": [
+              "king.approval-human",
+              "limits.approval",
+              "two-people"
+            ]
+          },
+          "trace": [
+            {
+              "ruleId": "king.scope-authorized",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-complete",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-fresh",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.engine-limits",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.overlap-confirmed",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.original-date-shown",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": false,
+              "outcome": null
+            },
+            {
+              "ruleId": "king.approval-independent",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.approval-human",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.chance",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.mandatory-scope",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.capacity",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.approval",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "enough-chance",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "two-people",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            }
+          ],
+          "digest": "da0ad0aca14b062069e511a76a62a1a628763ddf1b18562c6687cfdfd0c6becf"
+        },
+        {
+          "id": "p2",
+          "facts": {
+            "chanceOnPlanDate": 0.6,
+            "chanceOnOriginalDate": 0.5,
+            "deadlineMoveDays": 0,
+            "changeCount": 1,
+            "unconfirmedOverlaps": 0,
+            "overtimeDays": 0,
+            "cost": null,
+            "scopeAuthorized": true,
+            "mandatoryScopeKept": true,
+            "withinEngineLimits": true,
+            "evidenceComplete": true,
+            "evidenceIsLive": true,
+            "evidenceAgeHours": 1,
+            "receiptVerified": null,
+            "approvalsRecorded": 0,
+            "proposerApproved": false
+          },
+          "outcome": "VIOLATED",
+          "eligibility": "WITHHELD",
+          "withheldBy": [
+            "limits.chance",
+            "enough-chance"
+          ],
+          "authorization": {
+            "state": "NOT_AUTHORIZED",
+            "approvalsRequired": 2,
+            "outstanding": [
+              "king.approval-human",
+              "limits.approval",
+              "two-people"
+            ]
+          },
+          "trace": [
+            {
+              "ruleId": "king.scope-authorized",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-complete",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.evidence-fresh",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.engine-limits",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.overlap-confirmed",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.original-date-shown",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": false,
+              "outcome": null
+            },
+            {
+              "ruleId": "king.approval-independent",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "king.approval-human",
+              "policyId": "king.mandatory",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.chance",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "limits.mandatory-scope",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.capacity",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "SATISFIED"
+            },
+            {
+              "ruleId": "limits.approval",
+              "policyId": "limits.search",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "enough-chance",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "eligibility",
+              "applies": true,
+              "outcome": "VIOLATED"
+            },
+            {
+              "ruleId": "two-people",
+              "policyId": "team.release",
+              "policyVersion": "1.0.0",
+              "stage": "authorization",
+              "applies": true,
+              "outcome": "VIOLATED"
+            }
+          ],
+          "digest": "905ec76d10267499ae1e8ca587fbc4ff45b730c61d1c15cf150cd4c9fcd06055"
+        }
+      ]
+    },
+    "formal": {
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "leanCommit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "kernelReplayClaimed": "passed",
+      "digests": {
+        "model": "12682e4f7fc18594496e30934b437594df222c52df4f776d58a55c3cb3b8516a",
+        "implementation": "110656fdc96cebe50ec1611184676361907a6772659a3460d080989bd3825e28",
+        "protocol": "940e103fbc09bfe7e7f876469edf40a12985d033a88469f1ce412ce64b1e80e4"
+      },
+      "assumptions": [
+        "Facts and rules are normalized typed inputs. Numeric ordering covers finite binary64 values. Mandatory rules are supplied by the Lean model.",
+        "TypeScript supplies normalized supplemental rules, policy problems and detected conflict groups. Conflict search completeness, parser correctness and source authenticity are outside the proofs.",
+        "Approval gate results are trusted inputs from the modeled-plan workflow. Jira identity, permissions, receipt recomputation, time, transaction isolation and replay enforcement are runtime responsibilities.",
+        "Proofs exclude sandbox label execution and rollback, numerical forecasting, receipt cryptography and hosted behavior."
+      ],
+      "evidence": {
+        "policyCases": 190,
+        "approvalCases": 90,
+        "parserRejections": 3,
+        "negativeProofs": 6,
+        "mutationTests": [
+          {
+            "id": "omit-large-contradictions",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard",
+              "four-way-contradiction"
+            ]
+          },
+          {
+            "id": "require-every-guard-for-large-group",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "mark-inactive-conflict-rows",
+            "witnesses": [
+              "conditional-three-with-inactive-guard",
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "unknown-guard-becomes-inactive",
+            "witnesses": [
+              "conditional-three-with-unknown-guard"
+            ]
+          },
+          {
+            "id": "ignore-missing-explicit-evidence",
+            "witnesses": [
+              "missing-explicit-evidence"
+            ]
+          },
+          {
+            "id": "ignore-unresolved-approval",
+            "witnesses": [
+              "unknown-approval"
+            ]
+          },
+          {
+            "id": "omit-built-in-rules",
+            "witnesses": [
+              "absent-mandatory-scope"
+            ]
+          }
+        ],
+        "packRoundTrips": 190,
+        "caseDigest": "88853c145d55032288f258772c6b66a25c57cd57f33fab3558622687eb48292b",
+        "policyComparison": "Outcome, eligibility, approval status and ordered rule result/applicability. Conflict groups are an explicit input.",
+        "approvalComparison": "Pure planApprovalProblem guard only. Transition and trusted gate correspondence is by source inspection and runtime tests.",
+        "manifestTamperingTests": [
+          "statement",
+          "approvedAxiomList",
+          "unexpectedAxiom",
+          "theoremStatus",
+          "kernelReplay",
+          "policyCases",
+          "approvalCases",
+          "negativeCases",
+          "caseDigest",
+          "temporalCounterexample",
+          "temporalFixpoint",
+          "temporalSurvivor",
+          "temporalLiveness",
+          "temporalDifferential"
+        ]
+      },
+      "policyTheorems": [
+        {
+          "id": "Assurance.eligibilitySoundness",
+          "family": "policy-authorization",
+          "statement": "Assurance.eligibilitySoundness (problems : Bool) (rows : List Trace) (pass : eligible problems rows = true) :\n  problems = false ∧ ∀ (row : Trace), row ∈ rows → withholding row = false",
+          "summary": "Eligibility requires a valid policy and no withholding row.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingFlagIsUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingFlagIsUnknown (facts : Facts) (name : String) (expected : Bool)\n  (missing : facts.flags name = Evidence.missing) : truth facts (Condition.flag name expected) = Truth.unknown",
+          "summary": "A typed missing Boolean fact gives UNKNOWN in an atomic test.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingNumberIsUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingNumberIsUnknown (facts : Facts) (name : String) (op : Comparison) (threshold : Int)\n  (missing : facts.numbers name = Evidence.missing) : truth facts (Condition.number name op threshold) = Truth.unknown",
+          "summary": "A typed missing numeric fact gives UNKNOWN in an atomic comparison.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.unknownGuardProducesUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.unknownGuardProducesUnknown (facts : Facts) (rule : Rule) (guard : Condition)\n  (guarded : rule.guard = some guard) (unknown : truth facts guard = Truth.unknown) :\n  (evaluateRule facts rule).applies = none ∧ (evaluateRule facts rule).outcome = some Truth.unknown",
+          "summary": "An unknown guard produces an unresolved, UNKNOWN rule trace before conflict marking.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.missingRequiredProducesUnknown",
+          "family": "policy-authorization",
+          "statement": "Assurance.missingRequiredProducesUnknown (facts : Facts) (rule : Rule) (item : Fact)\n  (applies : (Option.map (truth facts) rule.guard).getD Truth.yes = Truth.yes) (required : item ∈ rule.evidence)\n  (missing : evidenceState facts item = Truth.unknown)\n  (noConflict : (List.map (evidenceState facts) rule.evidence).contains Truth.conflict = false) :\n  (evaluateRule facts rule).outcome = some Truth.unknown",
+          "summary": "An applicable rule with missing required evidence and no conflicting required fact yields UNKNOWN before conflict marking.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.unknownEligibilityFailsClosed",
+          "family": "policy-authorization",
+          "statement": "Assurance.unknownEligibilityFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (stage : row.stage = Stage.eligibility) (unknown : row.outcome = some Truth.unknown) : eligible problems rows = false",
+          "summary": "An unknown eligibility rule withholds the candidate.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.conflictFailsClosed",
+          "family": "policy-authorization",
+          "statement": "Assurance.conflictFailsClosed (problems : Bool) (rows : List Trace) (row : Trace) (member : row ∈ rows)\n  (conflict : row.outcome = some Truth.conflict) : eligible problems rows = false",
+          "summary": "A conflicting rule withholds the candidate at either stage.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.mandatoryMonotonicity",
+          "family": "policy-authorization",
+          "statement": "Assurance.mandatoryMonotonicity (problems : Bool) (required additional : List Trace)\n  (pass : eligible problems (required ++ additional) = true) : eligible problems required = true",
+          "summary": "Appending rule results cannot turn failed mandatory eligibility into a pass. Narrowing individual thresholds and changing facts are outside this claim.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.deterministicEvaluation",
+          "family": "policy-authorization",
+          "statement": "Assurance.deterministicEvaluation (facts : Facts) (rules : List Rule) (groups : List (List String))\n  (first second : List Trace) (one : evaluate facts rules groups = first) (two : evaluate facts rules groups = second) :\n  first = second",
+          "summary": "Functional uniqueness only: two outputs of the same Lean evaluation on identical inputs are equal.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.mandatoryNonBypass",
+          "family": "policy-authorization",
+          "statement": "Assurance.mandatoryNonBypass (facts : Facts) (extra : List Rule) (groups : List (List String)) (problems : Bool)\n  (rule : Rule) (member : rule ∈ mandatoryRules) (failure : withholding (evaluateRule facts rule) = true) :\n  eligible problems (evaluate facts extra groups) = false",
+          "summary": "Any failing withholding rule in the built-in list still withholds after adding rules or marking conflicts.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.symbolicAuthorizationSafety",
+          "family": "policy-authorization",
+          "statement": "Assurance.symbolicAuthorizationSafety (problems : Bool) (rows : List Trace)\n  (recorded : approvalsRecorded problems rows = true) :\n  eligible problems rows = true ∧ ∀ (row : Trace), row ∈ rows → outstanding row = false",
+          "summary": "The symbolic approvals-recorded result implies eligibility and no outstanding approval rule.",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.authorizationSafety",
+          "family": "policy-authorization",
+          "statement": "Assurance.authorizationSafety (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (accepted : nextApproval plan actor now dual checks evidence = some Status.approved) :\n  gate checks = true ∧ approvalProblem plan actor now = none ∧ evidence = Freshness.current",
+          "summary": "Model-plan approval requires passing the trusted server gates, current visible evidence and no local approval problem.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.distinctDualApproval",
+          "family": "policy-authorization",
+          "statement": "Assurance.distinctDualApproval (plan : Plan) (actor previous : String) (now : Nat) (first : plan.approvers = [previous])\n  (allowed : approvalProblem plan actor now = none) : actor ≠ previous",
+          "summary": "With one prior approval, a candidate for the next approval cannot be that same account.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.dualApprovalHasTwoDistinctReviewers",
+          "family": "policy-authorization",
+          "statement": "Assurance.dualApprovalHasTwoDistinctReviewers (plan : Plan) (actor : String) (now : Nat) (checks : ApprovalChecks)\n  (evidence : Freshness) (pendingCount : plan.approvers.length < 2)\n  (priorIndependent : ∀ (reviewer : String), reviewer ∈ plan.approvers → reviewer ≠ plan.proposer)\n  (accepted : nextApproval plan actor now true checks evidence = some Status.approved) :\n  ∃ previous, plan.approvers = [previous] ∧ actor ≠ previous ∧ previous ≠ plan.proposer ∧ actor ≠ plan.proposer",
+          "summary": "Accepted dual approval with a valid pending approval count yields two distinct reviewers other than the proposer.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.legalApprovalTransition",
+          "family": "policy-authorization",
+          "statement": "Assurance.legalApprovalTransition (plan : Plan) (actor : String) (now : Nat) (dual : Bool) (checks : ApprovalChecks)\n  (evidence : Freshness) (target : Status) (step : nextApproval plan actor now dual checks evidence = some target) :\n  Legal plan.status target",
+          "summary": "Modeled approval leaves pending only for approved, expired or stale, or remains pending.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.legalRejectionTransition",
+          "family": "policy-authorization",
+          "statement": "Assurance.legalRejectionTransition (status : Status) (checks : ApprovalChecks) (target : Status)\n  (step : nextRejection status checks = some target) : Legal status target",
+          "summary": "Modeled rejection can move only from pending to rejected.",
+          "axioms": [
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        }
+      ],
+      "temporalTheorems": [
+        {
+          "id": "Assurance.terminalAbsorbing",
+          "family": "temporal-model",
+          "statement": "Assurance.terminalAbsorbing (r : Run) (e : Ev) (h : terminal r.life = true) : step r e = none",
+          "summary": "Temporal model: rejected, expired, rolled-back, failed and conflict decisions accept no further event.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.approvalNeedsOpenPending",
+          "family": "temporal-model",
+          "statement": "Assurance.approvalNeedsOpenPending (r t : Run) (actor : String) (reached : Bool) (now : Nat)\n  (h : step r (Ev.approve actor reached now) = some t) :\n  r.life = Life.pending ∧ now < r.expiresAt ∧ ¬actor ∈ r.approvers",
+          "summary": "Temporal model: an approval is recorded only while the decision is pending, before its expiry, from an account not already recorded.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.executionNeedsApproval",
+          "family": "temporal-model",
+          "statement": "Assurance.executionNeedsApproval (r t : Run) (now : Nat) (h : step r (Ev.intent now) = some t) :\n  r.life = Life.approved ∧ now < r.expiresAt ∧ r.need ≤ r.approvers.length",
+          "summary": "Temporal model: execution starts only from approved, before expiry, with the required number of approvals recorded.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.rollbackNeedsSettled",
+          "family": "temporal-model",
+          "statement": "Assurance.rollbackNeedsSettled (r t : Run) (now : Nat) (h : step r (Ev.undoIntent now) = some t) :\n  settled r.life = true ∧ r.undo = Undo.idle",
+          "summary": "Temporal model: a rollback starts only from executed or partial with no earlier rollback.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.statusNeverGoesDown",
+          "family": "temporal-model",
+          "statement": "Assurance.statusNeverGoesDown (r t : Run) (e : Ev) (h : step r e = some t) : t.life = r.life ∨ rank r.life < rank t.life",
+          "summary": "Temporal model: every event keeps the status or moves it up the lifecycle order, so no status repeats.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.termsNeverChange",
+          "family": "temporal-model",
+          "statement": "Assurance.termsNeverChange (r t : Run) (e : Ev) (h : step r e = some t) :\n  t.need = r.need ∧ t.independent = r.independent ∧ t.expiresAt = r.expiresAt",
+          "summary": "Temporal model: required approvals, independence and expiry are never changed by an event.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.approvalsBeforeProgress",
+          "family": "temporal-model",
+          "statement": "Assurance.approvalsBeforeProgress (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (p : progressed r.life = true) : start.need ≤ r.approvers.length",
+          "summary": "Temporal model: every reachable approved, executing, executed, partial, rolled-back, conflict or failed decision has at least the saved number of approvals.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.reviewersAreDistinct",
+          "family": "temporal-model",
+          "statement": "Assurance.reviewersAreDistinct (start r : Run) (hs : Fresh start) (h : Reach start r) : r.approvers.Nodup",
+          "summary": "Temporal model: no account is recorded twice as an approver on any reachable decision.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.proposerNeverApproves",
+          "family": "temporal-model",
+          "statement": "Assurance.proposerNeverApproves (start r : Run) (hs : Fresh start) (h : Reach start r)\n  (ind : start.independent = true) : ¬r.proposer ∈ r.approvers",
+          "summary": "Temporal model: when independent approval is saved, the proposer is never among the approvers of a reachable decision.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        },
+        {
+          "id": "Assurance.rolledBackWasVerified",
+          "family": "temporal-model",
+          "statement": "Assurance.rolledBackWasVerified (start r : Run) (hs : Fresh start) (h : Reach start r) (rb : r.life = Life.rolledBack) :\n  r.undo = Undo.verified",
+          "summary": "Temporal model: a reachable rolled-back decision has a verified rollback result.",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "statusClaimed": "kernel-checked"
+        }
+      ],
+      "provenance": "The Lean 4 kernel checked these statements about a model when the app was built (formal-assurance/verify.sh). The kernel was not run again to make this passport, and this passport does not contain the proofs."
+    }
+  },
+  "limitations": [
+    "The passport is not signed. A matching digest shows the file is unchanged since it was made; it does not show who made it.",
+    "The passport records history. It does not authorize execution. Execution is decided live by the server and the administrator settings.",
+    "The Lean theorems are about a model. They are referenced here, not re-proved by the verifier.",
+    "The Monte Carlo and critical-path results are recomputed by the same engine that made them. That detects changed inputs and results; it does not detect a flaw in the engine itself.",
+    "Forecasts describe a model of Jira data. They are not evidence of real-world accuracy.",
+    "Recovery candidate outcomes come from the optimizer in the app and are checked only for agreement with the policy facts."
+  ],
+  "digests": {
+    "algorithm": "sha256",
+    "canonicalization": "king-canonical-json-1",
+    "sections": {
+      "mathematics": "f412259a2058ec450527680038669d999e22493d81fd1527d3c231ba485da72a",
+      "recovery": "72e72b3f2652bd99c5ac1ad0225a0bfc214bd3d115115cee58e4ee70225bfb0d",
+      "policy": "5d4c798b43bcdb8985db27786dbe220305a4f31f5ffb17bd922bc2be7697dfb8",
+      "formal": "2a5dcce308913af156f1e0e0c46813d79223a2f9b3bd352ad77e74885c01ae80"
+    },
+    "root": "c3d3865a574f20ad2f59b971bca0f9fb437b7b2b3db587ff94000a16c26c9a0e"
+  }
+}

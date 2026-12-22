@@ -1,0 +1,409 @@
+{
+  "policies": [
+    {
+      "schemaVersion": "king-policy.1.0.0",
+      "id": "king.mandatory",
+      "version": "1.0.0",
+      "provenance": {
+        "source": "built-in",
+        "description": "Security, evidence and approval rules that ship with TeamGuard."
+      },
+      "rules": [
+        {
+          "id": "king.scope-authorized",
+          "title": "The change stays inside the authorized scope",
+          "stage": "eligibility",
+          "priority": 900,
+          "require": {
+            "op": "eq",
+            "fact": "scopeAuthorized",
+            "value": true
+          },
+          "evidence": [
+            "scopeAuthorized"
+          ],
+          "failure": "The change names work outside the evidence this user may read."
+        },
+        {
+          "id": "king.evidence-complete",
+          "title": "The evidence is complete",
+          "stage": "eligibility",
+          "priority": 800,
+          "require": {
+            "op": "eq",
+            "fact": "evidenceComplete",
+            "value": true
+          },
+          "evidence": [
+            "evidenceComplete"
+          ],
+          "failure": "Only part of the requested evidence was read."
+        },
+        {
+          "id": "king.evidence-fresh",
+          "title": "Jira evidence is recent",
+          "stage": "eligibility",
+          "priority": 790,
+          "when": {
+            "op": "eq",
+            "fact": "evidenceIsLive",
+            "value": true
+          },
+          "require": {
+            "op": "lte",
+            "fact": "evidenceAgeHours",
+            "value": 24
+          },
+          "evidence": [
+            "evidenceAgeHours"
+          ],
+          "failure": "The Jira evidence is too old. Run the search again."
+        },
+        {
+          "id": "king.engine-limits",
+          "title": "The change is feasible in the model",
+          "stage": "eligibility",
+          "priority": 700,
+          "require": {
+            "op": "eq",
+            "fact": "withinEngineLimits",
+            "value": true
+          },
+          "evidence": [
+            "withinEngineLimits"
+          ],
+          "failure": "The engine refused this change."
+        },
+        {
+          "id": "king.overlap-confirmed",
+          "title": "Every overlap has a recorded reason",
+          "stage": "eligibility",
+          "priority": 690,
+          "require": {
+            "op": "lte",
+            "fact": "unconfirmedOverlaps",
+            "value": 0
+          },
+          "evidence": [
+            "unconfirmedOverlaps"
+          ],
+          "failure": "No person has recorded why the linked work can overlap."
+        },
+        {
+          "id": "king.original-date-shown",
+          "title": "A moved deadline also shows the original date",
+          "stage": "eligibility",
+          "priority": 600,
+          "when": {
+            "op": "gt",
+            "fact": "deadlineMoveDays",
+            "value": 0
+          },
+          "require": {
+            "op": "gte",
+            "fact": "chanceOnOriginalDate",
+            "value": 0
+          },
+          "evidence": [
+            "chanceOnOriginalDate"
+          ],
+          "failure": "The chance of meeting the original date is missing."
+        },
+        {
+          "id": "king.approval-independent",
+          "title": "The proposer does not approve their own plan",
+          "stage": "authorization",
+          "priority": 500,
+          "require": {
+            "op": "eq",
+            "fact": "proposerApproved",
+            "value": false
+          },
+          "evidence": [
+            "proposerApproved"
+          ],
+          "failure": "The person who proposed a plan cannot approve it."
+        },
+        {
+          "id": "king.approval-human",
+          "title": "A person approves the plan",
+          "stage": "authorization",
+          "priority": 490,
+          "require": {
+            "op": "gte",
+            "fact": "approvalsRecorded",
+            "value": 1
+          },
+          "evidence": [
+            "approvalsRecorded"
+          ],
+          "failure": "No person has approved this plan."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "king-policy.1.0.0",
+      "id": "limits.search",
+      "version": "1.0.0",
+      "provenance": {
+        "source": "user-limits",
+        "description": "Limits chosen for this search."
+      },
+      "rules": [
+        {
+          "id": "limits.chance",
+          "title": "The plan reaches the required chance",
+          "stage": "eligibility",
+          "priority": 580,
+          "require": {
+            "op": "gte",
+            "fact": "chanceOnPlanDate",
+            "value": 0.7
+          },
+          "evidence": [
+            "chanceOnPlanDate"
+          ],
+          "failure": "The chance is below the required 70.0%."
+        },
+        {
+          "id": "limits.mandatory-scope",
+          "title": "Only optional work is deferred",
+          "stage": "eligibility",
+          "priority": 570,
+          "require": {
+            "op": "eq",
+            "fact": "mandatoryScopeKept",
+            "value": true
+          },
+          "evidence": [
+            "mandatoryScopeKept"
+          ],
+          "failure": "The plan defers work that nobody marked optional."
+        },
+        {
+          "id": "limits.capacity",
+          "title": "Extra capacity stays within the limit",
+          "stage": "eligibility",
+          "priority": 560,
+          "require": {
+            "op": "lte",
+            "fact": "overtimeDays",
+            "value": 2
+          },
+          "evidence": [
+            "overtimeDays"
+          ],
+          "failure": "The plan needs more extra capacity than allowed."
+        },
+        {
+          "id": "limits.approval",
+          "title": "One person approves the plan",
+          "stage": "authorization",
+          "priority": 480,
+          "require": {
+            "op": "gte",
+            "fact": "approvalsRecorded",
+            "value": 1
+          },
+          "evidence": [
+            "approvalsRecorded"
+          ],
+          "failure": "One person must approve this plan."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "king-policy.1.0.0",
+      "id": "team.release",
+      "version": "1.0.0",
+      "provenance": {
+        "source": "organization",
+        "description": "Draft written in KDPL. It is evaluated on request and is not in force."
+      },
+      "rules": [
+        {
+          "id": "enough-chance",
+          "title": "The plan is likely enough",
+          "stage": "eligibility",
+          "priority": 300,
+          "require": {
+            "op": "gte",
+            "fact": "chanceOnPlanDate",
+            "value": 0.7
+          },
+          "evidence": [
+            "chanceOnPlanDate"
+          ],
+          "failure": "The chance is too low."
+        },
+        {
+          "id": "two-people",
+          "title": "Two people approve",
+          "stage": "authorization",
+          "priority": 100,
+          "when": {
+            "op": "lt",
+            "fact": "chanceOnPlanDate",
+            "value": 0.9
+          },
+          "require": {
+            "op": "gte",
+            "fact": "approvalsRecorded",
+            "value": 2
+          },
+          "evidence": [
+            "approvalsRecorded"
+          ],
+          "failure": "Two people must approve."
+        }
+      ]
+    }
+  ],
+  "policyProblems": 0,
+  "plans": [
+    {
+      "id": "p1",
+      "facts": {
+        "chanceOnPlanDate": 0.86,
+        "chanceOnOriginalDate": 0.5,
+        "deadlineMoveDays": 0,
+        "changeCount": 1,
+        "unconfirmedOverlaps": 0,
+        "overtimeDays": 0,
+        "cost": null,
+        "scopeAuthorized": true,
+        "mandatoryScopeKept": true,
+        "withinEngineLimits": true,
+        "evidenceComplete": true,
+        "evidenceIsLive": true,
+        "evidenceAgeHours": 1,
+        "receiptVerified": null,
+        "approvalsRecorded": 0,
+        "proposerApproved": false
+      },
+      "eligibility": "ELIGIBLE"
+    },
+    {
+      "id": "p2",
+      "facts": {
+        "chanceOnPlanDate": 0.6,
+        "chanceOnOriginalDate": 0.5,
+        "deadlineMoveDays": 0,
+        "changeCount": 1,
+        "unconfirmedOverlaps": 0,
+        "overtimeDays": 0,
+        "cost": null,
+        "scopeAuthorized": true,
+        "mandatoryScopeKept": true,
+        "withinEngineLimits": true,
+        "evidenceComplete": true,
+        "evidenceIsLive": true,
+        "evidenceAgeHours": 1,
+        "receiptVerified": null,
+        "approvalsRecorded": 0,
+        "proposerApproved": false
+      },
+      "eligibility": "WITHHELD"
+    }
+  ],
+  "schedule": {
+    "issues": [
+      "BEN-1",
+      "BEN-2",
+      "BEN-3"
+    ],
+    "edges": [
+      [
+        "BEN-1",
+        "BEN-2"
+      ],
+      [
+        "BEN-2",
+        "BEN-3"
+      ]
+    ],
+    "durations": {
+      "BEN-1": {
+        "optimistic": 1,
+        "mostLikely": 2,
+        "pessimistic": 4
+      },
+      "BEN-2": {
+        "optimistic": 1,
+        "mostLikely": 2,
+        "pessimistic": 4
+      },
+      "BEN-3": {
+        "optimistic": 1,
+        "mostLikely": 2,
+        "pessimistic": 4
+      }
+    },
+    "remainingDays": 13
+  },
+  "lifecycle": [
+    {
+      "decisionId": "decision-dual",
+      "finalStatus": "APPROVED",
+      "asOf": 1797508800000,
+      "events": [
+        {
+          "sequence": 7,
+          "eventType": "PROPOSED",
+          "at": 1797069620000
+        },
+        {
+          "sequence": 8,
+          "eventType": "APPROVAL_RECORDED",
+          "at": 1797069625000
+        },
+        {
+          "sequence": 9,
+          "eventType": "APPROVAL_RECORDED",
+          "at": 1797069630000
+        }
+      ],
+      "expiresAt": 1798761600000,
+      "requiredApprovals": 2
+    },
+    {
+      "decisionId": "decision-single",
+      "finalStatus": "ROLLED_BACK",
+      "asOf": 1797508800000,
+      "events": [
+        {
+          "sequence": 1,
+          "eventType": "PROPOSED",
+          "at": 1797069600000
+        },
+        {
+          "sequence": 2,
+          "eventType": "APPROVAL_RECORDED",
+          "at": 1797069605000
+        },
+        {
+          "sequence": 3,
+          "eventType": "EXECUTION_INTENT",
+          "at": 1797069610000
+        },
+        {
+          "sequence": 4,
+          "eventType": "EXECUTION_RESULT",
+          "at": 1797069610000
+        },
+        {
+          "sequence": 5,
+          "eventType": "ROLLBACK_INTENT",
+          "at": 1797069615000
+        },
+        {
+          "sequence": 6,
+          "eventType": "ROLLBACK_RESULT",
+          "at": 1797069615000
+        }
+      ],
+      "expiresAt": 1798761600000,
+      "requiredApprovals": 1
+    }
+  ]
+}

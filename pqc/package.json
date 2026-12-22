@@ -1,0 +1,14 @@
+{
+  "name": "king-pqc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ML-DSA (FIPS 204) signing for KING Decision Passports. Runs outside Forge. Not part of the app bundle.",
+  "dependencies": {
+    "@noble/post-quantum": "0.8.0"
+  },
+  "scripts": {
+    "build": "cd ../static/main-custom-ui && node ../../pqc/build.mjs",
+    "typecheck": "../static/main-custom-ui/node_modules/.bin/tsc -p ."
+  }
+}

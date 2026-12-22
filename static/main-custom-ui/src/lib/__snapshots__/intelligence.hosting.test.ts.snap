@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`administrator performance check > does the full work at every size, asks Jira only about permission, and touches no storage > digest 28 1`] = `"c63278f4c9bd"`;
+
+exports[`administrator performance check > does the full work at every size, asks Jira only about permission, and touches no storage > digest 50 1`] = `"fc71b72e13f5"`;
+
+exports[`administrator performance check > does the full work at every size, asks Jira only about permission, and touches no storage > digest 100 1`] = `"fcb8052b5bdb"`;
+
+exports[`administrator performance check > does the full work at every size, asks Jira only about permission, and touches no storage > digest 200 1`] = `"011ec6fdb1c4"`;
