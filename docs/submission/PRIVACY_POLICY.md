@@ -1,11 +1,10 @@
-# Privacy Policy — KING TeamGuard AI *(Draft for Owner Review & Publication)*
+# Privacy Policy — KING TeamGuard AI
 
-> **Status:** Draft prepared from verified `manifest.yml` (`a19df68`, Production **`3.0.0` OFF**). **Not yet published at a public URL.** Owner must fill the bracketed placeholders, review legal accuracy, and host this policy at a public HTTPS URL before entering it into Atlassian Developer Console → **Distribution**.
-
-**Effective Date:** `[OWNER REQUIRED: e.g., 2026-12-22]`  
-**Provider / Entity:** `[OWNER REQUIRED: Company / Department / Individual Name]`  
-**Support & Privacy Contact:** `[OWNER REQUIRED: email@example.com]`  
-**Application:** KING TeamGuard AI (`ari:cloud:ecosystem::app/a8565ed0-6897-4be6-8e19-860b24c956a7`)
+**Effective Date:** December 22, 2026  
+**Provider / Vendor:** Raj Kumar — Independent Developer  
+**Support & Privacy Contact:** [Rajkumargond53@gmail.com](mailto:Rajkumargond53@gmail.com)  
+**Application:** KING TeamGuard AI (`ari:cloud:ecosystem::app/a8565ed0-6897-4be6-8e19-860b24c956a7`)  
+**Repository:** [https://github.com/rajkumargond53-wq/king-teamguard-ai](https://github.com/rajkumargond53-wq/king-teamguard-ai)
 
 ## 1. Platform & Data Residency
 
@@ -26,24 +25,24 @@ All product reads execute using the invoking user's permissions (`api.asUser()`)
 | `read:graph:project:jira` | Read Jira project graph metadata for the isolated Teamwork Graph pilot panel (`TGEXEC` only). | Read |
 | `read:page:confluence` | Optional read-only Confluence release-evidence binding (`asUser()`, numeric space ID allowlist). | Read |
 
-## 3. What We Collect & Retain
+## 3. Personal Data Storage & Retention
 
-- **No external personal data collection:** Because `egresses: []`, the provider does not receive, copy, sell, or share Jira/Confluence content, account emails, or user profiles outside the customer's Atlassian Cloud site.
-- **In-site Forge storage:** Governance audit entries and sandbox metadata (when used) remain inside Atlassian-hosted Forge app storage for that installation. Telemetry emitted to Atlassian Forge logs excludes tenant IDs, account IDs, issue keys, summaries, and raw content in verified privacy-safe diagnostic/timing paths.
+- **Atlassian `accountId` references (Yes — Forge storage >24 hours):** KING TeamGuard AI stores Atlassian `accountId` references (such as `actorAccountId`, `proposedByAccountId`, `authorizedBy`, `configuredBy`, `grantedBy`, and `requester`) **solely inside Atlassian-hosted Forge app storage (`storage:app`)** beyond 24 hours to maintain durable hash-chained governance audit ledgers, approval records, and role-assignment integrity.
+- **No external personal data storage:** Because `egresses: []`, the provider does **not** copy, receive, transmit, sell, or share Jira/Confluence content, user emails, display names, or `accountId` values outside the customer's Atlassian Cloud site.
+- **Privacy-safe logs:** Diagnostic and timing telemetry emitted to Atlassian Forge logs excludes tenant IDs, account IDs, issue keys, summaries, and raw content.
 - **Synthetic demo mode:** The 3-minute Judge Experience and synthetic 24-release History demo process bundled synthetic data only and read zero customer Jira issues.
 
 ## 4. Security & Integrity Controls
 
-- Server-side `asUser()` permission checks on product reads.
-- Hash-chained SHA-256 governance audit ledgers, deterministic canonical receipts, and offline verification tooling (`king-verify`).
-- Production environment enforces read-only posture (all write, background job, and scheduled assurance flags disabled unconditionally).
+- Server-side `asUser()` permission checks on all product reads.
+- Hash-chained SHA-256 governance audit ledgers, deterministic canonical receipts, post-quantum **ML-DSA-65** Decision Passport signing, Lean 4 formal proofs (`26` theorems), and offline verification tooling (`king-verify`).
+- Production and Staging environments enforce a read-only posture (all Jira write, background job, and scheduled assurance flags are disabled unconditionally).
 
-## 5. Data Deletion, Retention & Your Rights
+## 5. Data Deletion, User Rights & Contact
 
-- Customers control access by managing Jira/Confluence permissions or uninstalling the app from **Atlassian Administration → Apps**.
-- Data stored in Forge app storage is governed by Atlassian's Forge platform retention and deletion policies upon uninstallation.
-- For privacy questions, data-handling inquiries, or support, contact `[OWNER REQUIRED: email@example.com]`.
+- **Access & removal:** Customers control access by managing Jira/Confluence permissions or uninstalling the app from **Atlassian Administration → Apps**. Data stored in Forge app storage is governed by Atlassian's Forge platform retention and deletion policies upon uninstallation.
+- **Personal data inquiries & erasure requests:** Because the provider holds no external copy of customer data, requests concerning in-site Forge records or privacy questions may be sent to **[Rajkumargond53@gmail.com](mailto:Rajkumargond53@gmail.com)**. *(Note: automated Atlassian Personal Data Reporting API polling is not implemented in `3.0.0`; see `SECURITY.md` and distribution compliance disclosures.)*
 
 ## 6. Changes to This Policy
 
-Material updates will be published at `[OWNER REQUIRED: public HTTPS URL]` with an updated effective date.
+Material updates will be published at [https://github.com/rajkumargond53-wq/king-teamguard-ai/blob/main/docs/submission/PRIVACY_POLICY.md](https://github.com/rajkumargond53-wq/king-teamguard-ai/blob/main/docs/submission/PRIVACY_POLICY.md) with an updated effective date.
