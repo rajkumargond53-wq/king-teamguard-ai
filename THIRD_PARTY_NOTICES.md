@@ -2,7 +2,7 @@
 
 All third-party libraries, SDKs, and toolchains retain their respective upstream licenses and copyrights. **Zero copyleft (`GPL`/`AGPL`/`LGPL`/`MPL`) direct dependencies** were identified in this audit.
 
-*(Original KING TeamGuard AI source code license: MIT draft prepared in `docs/submission/MIT_LICENSE_DRAFT.md`, **pending owner legal-name approval** — not yet published as root `LICENSE`.)*
+*(Original KING TeamGuard AI source code license: **MIT** — `Copyright (c) 2026 Raj Kumar`, see root [LICENSE](LICENSE).)*
 
 ## Root Backend (`package.json`)
 
@@ -51,4 +51,11 @@ All third-party libraries, SDKs, and toolchains retain their respective upstream
 |---|---|---|---|
 | Lean 4 (`leanprover/lean4`) | `v4.37.0` | `Apache-2.0` | Build/proof-time only; zero external Lake dependencies in `lakefile.toml`; not bundled in Forge runtime |
 
-*Note: Transitive npm dependencies remain governed by their respective upstream licenses in `package-lock.json` files. Verify full transitive notices before any commercial Marketplace release.*
+## Transitive Lockfile Scan Summary (`323` Locked Packages, `0` Unspecified)
+
+- `package-lock.json` (`39` packages): **0 copyleft** (`MIT`, Atlassian Forge SDK, `BSD-2/3-Clause`, `BlueOak-1.0.0`, `0BSD`, `ISC`).
+- `pqc/package-lock.json` (`3` packages): **0 copyleft** (`3 MIT`).
+- `z3/package-lock.json` (`3` packages): **0 copyleft** (`2 MIT`, `1 0BSD`).
+- `static/main-custom-ui/package-lock.json` (`278` packages): **0 strong copyleft (`GPL`/`AGPL`/`LGPL`)**. **12 weak-copyleft `MPL-2.0` dev-only packages:** `lightningcss` and its 11 platform-specific prebuilt binaries (build-time CSS minifier via Vite; unmodified, **not** bundled into runtime JavaScript).
+
+*Transitive npm packages remain governed by their upstream licenses in `package-lock.json`. This is a static lockfile metadata scan, not formal legal counsel.*

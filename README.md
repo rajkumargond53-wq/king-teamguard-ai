@@ -47,7 +47,8 @@ node verifier/dist/king-verify.mjs verify verifier/samples/passport-signed-bitfl
 - **Privacy Policy:** [docs/submission/PRIVACY_POLICY.md](docs/submission/PRIVACY_POLICY.md)
 - **Terms of Service:** [docs/submission/TERMS_OF_SERVICE.md](docs/submission/TERMS_OF_SERVICE.md)
 - **Security Policy:** [SECURITY.md](SECURITY.md)
-- **Third-Party Notices & Licensing:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) *(Original code MIT license draft in [docs/submission/MIT_LICENSE_DRAFT.md](docs/submission/MIT_LICENSE_DRAFT.md) — pending owner approval before publishing as root `LICENSE`.)*
+- **License:** [LICENSE](LICENSE) (MIT — `Copyright (c) 2026 Raj Kumar`, original project code only)
+- **Third-Party Notices:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) *(third-party SDKs, libraries, and toolchains retain their upstream licenses)*
 - **Rovo Studio MCP (`11/11 PASS`):** [docs/release-candidate/external-mcp-5.4.0/studio-mcp-acceptance.md](docs/release-candidate/external-mcp-5.4.0/studio-mcp-acceptance.md)
 - **Hosted Forge Optimization (P09, `-49.7%` P50 overhead):** [docs/enterprise-scale/p09-hosted-performance-verification/README.md](docs/enterprise-scale/p09-hosted-performance-verification/README.md)
 - **Critical Blocker Closure:** [docs/submission/CRITICAL_BLOCKER_CLOSURE.md](docs/submission/CRITICAL_BLOCKER_CLOSURE.md)
