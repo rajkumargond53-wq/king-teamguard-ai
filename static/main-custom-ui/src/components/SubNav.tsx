@@ -25,7 +25,7 @@ export function SubNav({ label, views, active, onChange, children }: { label: st
   const move = (offset: number) => {
     const next = views[(views.findIndex(({ id }) => id === active) + offset + views.length) % views.length];
     onChange(next.id);
-    tabs.current[next.id]?.focus();
+    tabs.current[next.id]?.focus({ preventScroll: true });
   };
   return <>
     <div ref={strip} className="sub-nav" role="tablist" aria-label={label} onKeyDown={(event) => {

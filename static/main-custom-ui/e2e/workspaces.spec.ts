@@ -67,6 +67,49 @@ test('workspaces keep their own scroll position and lab results across navigatio
   expect(calls.filter((call) => call === 'runDecisionAnalysis')).toHaveLength(1);
 });
 
+test('nested Decision Lab and Command Center tabs preserve scroll position without jumping to top', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await installWorkspaceFixture(page);
+  await page.goto('/teamguard-dashboard.html');
+  const pane = page.locator('.workspace-scroll');
+  await open(page, 'Decision Lab');
+  await page.getByRole('button', { name: 'Run quantitative analysis' }).click();
+  await expect(page.getByLabel('Analysis measurements')).toBeVisible();
+
+  const labTabs = ['Release Rescue', 'Policy Playground', 'Decision intelligence', 'What-if', 'History & accuracy', 'Cross-project', 'Schedule model'];
+  for (const label of labTabs) {
+    const beforeMax = await pane.evaluate((el) => Math.max(0, el.scrollHeight - el.clientHeight));
+    const target = Math.min(260, beforeMax);
+    await pane.evaluate((el, y) => { el.scrollTop = y; }, target);
+    const prevTop = await pane.evaluate((el) => el.scrollTop);
+    await page.getByRole('tab', { name: label }).click();
+    await expect(page.getByRole('tab', { name: label })).toHaveAttribute('aria-selected', 'true');
+    const afterMax = await pane.evaluate((el) => Math.max(0, el.scrollHeight - el.clientHeight));
+    const afterTop = await pane.evaluate((el) => el.scrollTop);
+    expect(afterTop).toBe(Math.min(prevTop, afterMax));
+  }
+
+  // Keyboard arrow navigation preserves focus and logical scroll position
+  const schedTab = page.getByRole('tab', { name: 'Schedule model' });
+  await schedTab.focus();
+  await pane.evaluate((el) => { el.scrollTop = Math.min(200, Math.max(0, el.scrollHeight - el.clientHeight)); });
+  const keyPrev = await pane.evaluate((el) => el.scrollTop);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Release Rescue' })).toBeFocused();
+  const keyMax = await pane.evaluate((el) => Math.max(0, el.scrollHeight - el.clientHeight));
+  expect(await pane.evaluate((el) => el.scrollTop)).toBe(Math.min(keyPrev, keyMax));
+
+  // Command Center nested tabs (Overview <-> Decision brief)
+  await open(page, 'Executive Command Center');
+  const ccMax = await pane.evaluate((el) => Math.max(0, el.scrollHeight - el.clientHeight));
+  await pane.evaluate((el, y) => { el.scrollTop = y; }, Math.min(240, ccMax));
+  const ccPrev = await pane.evaluate((el) => el.scrollTop);
+  await page.getByRole('tab', { name: 'Decision brief' }).click();
+  await expect(page.getByRole('tab', { name: 'Decision brief' })).toHaveAttribute('aria-selected', 'true');
+  const ccAfterMax = await pane.evaluate((el) => Math.max(0, el.scrollHeight - el.clientHeight));
+  expect(await pane.evaluate((el) => el.scrollTop)).toBe(Math.min(ccPrev, ccAfterMax));
+});
+
 test('a project switch in another workspace discards the in-flight analysis and re-checks authorization', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   let release = () => {};

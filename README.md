@@ -5,7 +5,7 @@
 | Attribute | Verified Value |
 |---|---|
 | **App ID** | `ari:cloud:ecosystem::app/a8565ed0-6897-4be6-8e19-860b24c956a7` |
-| **Production Release** | **`3.0.0` OFF** (`Build a19df68`, `king-teamguard-ai.atlassian.net`, major `3`, `Up-to-date`) |
+| **Production Release** | **`3.1.0` OFF** (`Build 17b043a`, minor update `3.0.0 → 3.1.0`, `king-teamguard-ai.atlassian.net`, major `3`, `Up-to-date`; rollback ref `a19df68`) |
 | **Runs on Atlassian** | **Eligible** (verified via `forge eligibility --environment production` + Admin badge) |
 | **Runtime & Egress** | Forge `nodejs24.x`, `arm64`, `256 MB`, **`egresses: []`** (zero external network calls) |
 | **Manifest Scopes** | Exact **6**: `read:jira-work`, `write:jira-work` *(OFF outside Dev)*, `storage:app`, `read:graph:issue:jira`, `read:graph:project:jira`, `read:page:confluence` |
@@ -42,7 +42,7 @@ node verifier/dist/king-verify.mjs verify verifier/samples/passport-signed-bitfl
 ## Key Evidence & Documentation
 
 - **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
-- **Production `3.0.0` OFF Release Report:** [docs/release-candidate/production-3.0.0-a19df68.md](docs/release-candidate/production-3.0.0-a19df68.md)
+- **Production `3.1.0` OFF Scroll Fix Release:** Recorded in [docs/AGENT_HANDOVER.md](docs/AGENT_HANDOVER.md) & [docs/PROGRESS_REGISTER.md](docs/PROGRESS_REGISTER.md) (`17b043a`, Dev `5.31.0` OFF + Prod `3.1.0` OFF `/browser` `PASS`; prior `3.0.0` report: [docs/release-candidate/production-3.0.0-a19df68.md](docs/release-candidate/production-3.0.0-a19df68.md))
 - **Devpost Copy & `<5 min` Narration:** [docs/submission/DEVPOST_AND_NARRATION.md](docs/submission/DEVPOST_AND_NARRATION.md)
 - **Privacy Policy:** [docs/submission/PRIVACY_POLICY.md](docs/submission/PRIVACY_POLICY.md)
 - **Terms of Service:** [docs/submission/TERMS_OF_SERVICE.md](docs/submission/TERMS_OF_SERVICE.md)
@@ -56,6 +56,6 @@ node verifier/dist/king-verify.mjs verify verifier/samples/passport-signed-bitfl
 
 ## Verified Results & Honest Disclosures
 
-- **Release Gates (`a19df68`):** `14/14` PASS (`1,700` Vitest + `232` Playwright = `1,932` tests, `forge lint` clean, `26` Lean 4 theorems, preservation `26/26`, `4× npm audit = 0` on `fa06459`).
+- **Release Gates (`a19df68` + `17b043a`):** `14/14` PASS on `a19df68` (`1,700` Vitest + `232` Playwright = `1,932` tests, `forge lint` clean, `26` Lean 4 theorems, preservation `26/26`, `4× npm audit = 0` on `fa06459`); targeted `17b043a` UI scroll-fix check: `tsc --noEmit`, `npm run build`, Playwright `e2e/workspaces.spec.ts` `25/25 PASS`, preservation `PASS`, live Dev `5.31.0` OFF & Prod `3.1.0` OFF `/browser` `PASS` (`0` Jira mutations, `0` console errors).
 - **Fail-closed safety:** Staging and Production unconditionally disable Jira writes, background jobs, and scheduled assurance.
-- **Disclosures:** `0/27` live dev-org projects qualified for historical calibration (synthetic demo clearly labeled); Free-plan Jira sites omit Rovo; external OAuth MCP hits Atlassian gateway `-32014` on legacy dual-product Dev installs; Distribution Sharing link awaits owner metadata (`P06`).
+- **Disclosures:** `0/27` live dev-org projects qualified for historical calibration (synthetic demo clearly labeled); Free-plan Jira sites omit Rovo; external OAuth MCP hits Atlassian gateway `-32014` on legacy dual-product Dev installs; P06 `Sharing with anyone` (Jira-only, major `3`) is enabled and verified.

@@ -373,10 +373,12 @@ function Dashboard({ settings }: { settings: PreferencesController }) {
     // Only a deliberate choice is remembered, never an automatic fallback.
     if (!demo) saveProjectSelection(next);
   };
-  const openView = (id: WorkspaceId, view: string) => {
+  const openView = (id: WorkspaceId, view: string, resetScroll = false) => {
     setViews((current) => ({ ...current, [id]: view }));
-    scrollPositions.current[id] = 0;
-    if (id === active && scrollPaneRef.current) scrollPaneRef.current.scrollTop = 0;
+    if (resetScroll) {
+      scrollPositions.current[id] = 0;
+      if (id === active && scrollPaneRef.current) scrollPaneRef.current.scrollTop = 0;
+    }
   };
   /** `keepPanel` leaves the Judge Experience open so the verdict can be watched arriving there. */
   const startCrisis = async (keepPanel = false) => {
@@ -411,7 +413,7 @@ function Dashboard({ settings }: { settings: PreferencesController }) {
   };
   const navigate = (id: WorkspaceId, view?: string) => {
     setMobileMenuOpen(false);
-    if (view) openView(id, view);
+    if (view) openView(id, view, true);
     if (id === active) return;
     scrollPositions.current[active] = scrollPaneRef.current?.scrollTop ?? 0;
     focusTitle.current = true;

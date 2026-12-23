@@ -1,5 +1,60 @@
 # Phase Progress Register — Dependency-Aware
 
+## P1 Scroll Fix Deployment — **Dev `5.31.0` OFF & Prod `3.1.0` OFF (`Build 17b043a`) `PASS`** (22 December 2026 IST)
+
+- **Build & Dev (`5.31.0` OFF, `Build 17b043a`):** Stamped Vite build (`232 ms`), `forge lint` clean, deployed **`5.31.0` OFF** (`Runs on Atlassian` eligible; only 3 `TEAMGUARD_GRAPH_PILOT_*` vars). Live `/browser` acceptance (`one-atlas-iytd`) **`PASS`**: all **7/7** Decision Lab nested tabs (`Release Rescue`, `Policy Playground`, `Decision intelligence`, `What-if`, `History & accuracy`, `Cross-project`, `Schedule model`), keyboard `ArrowRight`/`ArrowLeft`, Command Center (`Overview` ↔ `Decision brief`), and **`390×844` mobile** (zero overflow, zero top jump); **`0` TeamGuard console errors**.
+- **Prod minor update (`3.0.0` → `3.1.0` OFF, `Build 17b043a`):** `forge lint --environment production` clean, deployed **`3.1.0` OFF** (`Runs on Atlassian` eligible, empty env vars, major `3` `Up-to-date`, no re-consent, exact 6 scopes & P06 sharing link preserved). Live read-only `/browser` verification (`king-teamguard-ai.atlassian.net`) **`PASS`**: `Build 17b043a`, `Execution disabled`, `LIVE JIRA DATA`, all **7/7** Decision Lab nested tabs, keyboard `ArrowRight`/`ArrowLeft`, Command Center (`Overview` ↔ `Decision brief`), **`0` Jira mutations**, **`0` TeamGuard console errors**.
+- **Rollback reference:** `a19df68` (Production `3.0.0` OFF). Active writer released (`none`).
+
+## P1 Nested Tab Scroll Jump Fix — **Local Verified, Not Deployed** (`c0e6501` base, 22 December 2026 IST)
+
+- **Root cause:** `openView(id, view)` in `static/main-custom-ui/src/jira-admin-page/App.tsx` unconditionally executed `scrollPositions.current[id] = 0` and `scrollPaneRef.current.scrollTop = 0` on every nested `<SubNav>` tab click across both **Decision Lab** (all 7 tabs, live and Scenario Lab) and **Command Center** (`Overview` / `Decision brief`). `SubNav.tsx` also called `focus()` without `{ preventScroll: true }` on arrow-key switching.
+- **Minimal fix:** Added `resetScroll = false` to `openView` (`SubNav` calls preserve logical scroll position; programmatic `navigate(id, view)` passes `true`); changed `SubNav.tsx:28` to `focus({ preventScroll: true })`; added regression test in `static/main-custom-ui/e2e/workspaces.spec.ts` covering all 7 Decision Lab tabs, arrow-key navigation, and Command Center tabs. Rebuilt `static/main-custom-ui/build/`.
+- **Targeted validation PASS:** `tsc --noEmit`, `npm run build` (Lean 4 `13` jobs / `26` theorems / `6` neg proofs, Vite `341` modules `190 ms`), Playwright `e2e/workspaces.spec.ts --workers=1` **`25/25 PASS`** (`21.1 s`), `node docs/preservation/check.mjs` **`PASS`**, `git diff --check` clean. Zero root `src/`, `manifest.yml`, scope, engine, or Production changes. **Not deployed** (awaits explicit approval). Active writer released (`none`).
+
+## Comprehensive Modular Interactive DemoTape Recording — **`368.97 s` (`6m09s`) / `1080p30`** (`3f5f6b7`, 22 December 2026 IST)
+
+- **Coverage matrix:** [FEATURE_COVERAGE_MATRIX.md](submission/FEATURE_COVERAGE_MATRIX.md) (4 workspaces, 9 nested tabs, secondary UI, ecosystem integrations, and engineering proofs).
+- **Outputs (`/Volumes/KING-Demo-Workspace/teamguard-interactive-demo/comprehensive-20261222/`):**
+  - Narrated walkthrough: `KING-TeamGuard-AI-Comprehensive-Walkthrough-1080p30.mp4` (`1920×1080`, `30/1` FPS, `H.264 + AAC 48 kHz`, **`368.97 s`**, `58 MB`, `DECODE_OK`)
+  - Clean video master (no audio): `KING-TeamGuard-AI-Comprehensive-Clean-1080p30.mp4` (`54 MB`)
+  - 7 independent live **DemoTape** modules (`m01`–`m07`, each with `.1080p30.mp4`, `.clean.1080p30.mp4`, `.narration.m4a`, `raw/*.mov`, `raw/*.events.json`, `scene-index.json`) + 5 normalized verified evidence clips (`ev_crypto_pqc.mp4`, `ev_governance_dev.mp4`, `ev_ecosystem_mcp.mp4`, `ev_performance_p09.mp4`, `ev_engineering_proofs.mp4`).
+- **Preserved:** All prior Gemini & Codex recordings untouched; zero source/deploy/flag/Jira mutations; Production `3.0.0` OFF unchanged. Active writer released (`none`).
+
+## Interactive DemoTape Recording (Resumed Codex CDP Pipeline) — **`105.40 s` / `1080p30` MP4** (`268c67c`, 22 December 2026 IST)
+
+- **Outputs (`/Volumes/KING-Demo-Workspace/teamguard-interactive-demo/demotape-final-20261222/`):** `KING-TeamGuard-AI-Interactive-DemoTape-1080p30.mp4` (`1920×1080`, `30/1` FPS, `H.264 yuv420p` + `AAC 48 kHz`, `105.40 s`, `20 MB`, `DECODE_OK`), `raw/teamguard-live.mov` (`1440×652`), `raw/teamguard-live.events.json` (`502` cursor samples, `12` clicks, `6` smooth scrolls), `teamguard-live.styled.mp4`, `teamguard-live.voiceover.mp4`, separate `narration-full.m4a` (`100.54 s`, Apple TTS `Daniel` English UK), `verify-contact-sheet.png`, and `SCENE_INDEX.md`.
+- **10/10 live scenes & `12/12` verified clicks:** Executive Command Center (`LIVE JIRA DATA`), Decision Lab, Scenario Lab (`Synthetic scenario`), `Run quantitative analysis` (`Blocking edges: 36`, `2.65 ms`, `1000` MC), `Release Rescue` → `Find recovery options`, Synthetic Governance boundary, Trust Center, **`Return to Jira data`**, Live read-only Governance (`Execution disabled`), and smooth-scrolled Judge capability ledger (`What is verified, and what is not`).
+- **Preserved & untouched:** Native Accessibility not reset; Codex `pilot-cdp/`/`full-cdp.cjs`/`full-cdp-20261222/` and Gemini's previous `235 s` master preserved; zero source/deploy/flag/Jira mutations. Active writer released (`none`).
+
+## Professional Screen Recording Master — **`235.000 s` / `1920×1080` @ `30 FPS` H.264 MP4** (`a0627ef`, 22 December 2026 IST)
+
+- **Handover manifest:** [DEMO_MASTER_HANDOVER.md](submission/DEMO_MASTER_HANDOVER.md). Clean editable master video stored outside git (`demo-master-235s/KING-TeamGuard-AI-Master-235s-1080p30.mp4`, **`40 MB`**, `41,499,533` B, `h264 High`, `yuv420p`, **`1920×1080`**, **`30/1` FPS**, **`7,050` frames**, **`235.000000 s` exact**, zero audio/captions/music/intro/outro/watermark, `DECODE_OK` zero errors).
+- **Content:** Live `1920×1080` DPR-1 Production `3.0.0` OFF (`Build a19df68`) walkthrough (`0` TeamGuard JS errors, `0` mutations, zero personal emails/notifications) + verified `hosted-4.11.0`, fresh `king-verify` CLI output (`4.18.0` accepted, ML-DSA-65 verified, bit-flip `[exit=1]`), `docs/pqc`, Studio MCP `11/11` traces (honestly marking External OAuth MCP `UNVERIFIED`), Dev `TGEXEC-5` `E1–R3`/`rev 16,19`/`seq 40` sheet, vector-rendered P09 benchmark SVGs (`-49.7%` P50 overhead, `133.0 ms`, `248.7 issues/s`), and engineering evidence board (`1,932` tests, `14/14` gates, `26` Lean theorems, `Runs on Atlassian`, `P04/P05/P06/P25`).
+- **Preserved originals:** individual `scene01–08` clips, raw live PNGs, rendered frames, `king-verify-output.txt`, `contact-sheet.png`, and continuous browser recordings (`recording.mp4`, `recording_2.mp4`). Active writer released (`none`).
+
+## Final MCP OAuth Retry — **Least-Privilege Flow Timed Out (Restored `Disabled`)** (`02195df`, 22 December 2026 IST)
+
+- **Attempted:** Fresh `codex mcp login --no-browser --scopes read:me,read:account,read:jira-work teamguard-stg` (zero write, Confluence, Compass, TWG, `email`, or `offline_access` scopes) with `Expose tools` temporarily enabled on Jira-only Staging **`r-k-eesl` (`STG 3.2.0` OFF)**.
+- **Exact block:** **`Error: timed out waiting for OAuth callback`** (`deadline has elapsed`, 5m timeout; no callback URL pasted / no owner consent completed). No OAuth token or grant was issued (nothing to revoke). Zero `tools/list` or tool invocations executed.
+- **Cleanup verified:** Removed temporary `teamguard-stg` from Codex MCP (`teamguard-dev` preserved); restored **`Expose tools to MCP-compatible apps: Disabled`** on `r-k-eesl` (`Enable tools` button verified; temp tab closed).
+- **Preserved:** Native Studio MCP **`11/11 PASS`**, Production `3.0.0` OFF, zero source/deploy/Jira changes. Active writer released (`none`).
+
+## External MCP Final Attempt — **`P17` Staging OAuth Timed Out (Restored `Disabled`)** (`3a207b8`, 22 December 2026 IST)
+
+- **Attempted:** Enabled `Expose tools to MCP-compatible apps` on Jira-only Staging **`r-k-eesl` (`STG 3.2.0` OFF)** and launched `codex mcp add teamguard-stg --url https://mcp.atlassian.com/forge/a8565ed0-6897-4be6-8e19-860b24c956a7` (preserving `teamguard-dev` untouched).
+- **Exact block:** **`Error: timed out waiting for OAuth callback`** (`deadline has elapsed`, 5m timeout awaiting interactive owner OAuth 2.1 consent selecting `r-k-eesl.atlassian.net`). Zero external discovery or tool invocation executed.
+- **Cleanup verified:** Removed temporary `teamguard-stg` from Codex MCP (`teamguard-dev` preserved); restored **`Expose tools to MCP-compatible apps: Disabled`** on `r-k-eesl` (`Enable tools` button verified); closed temporary tab.
+- **Preserved:** Native Studio MCP **`11/11 PASS`**, Production `3.0.0` OFF, zero source/deploy/Jira changes. **P18** not defined in `docs/`. Active writer released (`none`).
+
+## Final Ecosystem Integration Sprint — **`8/8` Evidence Verified; `P02`/`P10`/`P17`-OAuth Skipped** (`925e894`, 22 December 2026 IST)
+
+- **Demo evidence cross-check (`8/8 PASS`, zero test reruns):** Jira/Prod `3.0.0` OFF (`a19df68`), Confluence `7176193` v2 (`9a4063d2…`), native Studio MCP `11/11` (`c9c41254…`), Rovo Dev `5.12.0`, `TGEXEC-5` `E1`–`R3` / P11 (`rev 16`/`19`, `seq 40`), P15 live ownership (`66409`=`unowned`, `PROJECT_NOT_ALLOWLISTED`), P09 hosted perf (`133.0 ms` P50, `-49.7%`, `248.7 issues/s`), `0/27` history abstention audit, and [DEVPOST_AND_NARRATION.md](submission/DEVPOST_AND_NARRATION.md) all match committed files on disk.
+- **P02 (`BLOCKED`, skipped):** No unused Jira Cloud site exists (`forge site provision` returned existing `one-atlas-iytd`; only 3 orgs exist). Ready to test using the live P06 sharing link once an independent brand-new site is supplied.
+- **P17 / P18 (`BLOCKED` external OAuth, skipped toggle repeat):** `codex mcp list` holds only `teamguard-dev` (previously bound to `one-atlas-iytd` Dev); `claude mcp list` has no Atlassian/TeamGuard server. Staging `r-k-eesl` external OAuth discovery/invocation requires interactive OAuth 2.1 user consent selecting `r-k-eesl` while `Expose tools` is temporarily enabled. Staging toggle left **`Disabled`** (zero settings changed). Native Studio MCP `11/11 PASS` remains preserved. **P18** not defined in `docs/`.
+- **P10 (`BLOCKED`, skipped):** Missing `Admin B`, persistent non-admin `Reviewer 1` & `Reviewer 2`, and isolated target-site decision.
+- **Production `3.0.0` OFF, writes/jobs/assurance OFF, zero source/flag/deploy changes.** Active writer released (`none`).
+
 ## Distribution & Evidence Closure — **`15f8f9c` (README + secret scan + rules + Staging MCP toggle)** (22 December 2026 IST)
 
 - **Report:** [DISTRIBUTION_AND_EVIDENCE_CLOSURE.md](submission/DISTRIBUTION_AND_EVIDENCE_CLOSURE.md). Zero source, manifest, scope, dependency, Production, Development, Jira-issue, or Distribution sharing changes.
